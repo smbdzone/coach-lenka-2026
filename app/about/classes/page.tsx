@@ -1,0 +1,14 @@
+import MainClassSection from "@/app/components/About/classes/mainClassSection/MainClassSection";
+import React from "react";
+
+const page = () => {
+  return (
+    <section className="bg-[#272727] py-10 px-6">
+      <section>
+        <MainClassSection />
+      </section>
+    </section>
+  );
+};
+
+export default page;
