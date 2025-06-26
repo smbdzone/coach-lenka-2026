@@ -38,7 +38,7 @@ const HeaderSection = () => {
               >
                 {link.label}
               </Link>
-              <div className="absolute -left-7 mt-2 top-5 w-36 bg-[#1A1A1A]  shadow-lg py-1 z-10 hidden group-hover:block">
+              <div className="absolute -left-6 mt-2 top-5 w-25 bg-[#1A1A1A]  shadow-lg py-1 z-10 hidden group-hover:block">
                 {link.dropdown.map((item) => (
                   <Link
                     key={item.label}
