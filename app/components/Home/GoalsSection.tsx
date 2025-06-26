@@ -23,10 +23,16 @@ const GoalsSection = () => {
       </div>
 
       <div className="relative">
-        <div className="absolute -top-3 right-50 z-20">
-          <img src="/landingPage/aroowRightUp.png" alt="" className="w-5 h-5" />
+        <div className="absolute -top-2 right-55 z-20">
+          <Image
+            src="/landingPage/aroowRightUp.png"
+            alt=""
+            width={20}
+            height={20}
+            className="w-5 h-5"
+          />
         </div>
-        <h2 className="text-4xl md:text-[50px] font-hanson font-bold mb-2">
+        <h2 className="text-4xl md:text-[50px] font-hanson font-bold mb-4">
           Reach your
           <br />
           body <span className="text-[#FF5733]">Goals</span>
@@ -34,6 +40,7 @@ const GoalsSection = () => {
 
         <p className="text-gray-300 mb-4 max-w-lg">
           Personalized Training & Nutrition Plans Designed to Perfectly Align
+          <br />
           With Your Lifestyle, Fitness Goals, and Daily Routine for Sustainable
           Results.
         </p>
@@ -41,10 +48,17 @@ const GoalsSection = () => {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 ">
               <div className="relative">
-                <img src="/landingPage/circle.png" alt="Circle" />
-                <img
-                  src="/landingPage/tick (1).png"
+                <Image
+                  src="/landingPage/circle.png"
+                  alt="Circle"
+                  width={40}
+                  height={40}
+                />
+                <Image
+                  src="/landingPage/tick.png"
                   alt="Tick"
+                  width={30}
+                  height={30}
                   className="absolute -top-2 left-2"
                 />
               </div>
@@ -54,10 +68,17 @@ const GoalsSection = () => {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 ">
               <div className="relative">
-                <img src="/landingPage/circle.png" alt="Circle" />
-                <img
-                  src="/landingPage/tick (1).png"
+                <Image
+                  src="/landingPage/circle.png"
+                  alt="Circle"
+                  width={40}
+                  height={40}
+                />
+                <Image
+                  src="/landingPage/tick.png"
                   alt="Tick"
+                  width={30}
+                  height={30}
                   className="absolute  -top-2 left-2"
                 />
               </div>
@@ -67,10 +88,17 @@ const GoalsSection = () => {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 ">
               <div className="relative">
-                <img src="/landingPage/circle.png" alt="Circle" />
-                <img
-                  src="/landingPage/tick (1).png"
+                <Image
+                  src="/landingPage/circle.png"
+                  alt="Circle"
+                  width={40}
+                  height={40}
+                />
+                <Image
+                  src="/landingPage/tick.png"
                   alt="Tick"
+                  width={30}
+                  height={30}
                   className="absolute -top-2 left-2"
                 />
               </div>
@@ -81,10 +109,17 @@ const GoalsSection = () => {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 ">
               <div className="relative">
-                <img src="/landingPage/circle.png" alt="Circle" />
-                <img
-                  src="/landingPage/tick (1).png"
+                <Image
+                  src="/landingPage/circle.png"
+                  alt="Circle"
+                  width={40}
+                  height={40}
+                />
+                <Image
+                  src="/landingPage/tick.png"
                   alt="Tick"
+                  width={30}
+                  height={30}
                   className="absolute -top-2 left-2"
                 />
               </div>
@@ -97,12 +132,19 @@ const GoalsSection = () => {
           className="inline-flex items-center gap-2 bg-transparent hover:bg-[#FF5733]/10 text-white border border-white rounded-full px-6 py-3 transition-all"
         >
           BOOK A FREE CONSULTATION
-          <img src="/landingPage/topRightCornerArrow.png" alt="" />
+          <Image
+            src="/landingPage/topRightCornerArrow.png"
+            alt=""
+            width={20}
+            height={20}
+          />
         </Link>
         <div className="relative right-4 mt-1">
-          <img
-            src="/landingPage/aroowRightDown (1).png"
+          <Image
+            src="/landingPage/aroowRightDown.png"
             alt="right corner arrow"
+            width={20}
+            height={20}
             className="w-5 h-5"
           />
         </div>
