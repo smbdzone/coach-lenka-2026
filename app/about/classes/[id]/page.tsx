@@ -1,13 +1,16 @@
-// app/classes/[id]/page.tsx
 "use client";
+
 import ClassDetailCard from "@/app/components/About/classes/classdetail/ClassDetailCard";
-import { useParams } from "next/navigation"; // Optional for client-side
+import { useParams } from "next/navigation";
 import React from "react";
-interface PageProps {
-  params: { id: string };
-}
 
 export default function ClassDetail() {
-  const { id } = useParams<PageProps["params"]>();
-  return <ClassDetailCard id={Number(id)} />;
+  const params = useParams();
+  const id = params?.id ? Number(params.id) : NaN;
+
+  if (isNaN(id)) {
+    return <div className="text-white p-8">Invalid class ID.</div>;
+  }
+
+  return <ClassDetailCard id={id} />;
 }

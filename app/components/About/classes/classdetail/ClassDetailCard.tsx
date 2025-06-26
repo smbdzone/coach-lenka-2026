@@ -43,28 +43,28 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
   ];
 
   const classData = classes.find((cls) => cls.id === id);
-
-  if (!classData) {
-    return <div className="text-white p-8">Class not found.</div>;
-  }
+  if (!classData) return <div className="text-white p-8">Class not found.</div>;
 
   const packages = [
-    "1 Sessions - AED 250",
-    "8 Sessions - AED 1520",
-    "12 Sessions - AED 2210",
-    "16 Sessions - AED 2580",
+    { label: "1 Sessions - AED 250", count: "1" },
+    { label: "8 Sessions - AED 1520", count: "8" },
+    { label: "12 Sessions - AED 2210", count: "12" },
+    { label: "16 Sessions - AED 2580", count: "16" },
   ];
 
   const timeSlots = ["12PM - 4PM", "9AM - 12PM", "7AM - 9AM", "6AM - 7AM"];
+  const timeMap = new Map(packages.map((p, i) => [p.label, timeSlots[i]]));
 
   const [selectedPackage, setSelectedPackage] = useState(packages[0]);
-  const [selectedTime, setSelectedTime] = useState(timeSlots[0]);
+  const [selectedTime, setSelectedTime] = useState(
+    timeMap.get(packages[0].label) || timeSlots[0],
+  );
   const [packageDropdownOpen, setPackageDropdownOpen] = useState(false);
   const [timeDropdownOpen, setTimeDropdownOpen] = useState(false);
 
   const [mainTitle, ...restTitle] = classData.title.split(" ");
+  const subTitle = restTitle.join(" ");
 
-  // Dynamic details for session packages
   const packageDetails: Record<
     string,
     { duration: string; description: string; description2: string }
@@ -74,7 +74,7 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
       description:
         "This single session is perfect for those who want to try out the training experience or get a quick, personalized workout. You'll receive guidance on form, technique, and a focused routine tailored to your goals. Ideal for beginners or anyone needing a refresher or expert advice before committing to a longer plan.",
       description2:
-        "We’ll focus on your specific needs — whether that’s mobility, posture correction, or a strong calorie burn. You’ll walk away with clarity on how to train smarter, even after just one session. ",
+        "We’ll focus on your specific needs — whether that’s mobility, posture correction, or a strong calorie burn. You’ll walk away with clarity on how to train smarter, even after just one session.",
     },
     "8": {
       duration: "8 Sessions",
@@ -99,38 +99,30 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
     },
   };
 
-  // Extract session count from selectedPackage string
-  const selectedSessionCount = selectedPackage.split(" ")[0];
-  const currentDetails = packageDetails[selectedSessionCount] || {};
+  const currentDetails = packageDetails[selectedPackage.count];
 
-  const handlePackageSelection = (pkg: string) => {
+  const handlePackageSelection = (pkg: typeof selectedPackage) => {
     setSelectedPackage(pkg);
-    if (pkg === packages[0]) setSelectedTime(timeSlots[0]);
-    else if (pkg === packages[1]) setSelectedTime(timeSlots[1]);
-    else if (pkg === packages[2]) setSelectedTime(timeSlots[2]);
-    else if (pkg === packages[3]) setSelectedTime(timeSlots[3]);
+    setSelectedTime(timeMap.get(pkg.label) || timeSlots[0]);
     setPackageDropdownOpen(false);
   };
 
   const handleTimeSelection = (time: string) => {
+    const index = timeSlots.indexOf(time);
+    const matchingPkg = packages[index] || packages[0];
     setSelectedTime(time);
-    if (time === timeSlots[0]) setSelectedPackage(packages[0]);
-    else if (time === timeSlots[1]) setSelectedPackage(packages[1]);
-    else if (time === timeSlots[2]) setSelectedPackage(packages[2]);
-    else if (time === timeSlots[3]) setSelectedPackage(packages[3]);
+    setSelectedPackage(matchingPkg);
     setTimeDropdownOpen(false);
   };
 
   return (
     <div className="bg-[#272727] min-h-screen p-8">
-      <div className="max-w-9xl">
+      <div className="max-w-screen-xl mx-auto">
         <div className="mb-10 px-10">
           <h1 className="text-5xl lg:text-[48px] font-bold leading-tight mb-2">
             <span className="text-white">{mainTitle}</span>
             <br />
-            <span className="text-[rgba(241,92,54,1)]">
-              {restTitle.join(" ")}
-            </span>
+            <span className="text-[rgba(241,92,54,1)]">{subTitle}</span>
           </h1>
           <ArrowRightSectionAnimated />
         </div>
@@ -144,20 +136,21 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
               <div className="relative">
                 <button
                   onClick={() => setPackageDropdownOpen(!packageDropdownOpen)}
-                  className="w-full bg-[#191919] cursor-pointer text-white px-4 py-3 rounded-lg flex justify-between items-center"
+                  className="w-full bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center"
+                  aria-expanded={packageDropdownOpen}
                 >
-                  <span>{selectedPackage}</span>
+                  <span>{selectedPackage.label}</span>
                   <ChevronDown className="w-5 h-5" />
                 </button>
                 {packageDropdownOpen && (
-                  <div className="absolute top-full left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg overflow-hidden z-10">
+                  <div className="absolute top-full left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
                     {packages.map((pkg, index) => (
                       <button
                         key={index}
                         onClick={() => handlePackageSelection(pkg)}
-                        className="w-full text-left cursor-pointer  px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                        className="w-full text-left px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
                       >
-                        {pkg}
+                        {pkg.label}
                       </button>
                     ))}
                   </div>
@@ -168,18 +161,19 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
               <div className="relative">
                 <button
                   onClick={() => setTimeDropdownOpen(!timeDropdownOpen)}
-                  className="w-full bg-[#191919] cursor-pointer text-white px-4 py-3 rounded-lg flex justify-between items-center"
+                  className="w-full bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center"
+                  aria-expanded={timeDropdownOpen}
                 >
                   <span>{selectedTime}</span>
                   <ChevronDown className="w-5 h-5" />
                 </button>
                 {timeDropdownOpen && (
-                  <div className="absolute top-full left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg overflow-hidden z-10">
+                  <div className="absolute top-full left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
                     {timeSlots.map((time, index) => (
                       <button
                         key={index}
                         onClick={() => handleTimeSelection(time)}
-                        className="w-full text-left cursor-pointer px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                        className="w-full text-left px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
                       >
                         {time}
                       </button>

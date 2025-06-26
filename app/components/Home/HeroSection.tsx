@@ -5,7 +5,7 @@ const HeroSection = () => {
   return (
     <div className="container mx-auto  pt-10 lg:pt-3 flex flex-col  lg:flex-row items-center">
       <div className="lg:w-1/2 z-10">
-        <h1 className="text-4xl md:text-6xl lg:text-[58px] relative bottom-4 font-extrabold leading-tight tracking-wider">
+        <h1 className="text-4xl md:text-6xl lg:text-[54px] relative bottom-4 font-extrabold leading-tight tracking-wider">
           UNLEASH
           <br />
           YOUR
@@ -16,7 +16,7 @@ const HeroSection = () => {
         </h1>
       </div>
       <div className="w-[500px] mt-8 lg:mt-0 relative z-0">
-        <div className="relative h-[430px] w-full">
+        <div className="relative h-[400px] w-full">
           <Image
             src="/landingPage/home_image_1.png"
             alt="Fitness coach"

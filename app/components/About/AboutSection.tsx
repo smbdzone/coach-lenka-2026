@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import Image from "next/image";
 
 const aboutList: string[] = [
   "European Certified Personal Trainer / REPs UAE",
@@ -29,9 +30,11 @@ const AboutSection: React.FC = () => {
         {!openAbout && (
           <div className="flex items-center justify-between relative z-10">
             <h1 className="text-[44px] font-extrabold">About Me</h1>
-            <img
-              src="/landingPage/vector (6).png"
+            <Image
+              src="/landingPage/vectorDown.png"
               alt="expand"
+              width={24}
+              height={12}
               className="w-6 h-3 cursor-pointer"
               onClick={() => setOpenAbout(true)}
             />
@@ -41,9 +44,11 @@ const AboutSection: React.FC = () => {
         {openAbout && (
           <div className="z-10 flex flex-col relative lg:flex-row ">
             <div className="absolute top-6 -right-2">
-              <img
-                src="/landingPage/vector (5).png"
+              <Image
+                src="/landingPage/vectorUp.png"
                 alt="collapse"
+                width={24}
+                height={12}
                 className="w-6 h-3 cursor-pointer"
                 onClick={() => setOpenAbout(false)}
               />
@@ -67,10 +72,17 @@ const AboutSection: React.FC = () => {
                 {aboutList.map((item, i) => (
                   <li className="flex items-center gap-2" key={item}>
                     <div className="w-10 h-10 relative">
-                      <img src="/landingPage/circle.png" alt="circle" />
-                      <img
-                        src="/landingPage/vector 9.png"
+                      <Image
+                        src="/landingPage/circle.png"
+                        alt="circle"
+                        width={40}
+                        height={40}
+                      />
+                      <Image
+                        src="/landingPage/whiteTick.png"
                         alt="tick"
+                        width={25}
+                        height={25}
                         className="absolute -top-1 left-3"
                       />
                     </div>
@@ -82,9 +94,11 @@ const AboutSection: React.FC = () => {
 
             {/* Image Section */}
             <div className="relative w-full lg:w-1/2 -top-1 left-4 -ml-15 -z-10">
-              <img
+              <Image
                 src="/landingPage/home_image_3.png"
                 alt="about image"
+                width={500}
+                height={550}
                 className="w-[500px] h-full object-cover object-top max-h-[550px]"
               />
             </div>

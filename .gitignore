@@ -64,3 +64,5 @@ dist/
 tmp/
 temp/
 .cache/
+
+.vercel
