@@ -53,6 +53,8 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
   ];
 
   const timeSlots = ["12PM - 4PM", "9AM - 12PM", "7AM - 9AM", "6AM - 7AM"];
+  const daysSlots = ["Monday", "Tuesday", "Wednesday", "Thursday"];
+
   const timeMap = new Map(packages.map((p, i) => [p.label, timeSlots[i]]));
 
   const [selectedPackage, setSelectedPackage] = useState(packages[0]);
@@ -61,13 +63,21 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
   );
   const [packageDropdownOpen, setPackageDropdownOpen] = useState(false);
   const [timeDropdownOpen, setTimeDropdownOpen] = useState(false);
+  const [daysDropdownOpen, setDaysDropdownOpen] = useState(false);
+  const [isOneSession, setIsOneSession] = useState(true);
+  const [selectedDay, setSelectedDay] = useState(daysSlots[0]);
 
   const [mainTitle, ...restTitle] = classData.title.split(" ");
   const subTitle = restTitle.join(" ");
 
   const packageDetails: Record<
     string,
-    { duration: string; description: string; description2: string }
+    {
+      duration: string;
+      description: string;
+      description2: string;
+      description3: string;
+    }
   > = {
     "1": {
       duration: "1 Hour",
@@ -75,6 +85,8 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
         "This single session is perfect for those who want to try out the training experience or get a quick, personalized workout. You'll receive guidance on form, technique, and a focused routine tailored to your goals. Ideal for beginners or anyone needing a refresher or expert advice before committing to a longer plan.",
       description2:
         "We’ll focus on your specific needs — whether that’s mobility, posture correction, or a strong calorie burn. You’ll walk away with clarity on how to train smarter, even after just one session.",
+      description3:
+        "A great starting point for exploring how personal training can fit into your lifestyle without a long-term commitment. You’ll walk away with clarity on how to train smarter, even after just one session.",
     },
     "8": {
       duration: "8 Sessions",
@@ -82,6 +94,8 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
         "The 8-session package is a great way to kickstart your fitness journey. Over the course of 8 sessions, you'll establish foundational techniques, build consistency, and begin to see measurable progress. Perfect for those looking to tone, increase strength, or start forming healthy habits with professional support.",
       description2:
         "Each workout is carefully programmed for progression, so you steadily improve with every session. You’ll also receive feedback and lifestyle tips to stay on track between workouts.",
+      description3:
+        "This is the sweet spot for turning motivation into real, visible results — with expert accountability. You’ll walk away with clarity on how to train smarter, even after just one session.",
     },
     "12": {
       duration: "12 Sessions",
@@ -89,6 +103,8 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
         "With 12 sessions, you'll benefit from structured programming tailored to your individual goals. Whether you're aiming for weight loss, muscle gain, or improved endurance, this plan offers enough time to build momentum, refine technique, and elevate your performance.",
       description2:
         "Your coach will track your progress, adjust plans as needed, and keep you accountable throughout. This is where habits begin to stick, and real physical change becomes visible.",
+      description3:
+        "Ideal for clients ready to make a solid commitment toward lifestyle transformation.You’ll walk away with clarity on how to train smarter, even after just one session.",
     },
     "16": {
       duration: "16 Sessions",
@@ -96,6 +112,8 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
         "This comprehensive 16-session package is designed for full transformation. You’ll work closely with the coach across all areas — strength training, mobility, endurance, and nutrition guidance. Ideal for those committed to serious results, this program emphasizes long-term consistency, progress tracking, and holistic improvement both physically and mentally.",
       description2:
         "Expect deep personalization, regular assessments, and full support in and out of the gym. From weekly plans to mindset coaching, every aspect is built for sustainable change.",
+      description3:
+        "This package empowers you to reach your peak with long-term structure, purpose, and expert coaching support every step of the way.",
     },
   };
 
@@ -105,13 +123,16 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
     setSelectedPackage(pkg);
     setSelectedTime(timeMap.get(pkg.label) || timeSlots[0]);
     setPackageDropdownOpen(false);
+
+    if (pkg.count === "1") {
+      setIsOneSession(pkg.count === "1");
+    } else {
+      setIsOneSession(false);
+    }
   };
 
   const handleTimeSelection = (time: string) => {
-    const index = timeSlots.indexOf(time);
-    const matchingPkg = packages[index] || packages[0];
     setSelectedTime(time);
-    setSelectedPackage(matchingPkg);
     setTimeDropdownOpen(false);
   };
 
@@ -131,19 +152,19 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
           {/* Left Column */}
           <div className="space-y-8">
             {/* Dropdowns */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex flex-wrap md:flex-nowrap gap-4">
               {/* Package */}
-              <div className="relative">
+              <div className="relative min-w-[230px]">
                 <button
                   onClick={() => setPackageDropdownOpen(!packageDropdownOpen)}
-                  className="w-full bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center"
+                  className="cursor-pointer min-w-[230px] bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center "
                   aria-expanded={packageDropdownOpen}
                 >
                   <span>{selectedPackage.label}</span>
-                  <ChevronDown className="w-5 h-5" />
+                  <ChevronDown className="w-5 h-5 ml-2" />
                 </button>
                 {packageDropdownOpen && (
-                  <div className="absolute top-full left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
+                  <div className="absolute left-0 w-full right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
                     {packages.map((pkg, index) => (
                       <button
                         key={index}
@@ -157,30 +178,62 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                 )}
               </div>
 
-              {/* Time */}
-              <div className="relative">
-                <button
-                  onClick={() => setTimeDropdownOpen(!timeDropdownOpen)}
-                  className="w-full bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center"
-                  aria-expanded={timeDropdownOpen}
-                >
-                  <span>{selectedTime}</span>
-                  <ChevronDown className="w-5 h-5" />
-                </button>
-                {timeDropdownOpen && (
-                  <div className="absolute top-full left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
-                    {timeSlots.map((time, index) => (
-                      <button
-                        key={index}
-                        onClick={() => handleTimeSelection(time)}
-                        className="w-full text-left px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
-                      >
-                        {time}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+              {/* Day Dropdown */}
+              {isOneSession && (
+                <div className="relative min-w-max">
+                  <button
+                    onClick={() => setDaysDropdownOpen(!daysDropdownOpen)}
+                    className="cursor-pointer bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center min-w-[140px]"
+                    aria-expanded={daysDropdownOpen}
+                  >
+                    <span>{selectedDay}</span>
+                    <ChevronDown className="w-5 h-5 ml-2" />
+                  </button>
+                  {daysDropdownOpen && (
+                    <div className="absolute left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
+                      {daysSlots.map((day, index) => (
+                        <button
+                          key={index}
+                          onClick={() => {
+                            setSelectedDay(day);
+                            setDaysDropdownOpen(false);
+                          }}
+                          className="w-full text-left px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                        >
+                          {day}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Time Dropdown */}
+              {isOneSession && (
+                <div className="relative min-w-max">
+                  <button
+                    onClick={() => setTimeDropdownOpen(!timeDropdownOpen)}
+                    className="cursor-pointer bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center min-w-[140px]"
+                    aria-expanded={timeDropdownOpen}
+                  >
+                    <span>{selectedTime}</span>
+                    <ChevronDown className="w-5 h-5 ml-2" />
+                  </button>
+                  {timeDropdownOpen && (
+                    <div className="absolute left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
+                      {timeSlots.map((time, index) => (
+                        <button
+                          key={index}
+                          onClick={() => handleTimeSelection(time)}
+                          className="w-full text-left px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                        >
+                          {time}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Dynamic Duration */}
@@ -195,6 +248,7 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
             <div className="text-gray-400 leading-relaxed text-[16px]">
               <p>{currentDetails.description}</p>
               <p className="mt-4">{currentDetails.description2}</p>
+              <p className="mt-4">{currentDetails.description3}</p>
             </div>
 
             {/* Button */}
@@ -211,8 +265,8 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                   src={imgSrc}
                   alt={`${classData.title} image ${i + 1}`}
                   width={500}
-                  height={200}
-                  className="rounded-lg object-cover h-[270px] w-[450px]"
+                  height={230}
+                  className=" object-cover rounded-lg h-[300px] w-[450px]"
                 />
               </div>
             ))}
