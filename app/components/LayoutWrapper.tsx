@@ -17,7 +17,7 @@ export default function LayoutWrapper({
   return (
     <>
       {!hideLayout && (
-        <header className="px-6 py-4 lg:px-16 bg-[#272727] text-white">
+        <header className="px-6 lg:px-16 bg-[#272727] text-white">
           <HeaderSection />
         </header>
       )}

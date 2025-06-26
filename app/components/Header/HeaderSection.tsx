@@ -21,7 +21,7 @@ const navLinks = [
 
 const HeaderSection = () => {
   return (
-    <nav className="flex items-center gap-90 border-b-1 pb-7 pt-1 border-[#FFFFFF]/10">
+    <nav className="flex items-center gap-90 border-b-1 py-5   border-[#FFFFFF]/10">
       <div className="flex items-center">
         <Link href="/" className="text-[#FF5733] font-bold text-xl">
           <img src="/landingPage/Logo.png" alt="Logo" />
