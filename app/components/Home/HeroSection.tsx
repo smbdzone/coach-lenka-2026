@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const HeroSection = () => {
   return (
-    <div className="container mx-auto px-4  pt-10 lg:pt-3 flex flex-col  lg:flex-row items-center">
+    <div className="container mx-auto px-4  pt-10 lg:pt-7 flex flex-col  lg:flex-row items-center">
       <div className="lg:w-1/2 z-10">
         <h1 className="text-4xl md:text-6xl lg:text-[54px] relative bottom-4 font-extrabold leading-tight tracking-wider">
           UNLEASH
