@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
-import { MoveRight, MoveLeft } from "lucide-react";
+
+import Image from "next/image";
 
 interface Person {
   image: string;
@@ -73,7 +74,9 @@ const TestimonialSection = () => {
               key={index}
               className="flex gap-10  relative bg-[#191919]  justify-between items-start py-4  px-8  rounded-lg shadow-lg "
             >
-              <img
+              <Image
+                width={400}
+                height={600}
                 src={person.image}
                 alt={person.title}
                 className="rounded-md w-[400px] h-[600px] "
@@ -94,10 +97,12 @@ const TestimonialSection = () => {
               </button>
 
               <div className="flex flex-col justify-start mt-5 items-start text-white">
-                <img
+                <Image
                   src={person.logo}
                   alt={`${person.title} logo`}
                   className="mb-8 w-[210px] h-[40px]"
+                  width={210}
+                  height={40}
                 />
                 <p className="text-gray-300 text-xl border-b-1 border-white/25 leading-relaxed pb-8 mb-4">
                   {person.description}
@@ -124,18 +129,30 @@ const TestimonialSection = () => {
                 <button
                   onClick={handleClickRight}
                   aria-label="Previous Testimonial"
-                  className="rounded-full border-2 border-white bg-transparent text-white w-[110px] h-[40px] flex items-center justify-center"
+                  className="rounded-full border-2 cursor-pointer border-white bg-transparent text-white w-[110px] h-[40px] flex items-center justify-center"
                 >
-                  <MoveLeft className="w-4 h-4" />
+                  <Image
+                    src={"/landingPage/whiteArrowLeft.png"}
+                    alt="Left Arrow"
+                    className="w-4 h-4"
+                    width={16}
+                    height={16}
+                  />
                 </button>
 
                 {/* Right Arrow */}
                 <button
                   onClick={handleClickNext}
                   aria-label="Next Testimonial"
-                  className="rounded-full border-2 border-white bg-transparent text-white w-[110px] h-[40px] flex items-center justify-center"
+                  className="rounded-full border-2 cursor-pointer border-white bg-transparent text-white w-[110px] h-[40px] flex items-center justify-center"
                 >
-                  <MoveRight className="w-4 h-4" />
+                  <Image
+                    src={"/landingPage/whiteArrowRight.png"}
+                    alt="Right Arrow"
+                    className="w-4 h-4"
+                    width={16}
+                    height={16}
+                  />
                 </button>
               </div>
             </div>

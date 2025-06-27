@@ -67,8 +67,21 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
   const [isOneSession, setIsOneSession] = useState(true);
   const [selectedDay, setSelectedDay] = useState(daysSlots[0]);
 
-  const [mainTitle, ...restTitle] = classData.title.split(" ");
-  const subTitle = restTitle.join(" ");
+  let mainTitle = classData.title;
+  let subTitle = "";
+
+  const words = classData.title.split(" ");
+
+  if (words.length === 3) {
+    mainTitle = `${words[0]} ${words[1]}`; // First two words white
+    subTitle = words[2]; // Last word orange
+  } else if (words.length === 2) {
+    mainTitle = words[0]; // First word white
+    subTitle = words[1]; // Second word orange
+  } else {
+    mainTitle = classData.title; // All white
+    subTitle = ""; // No orange part
+  }
 
   const packageDetails: Record<
     string,
@@ -145,31 +158,31 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
             <br />
             <span className="text-[rgba(241,92,54,1)]">{subTitle}</span>
           </h1>
-          <ArrowRightSectionAnimated />
+          <ArrowRightSectionAnimated classes={true} />
         </div>
 
         <div className="grid px-10 grid-cols-1 lg:grid-cols-2 gap-25 items-start">
           {/* Left Column */}
-          <div className="space-y-8">
+          <div className="space-y-5">
             {/* Dropdowns */}
             <div className="flex flex-wrap md:flex-nowrap gap-4">
               {/* Package */}
-              <div className="relative min-w-[230px]">
+              <div className="relative min-w-[240px]">
                 <button
                   onClick={() => setPackageDropdownOpen(!packageDropdownOpen)}
-                  className="cursor-pointer min-w-[230px] bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center "
+                  className="cursor-pointer min-w-[240px] bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center "
                   aria-expanded={packageDropdownOpen}
                 >
                   <span>{selectedPackage.label}</span>
                   <ChevronDown className="w-5 h-5 ml-2" />
                 </button>
                 {packageDropdownOpen && (
-                  <div className="absolute left-0 w-full right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
+                  <div className="absolute  left-0 w-full right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
                     {packages.map((pkg, index) => (
                       <button
                         key={index}
                         onClick={() => handlePackageSelection(pkg)}
-                        className="w-full text-left px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                        className="w-full  text-left px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
                       >
                         {pkg.label}
                       </button>

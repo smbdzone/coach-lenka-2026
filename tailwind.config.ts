@@ -13,7 +13,8 @@ module.exports = {
       },
       fontFamily: {
         poppins: ["var(--font-poppins)", "sans-serif"],
-        hanson: ["Hanson", "sans-serif"], // Add this line
+        hanson: ["Hanson", "sans-serif"],
+        system: ["ui-sans-serif", "system-ui", "sans-serif"], // fallback font
       },
     },
   },

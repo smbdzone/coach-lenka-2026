@@ -1,9 +1,15 @@
 "use client";
 
-import { ArrowDown } from "lucide-react";
+import Image from "next/image";
 
+interface Service {
+  id: number;
+  title: string;
+  icon: string; // URL to the icon image
+  side: "left" | "right"; // Determines the column position
+}
 export default function ServicesSection() {
-  const services = [
+  const services: Service[] = [
     {
       id: 1,
       title: "Custom Fitness & Meal Plans",
@@ -51,14 +57,16 @@ export default function ServicesSection() {
       <div className="max-w-6xl mx-auto">
         <div className="relative mb-16">
           <h1 className="text-5xl md:text-[50px] font-bold mb-8">
-            My <span className="text-orange-500">Services</span>
+            My <span className="text-[rgba(241,92,54,1)]">Services</span>
           </h1>
 
           {/* Decorative curved line */}
-          <div className="absolute top-0 right-52 w-96 h-32 hidden lg:block">
-            <img
+          <div className="absolute top-0 right-51 w-96 h-32 hidden lg:block">
+            <Image
               src={"/landingPage/arrowLeftDown.png"}
               alt="Decorative Arrow"
+              width={340}
+              height={128}
             />
           </div>
         </div>
@@ -69,11 +77,13 @@ export default function ServicesSection() {
           <div className="space-y-8 ">
             {leftServices.map((service, index) => (
               <div key={service.id} className="flex items-center gap-6 group">
-                <div className="w-20 h-20   bg-gray-800 rounded-full flex items-center justify-center text-2xl flex-shrink-0 group-hover:bg-gray-700 transition-colors">
-                  <img
+                <div className="w-20 h-20   bg-gray-800 rounded-full flex items-center justify-center text-2xl flex-shrink-0 hover:bg-gray-700 transition-colors">
+                  <Image
                     src={service.icon}
                     alt="icon"
-                    className="w-20 h-20 relative bottom-4"
+                    className="w-20 h-20 relative cursor-pointer  bottom-4"
+                    width={80}
+                    height={80}
                   />
                 </div>
                 <div>
@@ -87,9 +97,11 @@ export default function ServicesSection() {
           <div className="hidden border-x-1 border-white/25 lg:flex flex-col items-center justify-center space-y-22 py-12">
             {[1, 2, 3].map((_, index) => (
               <div key={index}>
-                <img
+                <Image
                   src="/landingPage/serviceArrowDown.png"
-                  alt="service arrow down"
+                  alt="service arrow down "
+                  width={20}
+                  height={20}
                 />
               </div>
             ))}
@@ -99,11 +111,13 @@ export default function ServicesSection() {
           <div className="space-y-8 ">
             {rightServices.map((service, index) => (
               <div key={service.id} className="flex items-center gap-6 group">
-                <div className="w-20 h-20 bg-gray-800 rounded-full flex items-center justify-center text-2xl flex-shrink-0 group-hover:bg-gray-700 transition-colors">
-                  <img
+                <div className="w-20 h-20 bg-gray-800 rounded-full flex items-center justify-center text-2xl flex-shrink-0 hover:bg-gray-700 transition-colors">
+                  <Image
                     src={service.icon}
                     alt="icon"
-                    className="w-20 h-20 relative bottom-4"
+                    className="w-20 h-20 relative bottom-4 cursor-pointer"
+                    width={80}
+                    height={80}
                   />
                 </div>
                 <div>

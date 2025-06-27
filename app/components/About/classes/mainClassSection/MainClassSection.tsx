@@ -40,7 +40,7 @@ const MainClassSection: FC = () => {
   return (
     <div>
       <div className="mb-15  px-20">
-        <h1 className="text-[44px] font-bold text-white mb-2">
+        <h1 className="text-[40px] font-bold text-white mb-2">
           Training <span className="text-[rgba(241,92,54,1)]">Classes</span>
         </h1>
         <ArrowRightSection />

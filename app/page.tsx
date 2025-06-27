@@ -7,6 +7,7 @@ import {
   TestimonialSection,
 } from "./components/Home";
 import AboutSection from "./components/About/AboutSection";
+import Image from "next/image";
 
 export default function Home() {
   return (
@@ -29,7 +30,7 @@ export default function Home() {
       </section>
       {/* About section */}
       <section className=" py-10 px-6  ">
-        <div className="bg-[#F15C36] overflow-hidden  rounded-lg p-5 ">
+        <div className="bg-[#F15C36] overflow-hidden  rounded-2xl p-5 ">
           <AboutSection />
         </div>
       </section>
@@ -39,11 +40,14 @@ export default function Home() {
       <section className="pt-10 px-6 z-10 relative top-2 bg-[#272727]">
         <TestimonialSection />
       </section>
-      <section className="relative w-[700px] left-90 top-0.5  z-2 bg-[#272727]">
-        <img
+      <section className="relative w-[800px] left-60 top-0.5  z-2 bg-[#272727]">
+        <Image
           src="/landingPage/Vector 20.png"
-          className="w-[700px]"
+          className="w-[800px] h-[40px]"
           alt="vector 20"
+          width={800}
+          height={70}
+          priority
         />
       </section>
       <section className="pb-10 px-6 bg-[#272727]">

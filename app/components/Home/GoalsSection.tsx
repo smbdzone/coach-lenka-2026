@@ -1,7 +1,6 @@
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
 
 const GoalsSection = () => {
   return (
@@ -23,7 +22,7 @@ const GoalsSection = () => {
       </div>
 
       <div className="relative">
-        <div className="absolute -top-2 right-55 z-20">
+        <div className="absolute -top-2 right-30 z-20">
           <Image
             src="/landingPage/aroowRightUp.png"
             alt=""
@@ -38,10 +37,9 @@ const GoalsSection = () => {
           body <span className="text-[#FF5733]">Goals</span>
         </h2>
 
-        <p className="text-gray-300 mb-4 max-w-lg">
+        <p className="text-gray-300 mb-4 max-w-md">
           Personalized Training & Nutrition Plans Designed to Perfectly Align
-          <br />
-          With Your Lifestyle, Fitness Goals, and Daily Routine for Sustainable
+          with Your Lifestyle, Fitness Goals, and Daily Routine for Sustainable
           Results.
         </p>
         <div className="space-y-4 mb-8">
@@ -135,8 +133,8 @@ const GoalsSection = () => {
           <Image
             src="/landingPage/topRightCornerArrow.png"
             alt=""
-            width={20}
-            height={20}
+            width={15}
+            height={15}
           />
         </Link>
         <div className="relative right-4 mt-1">

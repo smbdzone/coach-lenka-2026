@@ -21,7 +21,7 @@ const navLinks = [
 
 const HeaderSection = () => {
   return (
-    <nav className="flex items-center gap-90 border-b-1 py-5   border-[#FFFFFF]/10">
+    <nav className="flex items-center justify-between space-x-6 border-b-1 py-5   border-[#FFFFFF]/10">
       <div className="flex items-center">
         <Link href="/" className="text-[#FF5733] font-bold text-xl">
           <img src="/landingPage/Logo.png" alt="Logo" />
@@ -34,11 +34,11 @@ const HeaderSection = () => {
             <div className="relative group" key={link.label}>
               <Link
                 href={link.href}
-                className=" font-semibold font-hanson  hover:underline transition-colors"
+                className=" font-[500]  hover:underline transition-colors"
               >
                 {link.label}
               </Link>
-              <div className="absolute -left-6 mt-2 top-5 w-25 bg-[#1A1A1A]  shadow-lg py-1 z-10 hidden group-hover:block">
+              <div className="absolute -left-6 mt-1 top-5 w-25 bg-[#1A1A1A]  shadow-lg py-1 z-10 hidden group-hover:block">
                 {link.dropdown.map((item) => (
                   <Link
                     key={item.label}
@@ -54,7 +54,7 @@ const HeaderSection = () => {
             <Link
               key={link.label}
               href={link.href}
-              className=" font-semibold hover:underline transition-colors"
+              className=" font-[500] hover:underline transition-colors"
             >
               {link.label}
             </Link>

@@ -9,8 +9,12 @@
 
 :root {
   --font-hanson: "Hanson";
+  --font-poppins: "Poppins", sans-serif; /* ✅ Add this */
+  --color-primary: rgba(241, 92, 54, 1);
 }
-
+* {
+  font-family: var(--font-poppins);
+}
 body {
   padding: 0;
   margin: 0;

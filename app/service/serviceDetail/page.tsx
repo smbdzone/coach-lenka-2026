@@ -17,7 +17,7 @@ const services = [
   {
     title: "Home-Based",
     highlight: "Exercises",
-    imageSrc: "/classes/strength.png",
+    imageSrc: "/classes/onlineClasses.png",
     description: [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
       "It has been the industry's standard dummy text ever since the 1500s.",
@@ -41,7 +41,7 @@ const services = [
   {
     title: "Meal Plans For Weight",
     highlight: "Loss, Muscle Gain",
-    imageSrc: "/classes/strength.png",
+    imageSrc: "/classes/weightLoose.png",
     description: [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
       "It has been the industry's standard dummy text ever since the 1500s.",
@@ -53,7 +53,7 @@ const services = [
   {
     title: "Weekly workout",
     highlight: "Plans",
-    imageSrc: "/classes/strength.png",
+    imageSrc: "/classes/weightLoose1.png",
     description: [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
       "It has been the industry's standard dummy text ever since the 1500s.",
@@ -78,7 +78,7 @@ const services = [
 
 const ServiceDetailPage: React.FC = () => {
   return (
-    <div className="bg-[#272727] text-white">
+    <div className="bg-[#272727] pb-10 text-white">
       {services.map((service, idx) => {
         return (
           <div

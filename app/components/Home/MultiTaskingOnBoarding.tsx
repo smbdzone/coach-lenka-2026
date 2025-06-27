@@ -109,7 +109,7 @@ export default function MultiStepOnboarding() {
                 type="button"
                 onClick={handleNext}
                 disabled={!isStep1Valid}
-                className="bg-[#F15C36] cursor-pointer hover:bg-orange-600 w-[120px] h-[50px] text-white rounded-full disabled:opacity-50"
+                className="bg-[var(--color-primary)] cursor-pointer hover:bg-orange-600 w-[120px] h-[50px] text-white rounded-full disabled:opacity-50"
               >
                 Next
               </button>
@@ -161,8 +161,10 @@ export default function MultiStepOnboarding() {
                   key={option.id}
                   type="button"
                   onClick={() => handleInputChange("interest", option.id)}
-                  className={`w-[180px] h-[180px] aspect-square rounded-full  bg-[#191919] transition-all ${
-                    formData.interest === option.id ? " bg-orange-500" : ""
+                  className={`w-[180px] h-[180px] aspect-square cursor-pointer rounded-full hover:bg-[#59342b]  bg-[#191919] transition-all ${
+                    formData.interest === option.id
+                      ? " bg-[rgba(241,92,54,1)]"
+                      : ""
                   }`}
                 >
                   <p className="mb-1">
@@ -181,7 +183,7 @@ export default function MultiStepOnboarding() {
               <button
                 type="button"
                 onClick={handleBack}
-                className="border border-gray-600 cursor-pointer text-white hover:bg-gray-700 w-[120px] h-[50px] rounded-md"
+                className="border border-gray-600 cursor-pointer text-white hover:bg-gray-700 w-[120px] h-[50px] rounded-full"
               >
                 Back
               </button>
@@ -189,7 +191,7 @@ export default function MultiStepOnboarding() {
                 type="button"
                 onClick={handleNext}
                 disabled={!isStep2Valid}
-                className="bg-orange-500 cursor-pointer hover:bg-orange-600 text-white w-[120px] h-[50px] rounded-md disabled:opacity-50"
+                className="bg-[var(--color-primary)] cursor-pointer hover:bg-orange-600 text-white w-[120px] h-[50px] rounded-full disabled:opacity-50"
               >
                 Next
               </button>
@@ -218,7 +220,7 @@ export default function MultiStepOnboarding() {
 
                   bg:
                     formData.workoutType === "cardio"
-                      ? "bg-orange-500"
+                      ? "bg-[rgba(241,92,54,1)]"
                       : "bg-[#191919]",
                 },
                 {
@@ -227,7 +229,7 @@ export default function MultiStepOnboarding() {
 
                   bg:
                     formData.workoutType === "functional"
-                      ? "bg-orange-500"
+                      ? "bg-[rgba(241,92,54,1)]"
                       : "bg-[#191919]",
                 },
                 {
@@ -236,7 +238,7 @@ export default function MultiStepOnboarding() {
 
                   bg:
                     formData.workoutType === "yoga"
-                      ? "bg-orange-500"
+                      ? "bg-[rgba(241,92,54,1)]"
                       : "bg-[#191919]",
                 },
               ].map((opt) => (
@@ -257,7 +259,7 @@ export default function MultiStepOnboarding() {
               <button
                 type="button"
                 onClick={handleBack}
-                className=" border border-gray-600 cursor-pointer text-white hover:bg-gray-700 w-[120px] h-[50px] rounded-lg"
+                className=" border border-gray-600 cursor-pointer text-white hover:bg-gray-700 w-[120px] h-[50px] rounded-full"
               >
                 Back
               </button>
@@ -265,7 +267,7 @@ export default function MultiStepOnboarding() {
                 type="button"
                 onClick={handleNext}
                 disabled={!isStep3Valid}
-                className=" bg-orange-500 cursor-pointer hover:bg-orange-600 text-white w-[120px] h-[50px] rounded-lg disabled:opacity-50"
+                className="bg-[var(--color-primary)] cursor-pointer hover:bg-orange-600 text-white w-[120px] h-[50px] rounded-full disabled:opacity-50"
               >
                 Next
               </button>
@@ -278,13 +280,13 @@ export default function MultiStepOnboarding() {
           <div className="space-y-8">
             <div className="flex justify-between items-center border-b border-white/25 py-6">
               <h2 className="text-[36px] font-semibold text-white">
-                About your body
+                Help us get to know you 😊
               </h2>
               <p className="text-white text-[24px]">04/04</p>
             </div>
 
             <p className="text-white text-[20px] mb-8 ">
-              Which one best describes your body type?
+              Which one of these describes you the best?
             </p>
             <div className="flex justify-center gap-6 mb-8 border-b border-white/25 pb-4 ">
               {[
@@ -294,7 +296,7 @@ export default function MultiStepOnboarding() {
 
                   bg:
                     formData.bodyType === "slim"
-                      ? "bg-orange-500"
+                      ? "bg-[rgba(241,92,54,1)]"
                       : "bg-[#191919]",
                 },
                 {
@@ -303,7 +305,7 @@ export default function MultiStepOnboarding() {
 
                   bg:
                     formData.bodyType === "athletic"
-                      ? "bg-orange-500"
+                      ? "bg-[rgba(241,92,54,1)]"
                       : "bg-[#191919]",
                 },
                 {
@@ -312,7 +314,7 @@ export default function MultiStepOnboarding() {
 
                   bg:
                     formData.bodyType === "curvy"
-                      ? "bg-orange-500"
+                      ? "bg-[rgba(241,92,54,1)]"
                       : "bg-[#191919]",
                 },
               ].map((opt) => (
@@ -320,7 +322,7 @@ export default function MultiStepOnboarding() {
                   <button
                     type="button"
                     onClick={() => handleInputChange("bodyType", opt.id)}
-                    className={`h-[180px] w-[180px] ${opt.bg} rounded-full hover:bg-orange-500/25 transition-all mb-3`}
+                    className={`h-[180px] w-[180px] cursor-pointer ${opt.bg} rounded-full hover:bg-orange-500/25 transition-all mb-3`}
                   >
                     {" "}
                     <p className="text-white text-xs">{opt.label}</p>
@@ -341,7 +343,7 @@ export default function MultiStepOnboarding() {
                 type="button"
                 onClick={handleNext}
                 disabled={!isStep4Valid}
-                className=" bg-[#F15C36]  hover:bg-orange-600 cursor-pointer text-white w-[120px] h-[50px] rounded-full disabled:opacity-50"
+                className=" bg-[var(--color-primary)]  hover:bg-orange-600 cursor-pointer text-white w-[120px] h-[50px] rounded-full disabled:opacity-50"
               >
                 Done
               </button>
@@ -350,7 +352,7 @@ export default function MultiStepOnboarding() {
         )}
         {/* Step 5 - Completion */}
         {currentStep === 5 && (
-          <div className=" flex items-center justify-center p-4">
+          <div className=" flex items-center justify-center p-4 pt-10">
             <div
               className="
         w-full              /* full width */
@@ -373,7 +375,7 @@ export default function MultiStepOnboarding() {
                 <div className="flex justify-between items-center pt-8">
                   <button
                     type="button"
-                    className="border border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white px-8 py-2 rounded"
+                    className="border border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white px-8 py-2 rounded-full"
                     onClick={() => {
                       /* handle back if needed */
                       handleBack();
@@ -383,7 +385,7 @@ export default function MultiStepOnboarding() {
                   </button>
                   <button
                     type="button"
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-2 rounded"
+                    className="bg-orange-500 hover:bg-orange-600 rounded-full text-white px-8 py-2 "
                     onClick={() => {
                       handleComplete();
                     }}

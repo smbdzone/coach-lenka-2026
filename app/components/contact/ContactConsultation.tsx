@@ -18,7 +18,7 @@ const ContactConsultation: React.FC<ContactConsultationProps> = ({
         } bg-[url(/contact/contactBorder.png)] bg-[length:100%_100%] bg-no-repeat bg-center`}
       >
         <div className="flex flex-col gap-4">
-          <h1 className="text-[44px] font-bold">Get a free Consultation</h1>
+          <h1 className="text-[42px] font-bold">Get a free Consultation</h1>
           <p>
             Lorem Ipsum is simply dummy text of the printing and typesetting
             industry. Lorem Ipsum has been the industry is standard dummy text
@@ -34,7 +34,9 @@ const ContactConsultation: React.FC<ContactConsultationProps> = ({
           </div>
         </div>
 
-        <div className="w-full h-full relative top-6">
+        <div
+          className={`w-full ${classes ? "right-5" : ""} h-full relative top-6`}
+        >
           <Image
             src="/contact/contactWomanConsulation.png"
             alt="consultation woman"
@@ -53,8 +55,10 @@ const ContactConsultation: React.FC<ContactConsultationProps> = ({
 
       <div
         className={`absolute top-[350px] ${
-          classes ? "right-[-550px]" : "right-[-580px]"
-        } w-full -rotate-[110deg] pointer-events-none z-50`}
+          classes
+            ? "right-[-565px] -rotate-[110deg]"
+            : "right-[-580px] -rotate-[110deg]"
+        } w-full  pointer-events-none z-50`}
       >
         {/* BACK STRIP */}
         <div className="relative w-full h-[40px] -rotate-16 left-15 bottom-10 bg-[#333946] flex items-center">

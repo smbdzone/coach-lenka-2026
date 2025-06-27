@@ -2,9 +2,16 @@ import { ChevronRight } from "lucide-react";
 import React from "react";
 import styles from "./ArrowRightSection.module.css";
 
-const ArrowRightSectionAnimated = () => {
+type classesType = {
+  classes?: boolean;
+};
+const ArrowRightSectionAnimated = ({ classes }: classesType) => {
   return (
-    <div className="flex items-center gap-6 w-fit border-y border-gray-700 px-4 py-2 mb-2">
+    <div
+      className={`flex items-center ${
+        classes ? "gap-8" : "gap-6 "
+      } w-fit border-y border-gray-700 px-4 py-2 mb-2`}
+    >
       {[0, 1, 2].map((_, i) => (
         <ChevronRight
           key={i}

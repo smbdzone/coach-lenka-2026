@@ -111,9 +111,9 @@ const AboutSection: React.FC = () => {
                   {Array.from({ length: 10 }).map((_, i) => (
                     <span
                       key={`back-strip-${i}`}
-                      className="mx-4 text-xs text-white font-bold tracking-widest flex gap-6 items-center"
+                      className="mx-4 text-xs text-white tracking-widest flex gap-6 items-center"
                     >
-                      <div className="bg-[#F15C36] w-2 h-2 rounded-full" />
+                      <div className="bg-[#F15C36] w-1 h-1 rounded-full" />
                       {words[i % words.length]}
                     </span>
                   ))}
@@ -126,9 +126,9 @@ const AboutSection: React.FC = () => {
                   {Array.from({ length: 10 }).map((_, i) => (
                     <span
                       key={`front-strip-${i}`}
-                      className="mx-4 text-xs text-black font-bold tracking-widest flex gap-6 items-center"
+                      className="mx-4 text-xs text-black tracking-widest flex gap-6 items-center"
                     >
-                      <div className="bg-[#F15C36] w-2 h-2 rounded-full" />
+                      <div className="bg-[#F15C36] w-1 h-1 rounded-full" />
                       {words[i % words.length]}
                     </span>
                   ))}
