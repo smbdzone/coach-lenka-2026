@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="space-y-6  ">
             <div>
               <Image
-                src="/landingPage/Logo.png"
+                src="/images/logos/Logo.png"
                 alt="Coach Lenkai Logo"
                 width={200}
                 height={60}
@@ -65,7 +65,7 @@ export default function Footer() {
                   aria-label="Subscribe"
                 >
                   <img
-                    src="/landingPage/topRightCornerArrow.png"
+                    src="/images/icons/topRightCornerArrow.png"
                     alt="top right arrow"
                   />
                 </button>

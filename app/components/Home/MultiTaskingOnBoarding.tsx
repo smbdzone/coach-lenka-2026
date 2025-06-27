@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Briefcase, Code, Palette, Heart } from "lucide-react";
 
 interface FormData {
   fullName: string;
@@ -61,7 +60,7 @@ export default function MultiStepOnboarding() {
 
   return (
     <div className=" flex items-center justify-center px-4">
-      <div className="w-full p-8 bg-[url('/landingPage/Rectangle10.png')] bg-[length:100%_100%]  bg-center  ">
+      <div className="w-full p-8 bg-[url('/images/background_shapes/Rectangle10.png')] bg-[length:100%_100%]  bg-center  ">
         {/* Step 1 */}
         {currentStep === 1 && (
           <div className="space-y-8">

@@ -42,7 +42,7 @@ export default function Home() {
       </section>
       <section className="relative w-[800px] left-60 top-0.5  z-2 bg-[#272727]">
         <Image
-          src="/landingPage/Vector 20.png"
+          src="/images/ui/orange_divider_strip.png"
           className="w-[800px] h-[40px]"
           alt="vector 20"
           width={800}

@@ -24,7 +24,7 @@ const HeaderSection = () => {
     <nav className="flex items-center justify-between space-x-6 border-b-1 py-5   border-[#FFFFFF]/10">
       <div className="flex items-center">
         <Link href="/" className="text-[#FF5733] font-bold text-xl">
-          <img src="/landingPage/Logo.png" alt="Logo" />
+          <img src="/images/logos/Logo.png" alt="Logo" />
         </Link>
       </div>
 

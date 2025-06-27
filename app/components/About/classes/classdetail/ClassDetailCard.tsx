@@ -20,25 +20,34 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
     {
       id: 1,
       title: "Strength Power Training",
-      images: ["/classes/strength.png", "/classes/strength2.png"],
+      images: [
+        "/images/services/strength.png",
+        "/images/services/strength2.png",
+      ],
     },
     {
       id: 2,
       title: "Weight Loss",
-      images: ["/classes/weightLoose1.png", "/classes/weightLoose.png"],
+      images: [
+        "/images/services/weightLoose1.png",
+        "/images/services/weightLoose.png",
+      ],
     },
     {
       id: 3,
       title: "Functional Training",
       images: [
-        "/classes/functionalTrainnning2.png",
-        "/classes/functionalTrainning.png",
+        "/images/services/functionalTrainnning2.png",
+        "/images/services/functionalTrainning.png",
       ],
     },
     {
       id: 4,
       title: "Online Training",
-      images: ["/classes/onlineClasses.png", "/classes/onlineTrainning2.png"],
+      images: [
+        "/images/services/onlineClasses.png",
+        "/images/services/onlineTrainning2.png",
+      ],
     },
   ];
 
@@ -182,7 +191,7 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                       <button
                         key={index}
                         onClick={() => handlePackageSelection(pkg)}
-                        className="w-full  text-left px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                        className="w-full  text-left px-4 py-3 text-white hover:bg-[url('/images/background_shapes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
                       >
                         {pkg.label}
                       </button>
@@ -211,7 +220,7 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                             setSelectedDay(day);
                             setDaysDropdownOpen(false);
                           }}
-                          className="w-full text-left px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                          className="w-full text-left px-4 py-3 text-white hover:bg-[url('/images/background_shapes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
                         >
                           {day}
                         </button>
@@ -238,7 +247,7 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                         <button
                           key={index}
                           onClick={() => handleTimeSelection(time)}
-                          className="w-full text-left px-4 py-3 text-white hover:bg-[url('/classes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                          className="w-full text-left px-4 py-3 text-white hover:bg-[url('/images/background_shapes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
                         >
                           {time}
                         </button>

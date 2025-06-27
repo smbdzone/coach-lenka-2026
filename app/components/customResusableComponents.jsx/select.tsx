@@ -29,12 +29,12 @@ const CustomSelect = ({ options, onSelect, value }: CustomSelectProps) => {
   };
 
   return (
-    <div className="relative w-full text-white font-medium text-sm">
+    <div className="relative w-full  text-white font-medium text-sm">
       {/* Trigger */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         type="button"
-        className="w-full px-4 py-3 bg-[#191919] border border-white rounded flex justify-between items-center"
+        className="w-full px-4 py-3 bg-[#191919] border border-gray-600 rounded flex justify-between items-center"
       >
         {selected.label}
         <ChevronDown className="w-4 h-4 text-white ml-2" />
@@ -42,12 +42,12 @@ const CustomSelect = ({ options, onSelect, value }: CustomSelectProps) => {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute mt-1 w-full p-2 bg-[#191919] border border-white rounded z-10 shadow-lg">
+        <div className="absolute mt-1 w-full p-2 bg-[#191919] border border-gray-600 rounded z-10 shadow-lg">
           {options.map((option) => (
             <div
               key={option.value}
               onClick={() => handleSelect(option)}
-              className={`px-4 py-3 cursor-pointer hover:bg-white/10 ${
+              className={`px-4 py-3 cursor-pointer border-2 rounded border-transparent hover:border-[rgba(241,92,54,1)] hover:border-dashed ${
                 selected.value === option.value
                   ? "border border-dashed border-[#F15C36] rounded"
                   : ""

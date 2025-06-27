@@ -15,6 +15,7 @@ interface FormData {
   package: string;
   time: string;
   message: string;
+  day: string;
 }
 
 interface FormProps {
@@ -36,6 +37,25 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
     { label: "12PM - 4PM", value: "12PM - 4PM" },
   ];
 
+  const DOptions: Option[] = [
+    {
+      label: "Monday",
+      value: "Monday",
+    },
+    {
+      label: "Tuesday",
+      value: "Tuesday",
+    },
+    {
+      label: "Wednesday",
+      value: "Wednesday",
+    },
+    {
+      label: "Thursday",
+      value: "Thursday",
+    },
+  ];
+
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
     lastName: "",
@@ -45,6 +65,7 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
     package: "",
     time: "",
     message: "",
+    day: "",
   });
 
   const [submitted, setLocalSubmitted] = useState(false);
@@ -70,6 +91,13 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
     setFormData((prev) => ({
       ...prev,
       time: option.value,
+    }));
+  };
+
+  const handleDaySelect = (option: Option) => {
+    setFormData((prev) => ({
+      ...prev,
+      day: option.value,
     }));
   };
 
@@ -164,7 +192,11 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
       </div>
 
       {/* Package & Time */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div
+        className={`grid grid-cols-1 ${
+          formData.package !== "1" ? " w-full" : "md:grid-cols-2"
+        } gap-4`}
+      >
         <div>
           <label className="block text-white text-sm mb-3">
             Choose Package
@@ -175,16 +207,30 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
             value={formData.package}
           />
         </div>
-        <div>
-          <label className="block text-white text-sm mb-3">
-            Preferred Time
-          </label>
-          <CustomSelect
-            options={TOptions}
-            onSelect={handleTimeSelect}
-            value={formData.time}
-          />
-        </div>
+        {formData.package === "1" && (
+          <div>
+            <label className="block text-white text-sm mb-3">
+              Preferred Time
+            </label>
+            <CustomSelect
+              options={TOptions}
+              onSelect={handleTimeSelect}
+              value={formData.time}
+            />
+          </div>
+        )}
+        {formData.package === "1" && (
+          <div>
+            <label className="block text-white text-sm mb-3">
+              Preferred Day
+            </label>
+            <CustomSelect
+              options={DOptions}
+              onSelect={handleDaySelect}
+              value={formData.day}
+            />
+          </div>
+        )}
       </div>
 
       {/* Message */}

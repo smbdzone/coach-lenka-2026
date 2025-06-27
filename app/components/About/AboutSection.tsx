@@ -18,8 +18,8 @@ const AboutSection: React.FC = () => {
       style={{
         backgroundImage: `url(${
           openAbout
-            ? "/landingPage/about_border.png"
-            : "/landingPage/about_border-Sm.png"
+            ? "images/background_shapes/about_border.png"
+            : "images/background_shapes/about_border-Sm.png"
         })`,
       }}
       className={`bg-center bg-no-repeat bg-[length:100%_100%] ${
@@ -31,7 +31,7 @@ const AboutSection: React.FC = () => {
           <div className="flex items-center justify-between relative z-10">
             <h1 className="text-[44px] font-extrabold">About Me</h1>
             <Image
-              src="/landingPage/vectorDown.png"
+              src="/images/icons/vectorDown.png"
               alt="expand"
               width={24}
               height={12}
@@ -45,7 +45,7 @@ const AboutSection: React.FC = () => {
           <div className="z-10 flex flex-col relative lg:flex-row ">
             <div className="absolute top-6 -right-2">
               <Image
-                src="/landingPage/vectorUp.png"
+                src="/images/icons/vectorUp.png"
                 alt="collapse"
                 width={24}
                 height={12}
@@ -73,13 +73,13 @@ const AboutSection: React.FC = () => {
                   <li className="flex items-center gap-2" key={item}>
                     <div className="w-10 h-10 relative">
                       <Image
-                        src="/landingPage/circle.png"
+                        src="/images/icons/circle.png"
                         alt="circle"
                         width={40}
                         height={40}
                       />
                       <Image
-                        src="/landingPage/whiteTick.png"
+                        src="/images/icons/whiteTick.png"
                         alt="tick"
                         width={25}
                         height={25}
@@ -95,7 +95,7 @@ const AboutSection: React.FC = () => {
             {/* Image Section */}
             <div className="relative w-full lg:w-1/2 -top-1 left-4 -ml-15 -z-10">
               <Image
-                src="/landingPage/home_image_3.png"
+                src="/images/trainer/home_image_3.png"
                 alt="about image"
                 width={500}
                 height={550}

@@ -9,7 +9,7 @@ const GoalsSection = () => {
         <div className="absolute top-0 left-0 w-[500px]  h-[500px] overflow-hidden rounded-full">
           <div className="absolute top-0 left-0 w-full h-[740px] overflow-visible">
             <Image
-              src="/landingPage/home_image_2.png"
+              src="/images/trainer/home_image_2.png"
               alt="Athletic woman holding kettlebell"
               width={470}
               height={630}
@@ -24,7 +24,7 @@ const GoalsSection = () => {
       <div className="relative">
         <div className="absolute -top-2 right-30 z-20">
           <Image
-            src="/landingPage/aroowRightUp.png"
+            src="/images/icons/aroowRightUp.png"
             alt=""
             width={20}
             height={20}
@@ -47,13 +47,13 @@ const GoalsSection = () => {
             <div className="w-10 h-10 ">
               <div className="relative">
                 <Image
-                  src="/landingPage/circle.png"
+                  src="/images/icons/circle.png"
                   alt="Circle"
                   width={40}
                   height={40}
                 />
                 <Image
-                  src="/landingPage/tick.png"
+                  src="/images/icons/tick.png"
                   alt="Tick"
                   width={30}
                   height={30}
@@ -67,13 +67,13 @@ const GoalsSection = () => {
             <div className="w-10 h-10 ">
               <div className="relative">
                 <Image
-                  src="/landingPage/circle.png"
+                  src="/images/icons/circle.png"
                   alt="Circle"
                   width={40}
                   height={40}
                 />
                 <Image
-                  src="/landingPage/tick.png"
+                  src="/images/icons/tick.png"
                   alt="Tick"
                   width={30}
                   height={30}
@@ -87,13 +87,13 @@ const GoalsSection = () => {
             <div className="w-10 h-10 ">
               <div className="relative">
                 <Image
-                  src="/landingPage/circle.png"
+                  src="/images/icons/circle.png"
                   alt="Circle"
                   width={40}
                   height={40}
                 />
                 <Image
-                  src="/landingPage/tick.png"
+                  src="/images/icons/tick.png"
                   alt="Tick"
                   width={30}
                   height={30}
@@ -108,13 +108,13 @@ const GoalsSection = () => {
             <div className="w-10 h-10 ">
               <div className="relative">
                 <Image
-                  src="/landingPage/circle.png"
+                  src="/images/icons/circle.png"
                   alt="Circle"
                   width={40}
                   height={40}
                 />
                 <Image
-                  src="/landingPage/tick.png"
+                  src="/images/icons/tick.png"
                   alt="Tick"
                   width={30}
                   height={30}
@@ -131,7 +131,7 @@ const GoalsSection = () => {
         >
           BOOK A FREE CONSULTATION
           <Image
-            src="/landingPage/topRightCornerArrow.png"
+            src="/images/icons/topRightCornerArrow.png"
             alt=""
             width={15}
             height={15}
@@ -139,7 +139,7 @@ const GoalsSection = () => {
         </Link>
         <div className="relative right-4 mt-1">
           <Image
-            src="/landingPage/aroowRightDown.png"
+            src="/images/icons/aroowRightDown.png"
             alt="right corner arrow"
             width={20}
             height={20}

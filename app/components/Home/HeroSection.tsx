@@ -18,7 +18,7 @@ const HeroSection = () => {
       <div className="w-[500px] mt-8 lg:mt-0 relative z-0">
         <div className="relative h-[400px] w-full">
           <Image
-            src="/landingPage/home_image_1.png"
+            src="/images/trainer/home_image_1.png"
             alt="Fitness coach"
             fill
             className="object-contain object-right"

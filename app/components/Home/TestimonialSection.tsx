@@ -15,7 +15,7 @@ const TestimonialSection = () => {
   const [currPeople, setCurrentPeople] = React.useState<number>(0);
   const people: Person[] = [
     {
-      image: "/landingPage/home_image_4.png",
+      image: "/images/trainer/home_image_4.png",
       logo: "/landingPage/Logo.png",
       title: "Wanda",
       role: "School Teacher",
@@ -23,7 +23,7 @@ const TestimonialSection = () => {
         "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.”",
     },
     {
-      image: "/landingPage/home_image_3.png",
+      image: "/images/trainer/home_image_3.png",
       logo: "/landingPage/Logo.png",
       title: "Samina",
       role: "School Teacher",
@@ -31,7 +31,7 @@ const TestimonialSection = () => {
         "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.”",
     },
     {
-      image: "/landingPage/home_image_4.png",
+      image: "/images/trainer/home_image_4.png",
       logo: "/landingPage/Logo.png",
       title: "Jasmine",
       role: "School Teacher",
@@ -39,7 +39,7 @@ const TestimonialSection = () => {
         "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.”",
     },
     {
-      image: "/landingPage/home_image_4.png",
+      image: "/images/trainer/home_image_4.png",
       logo: "/landingPage/Logo.png",
       title: "Bell",
       role: "School Teacher",
@@ -47,7 +47,7 @@ const TestimonialSection = () => {
         "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.”",
     },
     {
-      image: "/landingPage/home_image_4.png",
+      image: "/images/trainer/home_image_4.png",
       logo: "/landingPage/Logo.png",
       title: "Wanda",
       role: "School Teacher",
@@ -132,7 +132,7 @@ const TestimonialSection = () => {
                   className="rounded-full border-2 cursor-pointer border-white bg-transparent text-white w-[110px] h-[40px] flex items-center justify-center"
                 >
                   <Image
-                    src={"/landingPage/whiteArrowLeft.png"}
+                    src={"/images/icons/whiteArrowLeft.png"}
                     alt="Left Arrow"
                     className="w-4 h-4"
                     width={16}
@@ -147,7 +147,7 @@ const TestimonialSection = () => {
                   className="rounded-full border-2 cursor-pointer border-white bg-transparent text-white w-[110px] h-[40px] flex items-center justify-center"
                 >
                   <Image
-                    src={"/landingPage/whiteArrowRight.png"}
+                    src={"/images/icons/whiteArrowRight.png"}
                     alt="Right Arrow"
                     className="w-4 h-4"
                     width={16}

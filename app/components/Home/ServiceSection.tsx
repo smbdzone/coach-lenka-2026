@@ -13,37 +13,37 @@ export default function ServicesSection() {
     {
       id: 1,
       title: "Custom Fitness & Meal Plans",
-      icon: "/landingPage/custom meal plan icon 1.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/custom meal plan icon 1.png", // Placeholder - you can replace with actual icons
       side: "left",
     },
     {
       id: 2,
       title: "Home-Based Exercises",
-      icon: "/landingPage/home based exercise icon 1.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/home based exercise icon 1.png", // Placeholder - you can replace with actual icons
       side: "right",
     },
     {
       id: 3,
       title: "Personalized Progress Tracking",
-      icon: "/landingPage/progress tracking icon 1.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/progress tracking icon 1.png", // Placeholder - you can replace with actual icons
       side: "left",
     },
     {
       id: 4,
       title: "Meal Plans For Weight Loss, Muscle Gain",
-      icon: "/landingPage/meal plans for weight loss icons 1.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/meal plans for weight loss icons 1.png", // Placeholder - you can replace with actual icons
       side: "right",
     },
     {
       id: 5,
       title: "Weekly Workout Plans",
-      icon: "/landingPage/weekly workout plans icon.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/weekly workout plans icon.png", // Placeholder - you can replace with actual icons
       side: "left",
     },
     {
       id: 6,
       title: "Easy-To-Follow Healthy Eating Habits",
-      icon: "/landingPage/healthy eating.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/healthy eating.png", // Placeholder - you can replace with actual icons
       side: "right",
     },
   ];
@@ -63,7 +63,7 @@ export default function ServicesSection() {
           {/* Decorative curved line */}
           <div className="absolute top-0 right-51 w-96 h-32 hidden lg:block">
             <Image
-              src={"/landingPage/arrowLeftDown.png"}
+              src={"/images/icons/arrowLeftDown.png"}
               alt="Decorative Arrow"
               width={340}
               height={128}
@@ -96,14 +96,12 @@ export default function ServicesSection() {
           {/* Center Column - Arrows */}
           <div className="hidden border-x-1 border-white/25 lg:flex flex-col items-center justify-center space-y-22 py-12">
             {[1, 2, 3].map((_, index) => (
-              <div key={index}>
-                <Image
-                  src="/landingPage/serviceArrowDown.png"
-                  alt="service arrow down "
-                  width={20}
-                  height={20}
-                />
-              </div>
+              <img
+                key={index}
+                src="/images/icons/serviceArrowDown.png"
+                alt="service arrow down"
+                className="h-3 arrow"
+              />
             ))}
           </div>
 

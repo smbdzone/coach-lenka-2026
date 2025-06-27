@@ -74,13 +74,13 @@ export default function ContactForm() {
             {contactHeaders.map((item, idx) => (
               <div
                 key={idx}
-                className="border-2 border-transparent cursor-pointer transition-all duration-200 border-dashed hover:border-orange-500 rounded-lg p-4 bg-[#191919] h-[120px] flex items-center justify-between"
+                className="border-2 border-transparent cursor-pointer transition-all duration-200 hover:border-dashed hover:border-[rgba(241,92,54,1)] rounded-lg p-4 bg-[#191919] h-[120px] flex items-center justify-between"
               >
                 <div>
                   <p className="text-[rgba(255, 255, 255, 1)] text-[16px]">
                     {item.label}
                   </p>
-                  <p className="text-white font-semibold text-[20px]">
+                  <p className="text-white font-semibold text-[18px]">
                     {item.value}
                   </p>
                 </div>

@@ -5,7 +5,7 @@ const services = [
   {
     title: "Custom Fitness &",
     highlight: "Meal Plans",
-    imageSrc: "/classes/strength.png",
+    imageSrc: "/images/services/strength.png",
     description: [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
       "It has been the industry's standard dummy text ever since the 1500s.",
@@ -17,7 +17,7 @@ const services = [
   {
     title: "Home-Based",
     highlight: "Exercises",
-    imageSrc: "/classes/onlineClasses.png",
+    imageSrc: "/images/services/onlineClasses.png",
     description: [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
       "It has been the industry's standard dummy text ever since the 1500s.",
@@ -29,7 +29,7 @@ const services = [
   {
     title: "Personalized",
     highlight: "Progress Tracking",
-    imageSrc: "/classes/strength.png",
+    imageSrc: "/images/services/strength.png",
     description: [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
       "It has been the industry's standard dummy text ever since the 1500s.",
@@ -41,7 +41,7 @@ const services = [
   {
     title: "Meal Plans For Weight",
     highlight: "Loss, Muscle Gain",
-    imageSrc: "/classes/weightLoose.png",
+    imageSrc: "/images/services/weightLoose.png",
     description: [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
       "It has been the industry's standard dummy text ever since the 1500s.",
@@ -53,7 +53,7 @@ const services = [
   {
     title: "Weekly workout",
     highlight: "Plans",
-    imageSrc: "/classes/weightLoose1.png",
+    imageSrc: "/images/services/weightLoose1.png",
     description: [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
       "It has been the industry's standard dummy text ever since the 1500s.",
@@ -65,7 +65,7 @@ const services = [
   {
     title: "Easy-to-follow",
     highlight: "Healthy Eating Habits",
-    imageSrc: "/classes/strength.png",
+    imageSrc: "/images/services/strength.png",
     description: [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
       "It has been the industry's standard dummy text ever since the 1500s.",

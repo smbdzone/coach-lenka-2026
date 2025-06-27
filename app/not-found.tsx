@@ -11,7 +11,7 @@ export default function NotFound() {
         The page you are looking for does not exist or has been moved.
       </p>
       <Link href="/">
-        <button className="bg-[rgba(241,92,54,1)] hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-full transition">
+        <button className="bg-[rgba(241,92,54,1)] hover:cursor-pointer text-white font-semibold px-6 py-3 rounded-full transition">
           Go to Homepage
         </button>
       </Link>

@@ -94,13 +94,13 @@ const FeaturesSection: FC = () => {
           </div>
 
           {/* Center Column - Arrows */}
-          <div className="hidden lg:flex flex-col items-center justify-between border-x border-white/25 py-7 space-y-24">
+          <div className="hidden lg:flex flex-col items-center justify-between overflow-hidden border-x border-white/25 py-7 space-y-24">
             {[1, 2, 3].map((_, index) => (
               <img
                 key={index}
-                src="/landingPage/serviceArrowDown.png"
+                src="/images/icons/serviceArrowDown.png"
                 alt="service arrow down"
-                className="h-3"
+                className="h-3 arrow"
               />
             ))}
           </div>
