@@ -1,5 +1,29 @@
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Folder Structure
+
+```
+my-first-app/
+├── app/
+│   └── page.tsx
+├── public/
+├── styles/
+├── node_modules/
+├── package.json
+├── tsconfig.json
+├── next.config.js
+└── README.md
+```
+
+- `app/`: Contains your application pages and components.
+- `public/`: Static assets like images.
+- `styles/`: CSS or other style files.
+- `node_modules/`: Project dependencies.
+- `package.json`: Project metadata and scripts.
+- `tsconfig.json`: TypeScript configuration.
+- `next.config.js`: Next.js configuration.
+- `README.md`: Project documentation.
+
 ## Getting Started
 
 First, run the development server:
