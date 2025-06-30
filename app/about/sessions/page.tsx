@@ -1,6 +1,6 @@
 "use client";
+import SessionCard from "@/app/components/aboutSections/SessionCard";
 import React from "react";
-import SessionCard from "@/app/components/About/sessions/SessionCard";
 
 interface sessionsProps {
   sessionNumber: number;
@@ -63,9 +63,10 @@ const page = () => {
             }  ${
               session.sessionNumber === 16
                 ? ""
-                : "bg-[url('/session/sessionBorderBottom.png')] bg-cover px-4"
+                : "bg-[url('/images/background_shapes/sessionBorderBottom.png')] bg-cover px-4"
             } `}
           >
+            {/* session card */}
             <SessionCard
               sessionNumber={session.sessionNumber}
               sessionTitle={session.sessionTitle}

@@ -1,4 +1,4 @@
-import MainClassSection from "@/app/components/About/classes/mainClassSection/MainClassSection";
+import MainClassSection from "@/app/components/aboutSections/classesSections/mainClassSections/MainClassSection";
 import React from "react";
 
 const page = () => {

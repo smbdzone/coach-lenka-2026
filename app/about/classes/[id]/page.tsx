@@ -1,6 +1,6 @@
 "use client";
 
-import ClassDetailCard from "@/app/components/About/classes/classdetail/ClassDetailCard";
+import ClassDetailCard from "@/app/components/aboutSections/classesSections/ClassDetailCard";
 import { useParams } from "next/navigation";
 import React from "react";
 

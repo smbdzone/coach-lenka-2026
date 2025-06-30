@@ -1,16 +1,17 @@
-import ContactConsultation from "@/app/components/contact/ContactConsultation";
-import ContactForm from "@/app/components/contact/ContactForm";
-import ContactHaveQuestion from "@/app/components/contact/ContactHaveQuestion";
+import ContactConsultation from "@/app/components/contactSections/ContactConsultation";
+import ContactFormSection from "@/app/components/contactSections/ContactFormSection";
+
+import ContactHaveQuestion from "@/app/components/contactSections/ContactHaveQuestion";
 import React from "react";
 
 const contact = () => {
   return (
     <div className=" bg-[#272727] flex flex-col">
-      <div className="bg-[url(/contact/contactBorderBottom.png)] mb-3 bg-cover bg-no-repeat overflow-hidden bg-center isolate">
+      <div className="bg-[url(/images/background_shapes/contactBorderBottom.png)] mb-3 bg-cover bg-no-repeat overflow-hidden bg-center isolate">
         <ContactHaveQuestion />
       </div>
       <div className="px-6 lg:px-12 py-8 lg:py-16">
-        <ContactForm />
+        <ContactFormSection />
       </div>
       <div className="px-6 lg:px-12 py-8 lg:py-16">
         <ContactConsultation />

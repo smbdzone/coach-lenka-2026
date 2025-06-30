@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import LayoutWrapper from "./components/LayoutWrapper";
+import LayoutWrapper from "./components/shared/layout/LayoutWrapper";
 
 // Load Poppins with CSS variable
 const poppins = Poppins({
