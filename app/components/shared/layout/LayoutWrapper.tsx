@@ -15,7 +15,8 @@ export default function LayoutWrapper({
   const hideLayout =
     pathname === "/login" ||
     pathname === "/signup" ||
-    pathname === "/dashboard";
+    pathname === "/dashboard" ||
+    pathname.startsWith("/dashboard/");
 
   return (
     <>
