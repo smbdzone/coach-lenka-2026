@@ -5,7 +5,7 @@ import Image from "next/image";
 import { clients as initialClients } from "@/app/data/client"; // renamed to avoid conflict
 import { ChevronUp, Delete } from "lucide-react";
 import Button from "../shared/common/Button";
-import DeletePopUp from "./DeletePopUp";
+import DeletePopUp from "../shared/common/DeletePopUp";
 import Table from "../shared/common/Table";
 
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50];
@@ -196,7 +196,80 @@ const ClientsTable = ({ search }: ClientProps) => {
             </tbody>
           </table> */}
           <Table
-            columns={["ID", "Name", "Email", "Sessions", "Classes", "Status"]}
+            columns={[
+              {
+                key: "id",
+                label: "ID",
+                render: (_, row) => (
+                  <div className="flex items-center gap-2">
+                    <label className="relative inline-flex items-center cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={selectedClients.includes(row.id)}
+                        className="peer appearance-none w-4 h-4 border border-white/30 bg-transparent rounded checked:bg-[rgba(241,92,54,0.2)] checked:border-[rgba(241,92,54,1)]"
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedClients((prev) => [...prev, row.id]);
+                          } else {
+                            setSelectedClients((prev) =>
+                              prev.filter((id) => id !== row.id),
+                            );
+                          }
+                        }}
+                      />
+                      <svg
+                        className="absolute w-3 h-3 text-white hidden peer-checked:block left-[2px] top-[3px]"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M5 13l4 4L19 7"
+                        />
+                      </svg>
+                    </label>
+                    #{row.id}
+                  </div>
+                ),
+              },
+              {
+                key: "name",
+                label: "Name",
+                render: (_, row) => (
+                  <div className="flex items-center gap-2">
+                    <Image
+                      src={row.image}
+                      alt={row.name}
+                      width={28}
+                      height={28}
+                      className="rounded-full object-cover"
+                    />
+                    {row.name}
+                  </div>
+                ),
+              },
+              { key: "email", label: "Email" },
+              { key: "sessions", label: "Sessions" },
+              { key: "classes", label: "Classes" },
+              {
+                key: "status",
+                label: "Status",
+                render: (value) => (
+                  <span
+                    className={`px-2 py-1 rounded-full text-xs font-medium ${
+                      value === "Active"
+                        ? "bg-green-700 text-green-200"
+                        : "bg-gray-700 text-gray-400"
+                    }`}
+                  >
+                    {value}
+                  </span>
+                ),
+              },
+            ]}
             data={paginatedClients}
             selectedClients={selectedClients}
             setSelectedClients={setSelectedClients}

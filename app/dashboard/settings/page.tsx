@@ -1,6 +1,8 @@
 import Button from "@/app/components/shared/common/Button";
 import React from "react";
 import Image from "next/image";
+import SettingsCard from "@/app/components/dashboardSections/SettingsCard";
+import { User, Users } from "lucide-react";
 
 const page = () => {
   return (
@@ -26,6 +28,24 @@ const page = () => {
           >
             LK
           </Button>
+        </div>
+      </div>
+      <div className="mt-15">
+        <div className="max-w-4xl ">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <SettingsCard
+              title="Profile"
+              description="Manage your profile and contact details"
+              Icon={"/images/icons/gg_profile.png"}
+              href="/dashboard/settings/profile"
+            />
+            <SettingsCard
+              title="Team"
+              description="Manage your team roles and their contact details"
+              Icon={"/images/icons/ri_team-fill.png"}
+              href="/dashboard/settings/team"
+            />
+          </div>
         </div>
       </div>
     </div>

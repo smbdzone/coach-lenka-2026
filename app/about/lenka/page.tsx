@@ -1,4 +1,3 @@
-import AboutSection from "@/app/components/AboutSections/AboutSection";
 import React from "react";
 import Image from "next/image";
 import ContactConsultation from "@/app/components/contactSections/ContactConsultation";

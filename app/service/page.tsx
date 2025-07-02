@@ -1,5 +1,5 @@
 import React from "react";
-import ArrowRightSection from "../components/customResusableComponents.jsx/ArrowRightSectionAnimated";
+
 import FeaturesSection from "../components/serviceSections/Service";
 
 const Service = () => {

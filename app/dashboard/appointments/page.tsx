@@ -1,14 +1,56 @@
 "use client";
 import Button from "@/app/components/shared/common/Button";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Search } from "lucide-react";
+import AppointmentCard from "@/app/components/dashboardSections/AppointmentCard";
+import AddAppointment from "@/app/components/dashboardSections/AppointmentAdd";
+import AppointmentGridCalender from "@/app/components/dashboardSections/AppointmentGridCalender";
 
 const page = () => {
   const [search, setSearch] = React.useState("");
   const [isFlex, setIsFlex] = React.useState(true);
+  const [addNewAppointment, setAddNewAppointment] = React.useState(false);
+  const [currentDate, setCurrentDate] = useState(new Date());
+  const [currentAppointmentType, setCurrentAppointmentType] = useState(1);
+  const [showAppointmentTypes, setShowAppointmentTypes] = useState(false);
+  const [selectedAppointmentType, setSelectedAppointmentType] = useState({
+    name: "All Appointments",
+  });
+
+  const appointmentTypes = [
+    { id: 1, name: "All Appointments" },
+    { id: 2, name: "Pending" },
+    { id: 3, name: "Active" },
+    { id: 4, name: "Finished" },
+    { id: 5, name: "In Progress" },
+    { id: 6, name: "Delayed" },
+    { id: 7, name: "Completed" },
+  ];
+
+  const goToPreviousMonth = () => {
+    setCurrentDate(
+      (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1),
+    );
+  };
+
+  const goToNextMonth = () => {
+    setCurrentDate(
+      (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1),
+    );
+  };
+
+  useEffect(() => {
+    const currentType = appointmentTypes.find(
+      (type) => type.id === currentAppointmentType,
+    );
+    if (currentType) {
+      setSelectedAppointmentType(currentType);
+    }
+  }, [currentAppointmentType]);
+
   return (
-    <div className="px-8">
+    <div className="px-2 ">
       <div className="flex justify-between">
         <h1 className="text-[30px] font-bold">Appointments</h1>
         <div className="flex gap-2">
@@ -32,13 +74,13 @@ const page = () => {
           </Button>
         </div>
       </div>
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center relative">
         <div className="mt-4 relative w-[250px]">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search Clients"
+            placeholder="Search"
             className="w-full h-12 px-4 border border-gray-700 rounded-lg bg-transparent text-white focus:outline-none focus:border-[rgba(241,92,54,1)]"
           />
           <Button
@@ -65,7 +107,12 @@ const page = () => {
             </div>
           </div>
 
-          <Button className="bg-[rgba(241,92,54,1)] px-4 rounded-xl py-3 text-white mt-4 ml-2 flex items-center gap-2">
+          <Button
+            onClick={() => {
+              setAddNewAppointment(true);
+            }}
+            className={`bg-[#df6648]  px-4 rounded-xl py-3 text-white mt-4 ml-2 flex items-center gap-2`}
+          >
             <Image
               src="/images/icons/plus.png"
               alt="Add Appointment"
@@ -76,10 +123,20 @@ const page = () => {
             Add Appointment
           </Button>
         </div>
+        {addNewAppointment && (
+          <div className="absolute top-20 right-0 ">
+            <AddAppointment setAddNewAppointment={setAddNewAppointment} />
+          </div>
+        )}
       </div>
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Button className=" px-4 rounded-xl py-3 text-white mt-4 flex items-center gap-2">
+        <div className="flex items-center gap-4 relative">
+          <Button
+            onClick={() => {
+              setShowAppointmentTypes(!showAppointmentTypes);
+            }}
+            className=" px-4 rounded-xl py-3 text-white mt-4 flex items-center gap-2"
+          >
             <Image
               src="/images/icons/allOppointments.png"
               alt="Print Appointments"
@@ -87,10 +144,39 @@ const page = () => {
               height={20}
               className="w-5 h-5"
             />
-            All Appointments
+            {appointmentTypes
+              .filter((type) => type.id === currentAppointmentType)
+              .map((type) => (
+                <span key={type.id} className="text-white font-semibold">
+                  {type.name}
+                </span>
+              ))}
           </Button>
+          {showAppointmentTypes && (
+            <div className="absolute top-15 flex flex-col left-5 bg-[#191919] rounded-lg shadow-lg z-10">
+              {appointmentTypes.map((type) => (
+                <Button
+                  key={type.id}
+                  onClick={() => {
+                    setCurrentAppointmentType(type.id);
+                    setShowAppointmentTypes(false);
+                  }}
+                  className={`px-4 py-2 text-white hover:bg-[rgba(241,92,54,0.1)] ${
+                    currentAppointmentType === type.id
+                      ? "bg-[rgba(241,92,54,1)]"
+                      : ""
+                  }`}
+                >
+                  {type.name}
+                </Button>
+              ))}
+            </div>
+          )}
           <div className="flex justify-between items-center gap-4 mt-4">
-            <Button className="  rounded px-2 py-1 bg-[#191919] border-white/20 border  text-white  flex items-center gap-2">
+            <Button
+              onClick={goToPreviousMonth}
+              className="  rounded px-2 py-1 bg-[#191919] border-white/20 border  text-white  flex items-center gap-2"
+            >
               <Image
                 src="/images/icons/whiteArrowLeft.png"
                 alt="Print Appointments"
@@ -99,8 +185,16 @@ const page = () => {
                 className="w-4 h-4"
               />
             </Button>
-            <p>April</p>
-            <Button className="rounded px-2 py-1 bg-[#191919] border-white/20 border  text-white  flex items-center gap-2">
+            <p>
+              {currentDate.toLocaleString("default", {
+                month: "long",
+                year: "numeric",
+              })}
+            </p>
+            <Button
+              onClick={goToNextMonth}
+              className="rounded px-2 py-1 bg-[#191919] border-white/20 border  text-white  flex items-center gap-2"
+            >
               <Image
                 src="/images/icons/whiteArrowRight.png"
                 alt="Print Appointments"
@@ -142,6 +236,20 @@ const page = () => {
           </div>
         </div>
       </div>
+
+      {isFlex ? (
+        <div>
+          <AppointmentCard selectedAppointmentType={selectedAppointmentType} />
+        </div>
+      ) : (
+        <div>
+          <AppointmentGridCalender
+            goToPreviousMonth={goToPreviousMonth}
+            goToNextMonth={goToNextMonth}
+            currentDate={currentDate}
+          />
+        </div>
+      )}
     </div>
   );
 };

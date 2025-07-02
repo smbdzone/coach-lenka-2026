@@ -49,21 +49,24 @@ const Sidebar = () => {
   return (
     <nav className="flex-1">
       {sidebarItems.map((item, index) => {
-        const isActive = pathname === item.path;
+        const isActive =
+          item.path === "/dashboard/settings"
+            ? pathname.startsWith("/dashboard/settings")
+            : pathname === item.path;
 
         return (
           <Link
             href={item.path}
             key={index}
             className={`group relative px-4 py-2 rounded-md mb-4 flex items-center gap-2 cursor-pointer overflow-hidden
-    ${
-      isActive
-        ? "opacity-100 text-[rgba(241,92,54,1)]  bg-[url('/images/background_shapes/dashboardListBorder.png')] bg-no-repeat bg-[length:100%_100%] transition-all duration-200 rounded-md"
-        : "text-white hover:text-[rgba(241,92,54,1)]"
-    }
-  `}
+              ${
+                isActive
+                  ? "opacity-100 text-[rgba(241,92,54,1)] bg-[url('/images/background_shapes/dashboardListBorder.png')] bg-no-repeat bg-[length:100%_100%] transition-all duration-200 rounded-md"
+                  : "text-white hover:text-[rgba(241,92,54,1)]"
+              }
+            `}
           >
-            {/* Hover background image applied as pseudo background layer */}
+            {/* Hover background image as pseudo background */}
             {!isActive && (
               <div className="absolute inset-0 z-0 group-hover:opacity-100 opacity-0 bg-[url('/images/background_shapes/dashboardListBorder.png')] bg-no-repeat bg-[length:100%_100%] transition-all duration-200 rounded-md" />
             )}
@@ -74,20 +77,24 @@ const Sidebar = () => {
                 <Image
                   src={item.logo}
                   alt={item.label}
-                  fill
-                  className={`object-contain ${
+                  width={60}
+                  height={60}
+                  className={`object-contain absolute top-0 left-0 ${
                     isActive ? "opacity-0" : "group-hover:opacity-0"
                   }`}
+                  style={{ height: "20px", width: "60px" }} // ✅ Maintain aspect ratio
                 />
                 <Image
                   src={item.hoverLogo}
                   alt={`${item.label} Hover`}
-                  fill
-                  className={`object-contain ${
+                  width={60}
+                  height={60}
+                  className={`object-contain absolute top-0 left-0 ${
                     isActive
                       ? "opacity-100"
                       : "opacity-0 group-hover:opacity-100"
                   }`}
+                  style={{ height: "20px", width: "60px" }} // ✅ Maintain aspect ratio
                 />
               </div>
               <p>{item.label}</p>

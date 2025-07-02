@@ -1,15 +1,19 @@
 // app/dashboard/layout.tsx
+"use client";
 import "@/app/globals.css";
 import Sidebar from "@/app/components/dashboardSections/SideBar";
 import Image from "next/image";
 import { ReactNode } from "react";
-
-export const metadata = {
-  title: "Dashboard",
-  description: "Admin dashboard layout with sidebar",
-};
+import { usePathname } from "next/navigation";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const changeBgColor =
+    pathname === "/dashboard/appointments" ||
+    pathname === "/dashboard/classes " ||
+    pathname === "/dashboard/settings/team"
+      ? "bg-[#191919]"
+      : "bg-[#272727]";
   return (
     <div className="flex h-screen text-white bg-[#272727] font-sans">
       {/* Sidebar Section */}
@@ -17,11 +21,11 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         {/* Logo */}
         <div className="flex justify-center items-center mb-8">
           <Image
-            src="/images/logos/logo.png"
+            src="/images/logos/Logo.png"
             alt="Logo"
             width={150}
             height={40}
-            className="object-contain"
+            style={{ height: "30px", width: "150px" }} // Maintain aspect ratio
           />
         </div>
 
@@ -43,7 +47,9 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 p-5 overflow-y-auto scrollBarHidden">
+      <main
+        className={`flex-1 p-5 overflow-y-auto scrollBarHidden ${changeBgColor}`}
+      >
         {children}
       </main>
     </div>

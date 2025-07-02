@@ -6,7 +6,9 @@ import {
   MultiStepOnboarding,
   TestimonialSection,
 } from "./components/homeSections";
-import AboutSection from "./components/AboutSections/AboutSection";
+
+import AboutSection from "@/app/components/aboutSections/AboutSection";
+
 import Image from "next/image";
 
 export default function Home() {

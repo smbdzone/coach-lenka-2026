@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import CustomSelect from "../customResusableComponents.jsx/select";
+import CustomSelect from "../shared/common/SelectField";
 
 interface Option {
   label: string;
