@@ -6,65 +6,64 @@ import Button from "../shared/common/Button";
 interface Service {
   id: number;
   title: string;
-  icon: string; // URL to the icon image
-  side: "left" | "right"; // Determines the column position
+  icon: string;
+  side: "left" | "right";
 }
+
 export default function ServicesSection() {
   const services: Service[] = [
     {
       id: 1,
       title: "Custom Fitness & Meal Plans",
-      icon: "/images/icons/custom meal plan icon 1.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/custom meal plan icon 1.png",
       side: "left",
     },
     {
       id: 2,
       title: "Home-Based Exercises",
-      icon: "/images/icons/home based exercise icon 1.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/home based exercise icon 1.png",
       side: "right",
     },
     {
       id: 3,
       title: "Personalized Progress Tracking",
-      icon: "/images/icons/progress tracking icon 1.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/progress tracking icon 1.png",
       side: "left",
     },
     {
       id: 4,
       title: "Meal Plans For Weight Loss, Muscle Gain",
-      icon: "/images/icons/meal plans for weight loss icons 1.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/meal plans for weight loss icons 1.png",
       side: "right",
     },
     {
       id: 5,
       title: "Weekly Workout Plans",
-      icon: "/images/icons/weekly workout plans icon.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/weekly workout plans icon.png",
       side: "left",
     },
     {
       id: 6,
       title: "Easy-To-Follow Healthy Eating Habits",
-      icon: "/images/icons/healthy eating.png", // Placeholder - you can replace with actual icons
+      icon: "/images/icons/healthy eating.png",
       side: "right",
     },
   ];
 
-  const leftServices = services.filter((service) => service.side === "left");
-  const rightServices = services.filter((service) => service.side === "right");
+  const leftServices = services.filter((s) => s.side === "left");
+  const rightServices = services.filter((s) => s.side === "right");
 
   return (
-    <div className=" text-white p-8 relative overflow-hidden">
-      {/* Header with decorative line */}
-      <div className="max-w-6xl mx-auto">
-        <div className="relative mb-16">
-          <h1 className="text-5xl md:text-[50px] font-bold mb-8">
+    <div className="text-white py-6  md:px-12 relative overflow-hidden">
+      <div className="max-w-7xl sm:mx-auto">
+        {/* Heading */}
+        <div className="relative mb-8 sm:mb-16 sm:text-center lg:text-left">
+          <h1 className="text-[19px]  sm:text-5xl font-bold mb-8">
             My <span className="text-[rgba(241,92,54,1)]">Services</span>
           </h1>
-
-          {/* Decorative curved line */}
-          <div className="absolute top-0 right-51 w-96 h-32 hidden lg:block">
+          <div className="hidden lg:block absolute top-0 right-58">
             <Image
-              src={"/images/icons/arrowLeftDown.png"}
+              src="/images/icons/arrowLeftDown.png"
               alt="Decorative Arrow"
               width={340}
               height={128}
@@ -72,64 +71,70 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid lg:grid-cols-[1fr_80px_1fr] gap-8 px-16 items-start">
+        {/* Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_60px_1fr] gap-y-6 sm:gap-y-12 gap-x-6 items-start">
           {/* Left Column */}
-          <div className="space-y-8 ">
-            {leftServices.map((service, index) => (
-              <div key={service.id} className="flex items-center gap-6 group">
-                <div className="w-20 h-20   bg-gray-800 rounded-full flex items-center justify-center text-2xl flex-shrink-0 hover:bg-gray-700 transition-colors">
+          <div className="space-y-8">
+            {leftServices.map((service) => (
+              <div
+                key={service.id}
+                className="flex  items-center gap-4 sm:gap-6"
+              >
+                <div className="min-w-[60px] w-16 h-16 sm:w-20 sm:h-20 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition">
                   <Image
                     src={service.icon}
                     alt="icon"
-                    className="w-20 h-20 relative cursor-pointer  bottom-4"
-                    width={80}
-                    height={80}
+                    width={60}
+                    height={60}
+                    className="w-12 sm:w-16 h-auto relative bottom-1"
                   />
                 </div>
-                <div>
-                  <h3 className="text-[20px] leading-tight">{service.title}</h3>
-                </div>
+                <h3 className="text-[15px] sm:text-[20px] leading-tight">
+                  {service.title}
+                </h3>
               </div>
             ))}
           </div>
 
-          {/* Center Column - Arrows */}
-          <div className="hidden border-x-1 border-white/25 lg:flex flex-col items-center justify-center space-y-22 py-12">
-            {[1, 2, 3].map((_, index) => (
-              <img
-                key={index}
+          {/* Center Arrows */}
+          <div className="hidden h-full lg:flex flex-col items-center justify-between border-x border-white/20 py-6">
+            {[1, 2, 3].map((_, i) => (
+              <Image
+                width={20}
+                height={12}
+                key={i}
                 src="/images/icons/serviceArrowDown.png"
-                alt="service arrow down"
+                alt="arrow"
                 className="h-3 arrow"
               />
             ))}
           </div>
 
           {/* Right Column */}
-          <div className="space-y-8 ">
-            {rightServices.map((service, index) => (
-              <div key={service.id} className="flex items-center gap-6 group">
-                <div className="w-20 h-20 bg-gray-800 rounded-full flex items-center justify-center text-2xl flex-shrink-0 hover:bg-gray-700 transition-colors">
+          <div className="space-y-8">
+            {rightServices.map((service) => (
+              <div
+                key={service.id}
+                className="flex items-center gap-4 sm:gap-6"
+              >
+                <div className="min-w-[60px] w-16 h-16 sm:w-20 sm:h-20 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition">
                   <Image
                     src={service.icon}
                     alt="icon"
-                    className="w-20 h-20 relative bottom-4 cursor-pointer"
-                    width={80}
-                    height={80}
+                    width={60}
+                    height={60}
+                    className="w-12 sm:w-16 h-auto relative bottom-1"
                   />
                 </div>
-                <div>
-                  <h3 className="leading-tight text-[20px] ">
-                    {service.title}
-                  </h3>
-                </div>
+                <h3 className="text-[15px] sm:text-[20px] leading-tight">
+                  {service.title}
+                </h3>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Learn More Button */}
+        {/* CTA Button */}
         <div className="flex justify-center mt-16">
           <Button
             type="button"

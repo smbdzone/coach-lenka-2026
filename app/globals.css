@@ -228,3 +228,9 @@ body {
 #scrollBarHidden::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
+
+@media (width<=425px) {
+  #home_main_heading {
+    font-size: "20px";
+  }
+}

@@ -1,21 +1,65 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 
+// Custom hook to get window width
+const useWindowWidth = () => {
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    const handleResize = () => setWidth(window.innerWidth);
+    setWidth(window.innerWidth); // set initially
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  return width;
+};
+
 const HeroSection = () => {
+  const width = useWindowWidth();
+
+  // Example usage: adjust text size conditionally (you can remove if not needed)
+  const textSize = width < 425 ? "text-[30px]" : "text-[32px]";
+  const imagePosition = width < 425 ? "top-2" : "top-0";
+
+  const newTextSize = width < 375 ? "text-[18px]" : "text-[30px]";
+
+  const whichTextSize = width < 375 ? newTextSize : textSize;
+
   return (
-    <div className="container mx-auto px-4  pt-10 lg:pt-7 flex flex-col  lg:flex-row items-center">
-      <div className="lg:w-1/2 z-10">
-        <h1 className="text-4xl md:text-6xl lg:text-[58px] relative bottom-4 font-extrabold leading-tight tracking-wider">
-          UNLEASH
+    <div className="flex items-center justify-between sm:py-5 sm:px-4 container mx-auto flex-row ">
+      {/* Text Section */}
+      <div className="w-1/2 text-left">
+        <h1
+          className={`font-extrabold leading-tight relative left-5 tracking-wide ${whichTextSize}  sm:text-[35px] md:text-[40px] lg:text-[52px] `}
+        >
+          <span className="text-white">UNLEASH</span>
           <br />
           YOUR
           <br />
           INNER
           <br />
-          STRENGTH <span className="text-yellow-400">💪</span>
+          STRENGTH <span className="text-yellow-400 hidden sm:inline">💪</span>
         </h1>
       </div>
-      <div className="w-[500px] mt-8 lg:mt-0 relative z-0">
+
+      {/* Image Section */}
+      <div className="w-1/2 flex justify-end sm:hidden">
+        <div
+          className={`relative right-3 ${imagePosition} h-[320px] top-3 sm:h-[280px] md:h-[340px] lg:h-[400px] w-[500px]`}
+        >
+          <Image
+            src="/images/trainer/home_image_1.png"
+            alt="Fitness coach"
+            className="w-[250px] h-[250px] sm:hidden"
+            priority
+            width={400}
+            height={400}
+          />
+        </div>
+      </div>
+      <div className="w-[500px] mt-8 lg:mt-0 relative z-0 hidden sm:inline-block">
         <div className="relative h-[400px] w-full">
           <Image
             src="/images/trainer/home_image_1.png"

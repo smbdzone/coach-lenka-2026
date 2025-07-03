@@ -22,7 +22,7 @@ export default function LayoutWrapper({
     <>
       {/* header and footer are not needed on login and signup pages */}
       {!hideLayout && (
-        <header className="px-6 lg:px-16 bg-[#272727] text-white">
+        <header className="px-3 sm:px-6 lg:px-16 bg-[#272727] text-white">
           <HeaderSection />
         </header>
       )}
