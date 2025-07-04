@@ -24,10 +24,10 @@ const AboutSection: React.FC = () => {
           })`,
         }}
         className={`bg-center bg-no-repeat hidden sm:block bg-[length:100%_100%] ${
-          openAbout ? "max-h-[520px]" : ""
+          openAbout ? "max-h-[480px] lg:max-h-[520px]" : ""
         }`}
       >
-        <div className="px-15 py-1 gap-4">
+        <div className="lg:px-15 px-7 py-1 gap-4">
           {!openAbout && (
             <div className="flex items-center justify-between relative z-10">
               <h1 className="text-[44px] font-extrabold">About Me</h1>
@@ -43,7 +43,7 @@ const AboutSection: React.FC = () => {
           )}
 
           {openAbout && (
-            <div className="z-10 flex flex-col relative lg:flex-row ">
+            <div className="z-10 flex  relative flex-row ">
               <div className="absolute top-6 -right-2">
                 <Image
                   src="/images/icons/vectorUp.png"
@@ -56,10 +56,12 @@ const AboutSection: React.FC = () => {
               </div>
 
               {/* Text content */}
-              <div className="flex flex-col gap-4 mt-15 lg:w-1/2 z-10">
-                <h1 className="text-[44px] font-extrabold">About Me</h1>
+              <div className="flex flex-col gap-4 mt-7 lg:mt-15 lg:w-1/2 z-10">
+                <h1 className="text-[35px] lg:text-[44px] font-extrabold">
+                  About Me
+                </h1>
                 <div>
-                  <h3 className="text-[27.48px]">
+                  <h3 className="text-[22px] lg:text-[27.48px]">
                     Hi, I’m Lenka. Your Fitness Coach! 👋
                   </h3>
                   <p className="text-[17.59px] text-white/50">
@@ -71,7 +73,7 @@ const AboutSection: React.FC = () => {
                     through personalized fitness plans.
                   </p>
                 </div>
-                <ul className="text-[17.59px] text-white space-y-4">
+                <ul className="text-[17.59px] text-white space-x-2 lg:space-y-4">
                   {aboutList.map((item, i) => (
                     <li className="flex items-center gap-2" key={item}>
                       <div className="w-10 h-10 relative">
@@ -96,18 +98,18 @@ const AboutSection: React.FC = () => {
               </div>
 
               {/* Image Section */}
-              <div className="relative w-full lg:w-1/2 -top-1 left-4 -ml-15 -z-10">
+              <div className="relative w-full lg:w-1/2 lg:-top-1 top-10 left-4 -ml-15 -z-10">
                 <Image
                   src="/images/trainer/home_image_3.png"
                   alt="about image"
                   width={500}
                   height={550}
-                  className="w-[500px] h-full object-cover object-top max-h-[550px]"
+                  className="lg:w-[500px] max-h-[400px] w-[600px] lg:object-cover lg:object-top lg:max-h-[550px]"
                 />
               </div>
 
               {/* Animated Strips */}
-              <div className="absolute top-[350px] right-[-600px] w-full -rotate-[35deg] pointer-events-none z-50">
+              <div className="absolute hidden lg:inline-block top-[330px] right-[-600px] w-full -rotate-[50deg] lg:-rotate-[35deg] pointer-events-none z-50">
                 {/* BACK STRIP */}
                 <div className="relative w-full h-[30px] -rotate-6 bottom-10 bg-[#333946] flex items-center">
                   <div className="animate-marquee whitespace-nowrap flex items-center">
@@ -149,11 +151,11 @@ const AboutSection: React.FC = () => {
         bg-none 
       `}
       >
-        <div className="px-4 sm:px-8 py-2 sm:py-6 gap-4 max-w-7xl mx-auto">
+        <div className="px-3 sm:px-8 py-1 sm:py-6 gap-4 max-w-7xl mx-auto">
           {/* Collapsed */}
           {!openAbout && (
             <div className="flex items-center justify-between relative z-10">
-              <h1 className="text-[32px] sm:text-[44px] font-extrabold">
+              <h1 className="text-[19px] sm:text-[44px] font-extrabold">
                 About Me
               </h1>
               <Image
@@ -161,7 +163,7 @@ const AboutSection: React.FC = () => {
                 alt="expand"
                 width={24}
                 height={12}
-                className="w-6 h-3 cursor-pointer"
+                className=" sm:w-6 sm:h-3 w-4 h-2 cursor-pointer"
                 onClick={() => setOpenAbout(true)}
               />
             </div>
@@ -171,13 +173,13 @@ const AboutSection: React.FC = () => {
           {openAbout && (
             <div className="relative z-10 flex flex-col lg:flex-row sm:gap-6">
               {/* Collapse Button */}
-              <div className="absolute top-8 right-1 lg:top-6 lg:-right-2 z-50">
+              <div className="absolute top-6 right-1 lg:top-6 lg:-right-2 z-50">
                 <Image
                   src="/images/icons/vectorUp.png"
                   alt="collapse"
                   width={24}
                   height={12}
-                  className="w-6 h-3 cursor-pointer"
+                  className=" sm:w-6 sm:h-3 w-4 h-2 cursor-pointer"
                   onClick={() => setOpenAbout(false)}
                 />
               </div>
@@ -201,26 +203,29 @@ const AboutSection: React.FC = () => {
                   </p>
                 </div>
 
-                <ul className="text-[15px] sm:text-[17px] text-white space-y-4">
+                <ul className="text-[12px] sm:text-[17px] text-white space-y-1">
                   {aboutList.map((item) => (
-                    <li className="flex items-center gap-2" key={item}>
-                      <div className="w-10 h-10 relative">
+                    <li className="flex items-center gap-1" key={item}>
+                      {/* Icon wrapper */}
+                      <div className="relative w-10 h-10 flex items-center justify-center shrink-0">
                         <Image
                           src="/images/icons/circle.png"
                           alt="circle"
                           width={40}
                           height={40}
-                          className="w-7 h-7 sm:w-10 sm:h-10"
+                          className="w-7 h-7"
                         />
                         <Image
                           src="/images/icons/whiteTick.png"
                           alt="tick"
-                          width={25}
-                          height={25}
-                          className="absolute -top-1 sm:-top-1 left-2 sm:left-3 w-6 h-6 sm:w-8 sm:h-8"
+                          width={24}
+                          height={24}
+                          className="absolute bottom-4 left-3 w-6 h-6"
                         />
                       </div>
-                      {item}
+
+                      {/* Text content */}
+                      <span className="leading-snug">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -233,7 +238,7 @@ const AboutSection: React.FC = () => {
                   alt="about image"
                   width={500}
                   height={550}
-                  className="max-w-[300px] sm:max-w-[400px] md:max-w-[500px] w-full h-auto object-cover object-top"
+                  className="max-w-[300px] sm:max-w-[400px] md:max-w-[500px] w-full  object-cover object-top"
                 />
               </div>
 

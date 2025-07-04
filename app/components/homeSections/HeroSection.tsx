@@ -20,10 +20,10 @@ const HeroSection = () => {
   const width = useWindowWidth();
 
   // Example usage: adjust text size conditionally (you can remove if not needed)
-  const textSize = width < 425 ? "text-[30px]" : "text-[32px]";
-  const imagePosition = width < 425 ? "top-2" : "top-0";
+  const textSize = width < 425 ? "text-[20px]" : "text-[20px]";
+  const imagePosition = width < 425 ? "top-2" : "";
 
-  const newTextSize = width < 375 ? "text-[18px]" : "text-[30px]";
+  const newTextSize = width < 375 ? "text-[18px]" : "text-[20px]";
 
   const whichTextSize = width < 375 ? newTextSize : textSize;
 
@@ -45,14 +45,14 @@ const HeroSection = () => {
       </div>
 
       {/* Image Section */}
-      <div className="w-1/2 flex justify-end sm:hidden">
+      <div className="w-1/2 flex  sm:hidden">
         <div
           className={`relative right-3 ${imagePosition} h-[320px] top-3 sm:h-[280px] md:h-[340px] lg:h-[400px] w-[500px]`}
         >
           <Image
             src="/images/trainer/home_image_1.png"
             alt="Fitness coach"
-            className="w-[250px] h-[250px] sm:hidden"
+            className="w-[280px] h-[240px] sm:hidden"
             priority
             width={400}
             height={400}

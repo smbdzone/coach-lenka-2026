@@ -31,12 +31,12 @@ const blogs: Blog[] = [
 
 const CoachBlog: React.FC = () => {
   return (
-    <section className="pb-30 pt-10 px-6 text-white">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-[32px] font-bold mb-10">
+    <section className="pb-10 sm:pb-30 pt-4 sm:pt-10  sm:px-6 text-white">
+      <div className="sm:max-w-6xl sm:mx-auto">
+        <h2 className="text-[19px] sm:text-[32px] font-bold mb-4 sm:mb-10">
           Coach’s <span className="text-[rgba(241,92,54,1)]">Corner</span>
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
           {blogs.map((blog, idx) => (
             <div
               key={idx}
@@ -51,9 +51,11 @@ const CoachBlog: React.FC = () => {
                   className="object-cover w-full h-[200px]"
                 />
               </div>
-              <h3 className="text-xl font-semibold  mb-2">{blog.title}</h3>
-              <p className=" mb-4 text-sm">{blog.description}</p>
-              <span className="text-[rgba(241,92,54,1)] text-sm font-semibold cursor-pointer">
+              <h3 className="text-[18px] sm:text-xl font-semibold  mb-2">
+                {blog.title}
+              </h3>
+              <p className=" mb-4 text-[12px] sm:text-sm">{blog.description}</p>
+              <span className="text-[rgba(241,92,54,1)] text-[12px] sm:text-sm font-semibold cursor-pointer">
                 Read More →
               </span>
             </div>

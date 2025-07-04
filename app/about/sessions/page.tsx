@@ -58,13 +58,13 @@ const page = () => {
         {sessions.map((session) => (
           <div
             key={session.sessionNumber}
-            className={` ${
+            className={`relative  sm:py-12 ${
               session.sessionNumber === 12 ? "bg-[#191919]" : ""
-            }  ${
+            } ${
               session.sessionNumber === 16
-                ? ""
-                : "bg-[url('/images/background_shapes/sessionBorderBottom.png')] bg-cover px-4"
-            } `}
+                ? "px-3 sm:px-4"
+                : "bg-[url('/images/background_shapes/sessionBorderBottom.png')] bg-cover bg-bottom bg-no-repeat px-3 sm:px-4 min-h-[300px] xl:min-h-[380px]"
+            }`}
           >
             {/* session card */}
             <SessionCard

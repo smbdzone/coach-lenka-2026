@@ -21,10 +21,10 @@ const ServiceDetail: FC<ServiceDetailProps> = ({
   description,
 }) => {
   return (
-    <section className="bg-[#272727] text-white pt-10 pb-5 px-15 flex  ">
-      <div className="container mx-auto px-6 lg:px-8">
-        <div className="space-y-4 mb-8">
-          <h1 className="text-4xl md:text-5xl lg:text-[40px] font-[700] leading-tight">
+    <section className="bg-[#272727] text-white pt-4 sm:pt-10  px-3 sm:px-15 flex  ">
+      <div className="container mx-auto sm:px-3 lg:px-8">
+        <div className="space-y-4 mb-3 sm:mb-8">
+          <h1 className="text-[19px] md:text-[30px] lg:text-[40px] font-[700] leading-tight">
             {title} <br />{" "}
             <span className="text-[rgba(241,92,54,1)]">{highlight}</span>
           </h1>
@@ -32,10 +32,10 @@ const ServiceDetail: FC<ServiceDetailProps> = ({
           {/* Arrow indicators */}
           <ArrowRightSectionAnimated />
         </div>
-        <div className="grid lg:grid-cols-2 gap-8  items-center">
+        <div className="grid sm:grid-cols-2 gap-8  items-center">
           {/* Left Content */}
           <div className="space-y-6">
-            <div className="space-y-4 text-gray-300 text-lg leading-relaxed max-w-xl">
+            <div className="space-y-4 text-gray-300 text-[12px] lg:text-lg leading-relaxed lg:max-w-xl">
               {description.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}

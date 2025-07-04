@@ -39,8 +39,8 @@ const MainClassSection: FC = () => {
   ];
   return (
     <div>
-      <div className="mb-15  px-20">
-        <h1 className="text-[40px] font-bold text-white mb-2">
+      <div className="sm:mb-15 px-5 mb-5  sm:px-10 lg:px-20">
+        <h1 className="text-[19px] sm:text-[30px] lg:text-[40px] font-bold text-white mb-2">
           Training <span className="text-[rgba(241,92,54,1)]">Classes</span>
         </h1>
         <ArrowRightSectionAnimated />
@@ -62,9 +62,9 @@ const MainClassSection: FC = () => {
       </section>
 
       {/* consultation section */}
-      <section className="mb-20 mt-10 px-30 -left-1  relative ">
+      {/* <section className="mb-20 mt-10 px-30 -left-1  relative ">
         <ContactConsultation classes={true} />
-      </section>
+      </section> */}
     </div>
   );
 };

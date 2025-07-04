@@ -54,7 +54,7 @@ export default function ServicesSection() {
   const rightServices = services.filter((s) => s.side === "right");
 
   return (
-    <div className="text-white py-6  md:px-12 relative overflow-hidden">
+    <div className="text-white sm:py-6  md:px-12 relative overflow-hidden">
       <div className="max-w-7xl sm:mx-auto">
         {/* Heading */}
         <div className="relative mb-8 sm:mb-16 sm:text-center lg:text-left">
@@ -72,21 +72,21 @@ export default function ServicesSection() {
         </div>
 
         {/* Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_60px_1fr] gap-y-6 sm:gap-y-12 gap-x-6 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_60px_1fr] gap-y-4 sm:gap-y-12 gap-x-6 items-start">
           {/* Left Column */}
-          <div className="space-y-8">
+          <div className="space-y-4 sm:space-y-8">
             {leftServices.map((service) => (
               <div
                 key={service.id}
                 className="flex  items-center gap-4 sm:gap-6"
               >
-                <div className="min-w-[60px] w-16 h-16 sm:w-20 sm:h-20 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition">
+                <div className="min-w-[60px] w-12 h-12  sm:w-20 sm:h-20 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition">
                   <Image
                     src={service.icon}
                     alt="icon"
                     width={60}
                     height={60}
-                    className="w-12 sm:w-16 h-auto relative bottom-1"
+                    className="w-9 sm:w-16 h-[40px] sm:h-[60px] relative bottom-1"
                   />
                 </div>
                 <h3 className="text-[15px] sm:text-[20px] leading-tight">
@@ -111,19 +111,19 @@ export default function ServicesSection() {
           </div>
 
           {/* Right Column */}
-          <div className="space-y-8">
+          <div className="space-y-4 sm:space-y-8">
             {rightServices.map((service) => (
               <div
                 key={service.id}
                 className="flex items-center gap-4 sm:gap-6"
               >
-                <div className="min-w-[60px] w-16 h-16 sm:w-20 sm:h-20 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition">
+                <div className="min-w-[60px] w-12 h-12 sm:w-20 sm:h-20 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition">
                   <Image
                     src={service.icon}
                     alt="icon"
                     width={60}
                     height={60}
-                    className="w-12 sm:w-16 h-auto relative bottom-1"
+                    className="w-9 sm:w-16 h-[40px] sm:h-[60px] relative bottom-1"
                   />
                 </div>
                 <h3 className="text-[15px] sm:text-[20px] leading-tight">
@@ -135,10 +135,10 @@ export default function ServicesSection() {
         </div>
 
         {/* CTA Button */}
-        <div className="flex justify-center mt-16">
+        <div className="flex justify-center mt-8 sm:mt-16">
           <Button
             type="button"
-            className="border-2 border-dashed cursor-pointer border-[rgba(241,92,54,1)] text-white bg-transparent hover:bg-[rgba(241,92,54,1)] hover:text-white px-8 py-3 text-lg font-medium rounded-lg transition-all duration-300"
+            className="border-2 border-dashed cursor-pointer border-[rgba(241,92,54,1)] sm:text-[20px] text-white bg-transparent hover:bg-[rgba(241,92,54,1)] text-[12px] hover:text-white px-8 py-3 text-lg font-medium rounded-lg transition-all duration-300"
             onClick={() => (window.location.href = "/service/service-detail")}
           >
             Learn More

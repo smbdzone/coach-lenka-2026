@@ -185,19 +185,22 @@ const GoalsSection = () => {
             </span>
           </div>
         </div>
-        <Link
-          href="/about/classes"
-          className="inline-flex items-center text-[12px] gap-2 bg-transparent hover:bg-[#FF5733]/10 text-white border border-white rounded-full px-3 sm:px-6 py-3 transition-all"
-        >
-          BOOK A FREE CONSULTATION
-          <Image
-            src="/images/icons/topRightCornerArrow.png"
-            alt=""
-            width={15}
-            height={15}
-            className="w-3 h-3 sm:w-4 sm:h-4 "
-          />
-        </Link>
+        <div className="flex items-center justify-center sm:justify-start gap-3 sm:gap-6 mt-4">
+          <Link
+            href="/about/classes"
+            className="inline-flex items-center text-[12px] gap-2 bg-transparent hover:bg-[#FF5733]/10 text-white border border-white rounded-full px-3 sm:px-6 py-3 transition-all"
+          >
+            BOOK A FREE CONSULTATION
+            <Image
+              src="/images/icons/topRightCornerArrow.png"
+              alt=""
+              width={15}
+              height={15}
+              className="w-3 h-3 sm:w-4 sm:h-4 "
+            />
+          </Link>
+        </div>
+
         <div className="relative right-4 hidden  mt-1">
           <Image
             src="/images/icons/aroowRightDown.png"

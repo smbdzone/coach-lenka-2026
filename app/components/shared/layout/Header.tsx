@@ -40,7 +40,7 @@ const HeaderSection = () => {
             alt="Logo"
             width={150}
             height={50}
-            className="h-6 sm:h-8 md:h-7   w-auto lg:h-10"
+            className="h-5 sm:h-8 md:h-7   w-auto lg:h-9 xl:h-8"
             priority
           />
         </Link>
@@ -53,7 +53,7 @@ const HeaderSection = () => {
                 <button className="font-medium hover:underline transition-colors">
                   {link.label}
                 </button>
-                <div className="absolute top-full mt-2 left-0 bg-[#1A1A1A] shadow-md rounded z-30 hidden group-hover:block min-w-[140px]">
+                <div className="absolute top-3.5 mt-2 -left-5 bg-[#1A1A1A] shadow-md rounded z-30 hidden group-hover:block min-w-[100px]">
                   {link.dropdown.map((item) => (
                     <Link
                       key={item.label}
@@ -100,7 +100,7 @@ const HeaderSection = () => {
 
       {/* Slide-In Mobile Menu */}
       <div
-        className={`fixed top-0 right-0 h-full w-3/4 max-w-xs bg-[#1A1A1A] z-50 shadow-lg transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-3/4 max-w-xs bg-[#272727] z-50 shadow-lg transform transition-transform duration-300 ease-in-out ${
           mobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -122,7 +122,7 @@ const HeaderSection = () => {
                       openDropdown === link.label ? null : link.label,
                     )
                   }
-                  className="flex justify-between items-center w-full font-semibold text-white"
+                  className="flex justify-between items-center w-full  text-white"
                 >
                   {link.label}
                   <span className="text-sm">
@@ -149,7 +149,7 @@ const HeaderSection = () => {
                 key={link.label}
                 href={link.href}
                 onClick={closeMenu}
-                className="block font-medium text-white hover:underline"
+                className="block  text-white hover:underline"
               >
                 {link.label}
               </Link>

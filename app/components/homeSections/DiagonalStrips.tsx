@@ -18,7 +18,7 @@ const DiagonalStrips = () => {
   const words: string[] = ["TRAINING", "DEDICATION", "CONSISTENCY"];
   const width = useWindowWidth();
 
-  const stripPosition = width < 377 ? "bottom-13" : "bottom-5.5 sm:bottom-2";
+  const stripPosition = width < 377 ? "bottom-13" : "bottom-10 sm:bottom-2";
 
   return (
     <div

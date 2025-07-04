@@ -160,10 +160,10 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
   };
 
   return (
-    <div className="bg-[#272727] min-h-screen p-8">
-      <div className="max-w-screen-xl mx-auto">
-        <div className="mb-10 px-10">
-          <h1 className="text-5xl lg:text-[48px] font-bold leading-tight mb-2">
+    <div className="bg-[#272727] min-h-screen px-3 py-4 sm:p-8">
+      <div className="sm:max-w-screen-xl sm:mx-auto">
+        <div className="lg:mb-10 mb-2 sm:px-10">
+          <h1 className="sm:text-[30px] text-[19px] lg:text-[48px] font-bold leading-tight mb-2">
             <span className="text-white">{mainTitle}</span>
             <br />
             <span className="text-[rgba(241,92,54,1)]">{subTitle}</span>
@@ -171,69 +171,71 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
           <ArrowRightSectionAnimated classes={true} />
         </div>
 
-        <div className="grid px-10 grid-cols-1 lg:grid-cols-2 gap-25 items-start">
+        <div className="grid sm:px-10 grid-cols-1 lg:grid-cols-2 gap-3  sm:gap-15 xl:gap-25 items-start">
           {/* Left Column */}
-          <div className="space-y-5">
+          <div className="space-y-3 sm:space-y-5">
             {/* Dropdowns */}
-            <div className="flex flex-wrap md:flex-nowrap gap-4">
+            <div className="flex flex-wrap gap-2 sm:gap-4">
               {/* Package */}
-              <div className="relative min-w-[240px]">
-                <Button
-                  type="button"
-                  onClick={() => setPackageDropdownOpen(!packageDropdownOpen)}
-                  className="cursor-pointer min-w-[240px] bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center "
-                  aria-expanded={packageDropdownOpen}
-                >
-                  <span>{selectedPackage.label}</span>
-                  <ChevronDown className="w-5 h-5 ml-2" />
-                </Button>
-                {packageDropdownOpen && (
-                  <div className="absolute  left-0 w-full right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
-                    {packages.map((pkg, index) => (
-                      <Button
-                        type="button"
-                        key={index}
-                        onClick={() => handlePackageSelection(pkg)}
-                        className="w-full  text-left px-4 py-3 text-white hover:bg-[url('/images/background_shapes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
-                      >
-                        {pkg.label}
-                      </Button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Day Dropdown */}
-              {isOneSession && (
-                <div className="relative min-w-max">
+              <div className="flex flex-row sm:flex-row  sm:items-center gap-4">
+                <div className="relative sm:min-w-[240px] ">
                   <Button
                     type="button"
-                    onClick={() => setDaysDropdownOpen(!daysDropdownOpen)}
-                    className="cursor-pointer bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center min-w-[140px]"
-                    aria-expanded={daysDropdownOpen}
+                    onClick={() => setPackageDropdownOpen(!packageDropdownOpen)}
+                    className="cursor-pointer text-[10px] sm:text-[16px] sm:min-w-[240px] bg-[#191919] text-white px-2 sm:px-4 py-3 rounded-lg flex justify-between items-center "
+                    aria-expanded={packageDropdownOpen}
                   >
-                    <span>{selectedDay}</span>
-                    <ChevronDown className="w-5 h-5 ml-2" />
+                    <span>{selectedPackage.label}</span>
+                    <ChevronDown className="sm:w-5 sm:h-5 w-4 h-4 ml-2" />
                   </Button>
-                  {daysDropdownOpen && (
-                    <div className="absolute left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
-                      {daysSlots.map((day, index) => (
+                  {packageDropdownOpen && (
+                    <div className="absolute  left-0 w-full right-0 px-2 sm:px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
+                      {packages.map((pkg, index) => (
                         <Button
                           type="button"
                           key={index}
-                          onClick={() => {
-                            setSelectedDay(day);
-                            setDaysDropdownOpen(false);
-                          }}
-                          className="w-full text-left px-4 py-3 text-white hover:bg-[url('/images/background_shapes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                          onClick={() => handlePackageSelection(pkg)}
+                          className="w-full text-[10px] sm:text-[16px] text-left px-1 sm:px-4 py-3 text-white hover:bg-[url('/images/background_shapes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
                         >
-                          {day}
+                          {pkg.label}
                         </Button>
                       ))}
                     </div>
                   )}
                 </div>
-              )}
+
+                {/* Day Dropdown */}
+                {isOneSession && (
+                  <div className="relative min-w-max">
+                    <Button
+                      type="button"
+                      onClick={() => setDaysDropdownOpen(!daysDropdownOpen)}
+                      className="cursor-pointer text-[10px] sm:text-[16px] bg-[#191919] text-white px-4 py-3 rounded-lg flex justify-between items-center sm:min-w-[140px]"
+                      aria-expanded={daysDropdownOpen}
+                    >
+                      <span>{selectedDay}</span>
+                      <ChevronDown className="sm:w-5 sm:h-5 w-4 h-4  ml-2" />
+                    </Button>
+                    {daysDropdownOpen && (
+                      <div className="absolute left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
+                        {daysSlots.map((day, index) => (
+                          <Button
+                            type="button"
+                            key={index}
+                            onClick={() => {
+                              setSelectedDay(day);
+                              setDaysDropdownOpen(false);
+                            }}
+                            className="w-full text-[10px]  sm:text-[16px] text-left px-2 sm:px-4 py-3 text-10px text-white hover:bg-[url('/images/background_shapes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                          >
+                            {day}
+                          </Button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
 
               {/* Time Dropdown */}
               {isOneSession && (
@@ -241,11 +243,11 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                   <Button
                     type="button"
                     onClick={() => setTimeDropdownOpen(!timeDropdownOpen)}
-                    className="cursor-pointer bg-[#191919] text-white px-4 py-3 font-normal rounded-lg flex justify-between items-center min-w-[140px]"
+                    className="cursor-pointer  text-[10px] sm:text-[16px] bg-[#191919] text-white px-4 py-3 font-normal rounded-lg flex justify-between items-center min-w-[140px]"
                     aria-expanded={timeDropdownOpen}
                   >
                     <span>{selectedTime}</span>
-                    <ChevronDown className="w-5 h-5 ml-2" />
+                    <ChevronDown className="sm:w-5 sm:h-5 w-4 h-4 ml-2" />
                   </Button>
                   {timeDropdownOpen && (
                     <div className="absolute left-0 right-0 px-3 py-4 mt-1 bg-[#191919] rounded-lg z-10">
@@ -254,7 +256,7 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                           type="button"
                           key={index}
                           onClick={() => handleTimeSelection(time)}
-                          className="w-full text-left px-4 py-3 text-white hover:bg-[url('/images/background_shapes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
+                          className="w-full text-left  text-[10px] sm:text-[16px] px-4 py-3 text-white hover:bg-[url('/images/background_shapes/selectBorder.png')] hover:bg-no-repeat hover:bg-[length:100%_100%] hover:bg-center"
                         >
                           {time}
                         </Button>
@@ -266,15 +268,30 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
             </div>
 
             {/* Dynamic Duration */}
-            <p className="text-[50px] font-[600]">{currentDetails.duration}</p>
-
-            {/* Location */}
-            <p className="text-[24px] font-[500]">
-              <span className="font-[700]">LOCATION</span>: In person (Dubai)
+            <p className="sm:text-[30px] text-[19px] lg:text-[50px] font-[600]">
+              {currentDetails.duration}
             </p>
 
+            {/* Location */}
+            <p className="text-[15] lg:text-[24px] font-[500]">
+              <span className="font-[700]">LOCATION</span>: In person (Dubai)
+            </p>
+            <div className=" relative flex lg:hidden flex-col sm:flex-row gap-5 sm:gap-10 lg:flex-col  sm:left-8">
+              {classData.images.map((imgSrc, i) => (
+                <div key={i}>
+                  <Image
+                    src={imgSrc}
+                    alt={`${classData.title} image ${i + 1}`}
+                    width={500}
+                    height={230}
+                    className=" md:object-cover rounded-lg sm:h-[300px] sm:w-[450px]"
+                  />
+                </div>
+              ))}
+            </div>
+
             {/* Dynamic Description */}
-            <div className="text-gray-400 leading-relaxed text-[16px]">
+            <div className="text-gray-400 leading-relaxed text-[12px] sm:text-[16px]">
               <p>{currentDetails.description}</p>
               <p className="mt-4">{currentDetails.description2}</p>
               <p className="mt-4">{currentDetails.description3}</p>
@@ -286,14 +303,14 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
               onClick={() =>
                 alert("Booking functionality not implemented yet.")
               }
-              className="bg-[rgba(241,92,54,1)] hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-full transition-colors"
+              className="bg-[rgba(241,92,54,1)] hover:bg-orange-600 text-white text-[12px] sm:text-[16px] font-semibold  sm:px-8 px-3 py-2 sm:py-3 rounded-full transition-colors"
             >
               Book Now
             </Button>
           </div>
 
           {/* Right Column - Images */}
-          <div className="space-y-4 relative left-8">
+          <div className=" relative hidden lg:flex flex-col sm:flex-row gap-5 sm:gap-10 lg:flex-col  sm:left-8">
             {classData.images.map((imgSrc, i) => (
               <div key={i}>
                 <Image
@@ -301,16 +318,16 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                   alt={`${classData.title} image ${i + 1}`}
                   width={500}
                   height={230}
-                  className=" object-cover rounded-lg h-[300px] w-[450px]"
+                  className=" md:object-cover rounded-lg sm:h-[300px] sm:w-[450px]"
                 />
               </div>
             ))}
           </div>
         </div>
 
-        <div className="my-25 px-16 relative -left-8">
+        {/* <div className="my-25 px-16 relative -left-8">
           <ContactConsultation />
-        </div>
+        </div> */}
       </div>
     </div>
   );

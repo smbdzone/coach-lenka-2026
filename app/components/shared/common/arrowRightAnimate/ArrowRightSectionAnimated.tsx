@@ -9,13 +9,13 @@ const ArrowRightSectionAnimated = ({ classes }: classesType) => {
   return (
     <div
       className={`flex items-center ${
-        classes ? "gap-8" : "gap-6 "
-      } w-fit border-y border-gray-700 px-4 py-2 mb-2`}
+        classes ? "gap-4 sm:gap-8" : "gap-3 sm:gap-6 "
+      } w-fit border-y border-gray-700 px-2 sm:px-4 py-1 sm:py-2 mb-2`}
     >
       {[0, 1, 2].map((_, i) => (
         <ChevronRight
           key={i}
-          className={`w-5 h-5 text-orange-500 ${styles.arrow}`}
+          className={`sm:w-5 sm:h-5 w-3 h-3 text-orange-500 ${styles.arrow}`}
         />
       ))}
     </div>

@@ -86,7 +86,7 @@ const ServiceDetailPage: React.FC = () => {
             className={`relative ${
               services.length - 1 === idx
                 ? ""
-                : "bg-[url('/images/background_shapes/sessionBorderBottom.png')] bg-no-repeat bg-contain bg-bottom pb-[40px]"
+                : "bg-[url('/images/background_shapes/sessionBorderBottom.png')] bg-no-repeat bg-contain bg-bottom pb-5 sm:pb-[40px]"
             }`}
           >
             <div className="">

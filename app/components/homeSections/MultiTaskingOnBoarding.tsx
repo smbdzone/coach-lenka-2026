@@ -60,31 +60,31 @@ export default function MultiStepOnboarding() {
   const isStep4Valid = formData.bodyType !== "";
 
   return (
-    <div className=" flex items-center justify-center px-4">
-      <div className="w-full p-8 bg-[url('/images/background_shapes/Rectangle10.png')] bg-[length:100%_100%]  bg-center  ">
+    <div className=" flex items-center justify-center sm:px-4">
+      <div className="w-full p-3 sm:p-6 lg:p-8 bg-[url('/images/background_shapes/Rectangle10.png')] bg-[length:100%_100%]  bg-center  ">
         {/* Step 1 */}
         {currentStep === 1 && (
-          <div className="space-y-8">
-            <div className="flex justify-between items-center border-b border-white/25 py-6">
-              <h2 className="text-[32px] font-semibold text-white">
+          <div className="space-y-3 sm:space-y-8">
+            <div className="flex justify-between items-center border-b border-white/25 py-2 sm:py-4 lg:py-6">
+              <h2 className="text-[12px] md:text-[22px] lg:text-[28px] font-semibold text-white">
                 If you’re ready to start, get in touch with us!👇
               </h2>
-              <p className="text-white text-[24px]">01/04</p>
+              <p className="text-white text-[12px] sm:text-[24px]">01/04</p>
             </div>
 
-            <div className="space-y-4 mt-4 pt-8 border-b border-white/25 pb-20">
-              <p className="text-white text-[20px] font-semibold mb-6">
+            <div className="space-y-4 mt-2 sm:mt-4 sm:pt-8 border-b border-white/25 pb-4 sm:pb-15 lg:pb-20">
+              <p className="text-white text-[9px] md:text-[20px] font-semibold mb-6">
                 Hi, 👋 what’s your name & Email?
               </p>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
                 <input
                   placeholder="First Name"
                   value={formData.fullName}
                   onChange={(e) =>
                     handleInputChange("fullName", e.target.value)
                   }
-                  className="bg-transparent border border-white text-white placeholder-gray-400 rounded-md px-3 py-2"
+                  className="bg-transparent border text-[12px] sm:text-sm border-white text-white placeholder-gray-400 rounded sm:rounded-md  px-2 py-1 sm:px-3 sm:py-2"
                 />
                 <input
                   placeholder="Last Name"
@@ -92,14 +92,14 @@ export default function MultiStepOnboarding() {
                   onChange={(e) =>
                     handleInputChange("lastName", e.target.value)
                   }
-                  className="bg-transparent border border-white text-white placeholder-gray-400 rounded-md px-3 py-2"
+                  className="bg-transparent border border-white text-[12px] sm:text-sm text-white placeholder-gray-400 rounded sm:rounded-md sm:px-3 sm:py-2 px-2 py-1"
                 />
                 <input
                   type="email"
                   placeholder="Email"
                   value={formData.email}
                   onChange={(e) => handleInputChange("email", e.target.value)}
-                  className="bg-transparent border border-white text-white placeholder-gray-400 rounded-md px-3 py-2"
+                  className="bg-transparent border col-span-2 text-[12px] sm:text-sm  sm:col-span-1 border-white text-white placeholder-gray-400 rounded sm:rounded-md  px-2 py-1 sm:px-3 sm:py-2"
                 />
               </div>
             </div>
@@ -109,7 +109,7 @@ export default function MultiStepOnboarding() {
                 onClick={handleNext}
                 disabled={!isStep1Valid}
                 type="button"
-                className="bg-[var(--color-primary)] cursor-pointer hover:bg-orange-600 w-[120px] h-[50px] text-white rounded-full disabled:opacity-50"
+                className="bg-[var(--color-primary)] cursor-pointer hover:bg-orange-600 w-[80px] h-[30px] sm:w-[120px] sm:h-[50px] text-white rounded-full disabled:opacity-50"
               >
                 Next
               </Button>
@@ -119,18 +119,18 @@ export default function MultiStepOnboarding() {
 
         {/* Step 2 */}
         {currentStep === 2 && (
-          <div className="space-y-6">
-            <div className="flex justify-between items-center border-b border-white/25 py-6">
-              <h2 className="text-[32px] font-semibold text-white">
+          <div className="space-y-3 sm:space-y-6">
+            <div className="flex justify-between items-center border-b border-white/25 py-2 sm:py-4 lg:py-6">
+              <h2 className="text-[12px] md:text-[22px] lg:text-[28px]  font-semibold text-white">
                 Help us get to know you 😊
               </h2>
-              <p className="text-gray-400 text-sm">02/04</p>
+              <p className="text-gray-400 text-[12px] sm:text-[24px]">02/04</p>
             </div>
 
-            <p className="text-white text-[20px] font-semibold mb-6">
+            <p className="text-white text-[9px] md:text-[20px] font-semibold mb-4  lg:mb-8 ">
               Hi {formData.fullName},👋 what’s your main fitness goal?
             </p>
-            <div className="flex justify-center gap-8 border-b border-white/25 pb-4 mb-4">
+            <div className="flex justify-center gap-2 sm:gap-4 lg:gap-8 border-b border-white/25 pb-4 mb-4">
               {[
                 {
                   id: "weight_loss",
@@ -161,18 +161,20 @@ export default function MultiStepOnboarding() {
                   key={option.id}
                   type="button"
                   onClick={() => handleInputChange("interest", option.id)}
-                  className={`w-[180px] h-[180px] aspect-square cursor-pointer rounded-full hover:bg-[#59342b]  bg-[#191919] transition-all ${
+                  className={`sm:w-[150px] w-[65px] h-[65px] sm:h-[150px] lg:w-[180px] lg:h-[180px] aspect-square cursor-pointer rounded-full hover:bg-[#59342b]  bg-[#191919] transition-all ${
                     formData.interest === option.id
                       ? " bg-[rgba(241,92,54,1)]"
                       : ""
                   }`}
                 >
                   <p className="mb-1">
-                    <span className={`text-4xl ${option.color}`}>
+                    <span
+                      className={`text-[12px] sm:text-3xl lg:text-4xl ${option.color}`}
+                    >
                       {option.icon}
                     </span>
                   </p>
-                  <p className="text-white text-sm font-normal text-center">
+                  <p className="text-white text-[6px] sm:text-sm font-normal text-center">
                     {option.label}
                   </p>
                 </Button>
@@ -183,7 +185,7 @@ export default function MultiStepOnboarding() {
               <Button
                 type="button"
                 onClick={handleBack}
-                className="border border-gray-600 cursor-pointer text-white hover:bg-gray-700 w-[120px] h-[50px] rounded-full"
+                className="border border-gray-600 cursor-pointer text-white hover:bg-gray-700  w-[80px] h-[30px] sm:w-[120px] sm:h-[50px] rounded-full"
               >
                 Back
               </Button>
@@ -191,7 +193,7 @@ export default function MultiStepOnboarding() {
                 type="button"
                 onClick={handleNext}
                 disabled={!isStep2Valid}
-                className="bg-[var(--color-primary)] cursor-pointer hover:bg-orange-600 text-white w-[120px] h-[50px] rounded-full disabled:opacity-50"
+                className="bg-[var(--color-primary)] cursor-pointer hover:bg-orange-600 text-white  w-[80px] h-[30px] sm:w-[120px] sm:h-[50px] rounded-full disabled:opacity-50"
               >
                 Next
               </Button>
@@ -201,18 +203,18 @@ export default function MultiStepOnboarding() {
 
         {/* Step 3 */}
         {currentStep === 3 && (
-          <div className="space-y-8">
-            <div className="flex justify-between items-center border-b border-white/25 py-4">
-              <h2 className="text-[32px] font-semibold text-white">
+          <div className="space-y-3 sm:space-y-8">
+            <div className="flex justify-between items-center border-b border-white/25 py-2 sm:py-4 lg:py-6">
+              <h2 className="text-[12px] md:text-[22px] lg:text-[28px]  font-semibold text-white">
                 Help us get to know you 😊
               </h2>
-              <p className="text-white text-[20px]">03/04</p>
+              <p className="text-white text-[12px] sm:text-[24px]">03/04</p>
             </div>
 
-            <p className="text-white font-semibold text-[20px] mb-8 ">
+            <p className="text-white text-[9px] md:text-[20px] font-semibold mb-4  lg:mb-8  ">
               What type of workouts interest you the most? 🤔
             </p>
-            <div className="flex justify-center gap-6 mb-8 border-b border-white/25 pb-4 ">
+            <div className="flex justify-center gap-3 sm:gap-6 mb-2 sm:mb-8 border-b border-white/25  sm:pb-4 ">
               {[
                 {
                   id: "cardio",
@@ -246,9 +248,9 @@ export default function MultiStepOnboarding() {
                   <Button
                     type="button"
                     onClick={() => handleInputChange("workoutType", opt.id)}
-                    className={`h-[180px] hover:cursor-pointer ${opt.bg} w-[180px] font-normal  rounded-full hover:bg-orange-500/25 transition-all mb-3`}
+                    className={`sm:w-[150px] w-[65px] h-[65px] sm:h-[150px] lg:w-[180px] lg:h-[180px] hover:cursor-pointer ${opt.bg} font-normal  rounded-full hover:bg-orange-500/25 transition-all mb-3`}
                   >
-                    <p className="text-white text-[16px] font-normal">
+                    <p className="text-white text-[8px] sm:text-[12px] font-normal">
                       {opt.label}
                     </p>
                   </Button>
@@ -260,7 +262,7 @@ export default function MultiStepOnboarding() {
               <Button
                 type="button"
                 onClick={handleBack}
-                className=" border border-gray-600 cursor-pointer text-white hover:bg-gray-700 w-[120px] h-[50px] rounded-full"
+                className=" border border-gray-600 cursor-pointer text-white hover:bg-gray-700  w-[80px] h-[30px] sm:w-[120px] sm:h-[50px] rounded-full"
               >
                 Back
               </Button>
@@ -268,7 +270,7 @@ export default function MultiStepOnboarding() {
                 type="button"
                 onClick={handleNext}
                 disabled={!isStep3Valid}
-                className="bg-[var(--color-primary)] cursor-pointer hover:bg-orange-600 text-white w-[120px] h-[50px] rounded-full disabled:opacity-50"
+                className="bg-[var(--color-primary)] cursor-pointer hover:bg-orange-600 text-white w-[80px] h-[30px] sm:w-[120px] sm:h-[50px] rounded-full disabled:opacity-50"
               >
                 Next
               </Button>
@@ -278,18 +280,18 @@ export default function MultiStepOnboarding() {
 
         {/* Step 4 */}
         {currentStep === 4 && (
-          <div className="space-y-8">
-            <div className="flex justify-between items-center border-b border-white/25 py-6">
-              <h2 className="text-[32px] font-semibold text-white">
+          <div className="space-y-3 sm:space-y-8">
+            <div className="flex justify-between items-center border-b border-white/25 py-2 sm:py-4 lg:py-6">
+              <h2 className="text-[12px] md:text-[22px] lg:text-[28px]  font-semibold text-white">
                 Help us get to know you 😊
               </h2>
-              <p className="text-white text-[24px]">04/04</p>
+              <p className="text-white text-[12px] sm:text-[24px]">04/04</p>
             </div>
 
-            <p className="text-white text-[20px] mb-8 ">
+            <p className="text-white text-[9px] md:text-[20px] mb-2 sm:mb-4  lg:mb-8 ">
               Which one of these describes you the best?
             </p>
-            <div className="flex justify-center gap-6 mb-8 border-b border-white/25 pb-4 ">
+            <div className="flex justify-center gap-3 sm:gap-6 mb-2 sm:mb-8 border-b border-white/25 sm:pb-4 ">
               {[
                 {
                   id: "slim",
@@ -323,9 +325,9 @@ export default function MultiStepOnboarding() {
                   <Button
                     type="button"
                     onClick={() => handleInputChange("bodyType", opt.id)}
-                    className={`h-[180px] w-[180px] cursor-pointer ${opt.bg} rounded-full hover:bg-orange-500/25 transition-all mb-3`}
+                    className={`sm:w-[150px] w-[65px] h-[65px] sm:h-[150px] lg:w-[180px] lg:h-[180px] cursor-pointer ${opt.bg} rounded-full hover:bg-orange-500/25 transition-all mb-3`}
                   >
-                    <p className="text-white text-sm font-normal">
+                    <p className="text-white text-[8px] sm:text-[12px] font-normal">
                       {opt.label}
                     </p>
                   </Button>
@@ -337,7 +339,7 @@ export default function MultiStepOnboarding() {
               <Button
                 type="button"
                 onClick={handleBack}
-                className=" border-2 border-[#F15C36] text-white cursor-pointer hover:bg-gray-700 w-[120px] h-[50px] rounded-full"
+                className=" border border-white/20 text-white cursor-pointer hover:bg-gray-700 w-[80px] h-[30px] sm:w-[120px] sm:h-[50px] rounded-full"
               >
                 Back
               </Button>
@@ -345,7 +347,7 @@ export default function MultiStepOnboarding() {
                 type="button"
                 onClick={handleNext}
                 disabled={!isStep4Valid}
-                className=" bg-[var(--color-primary)]  hover:bg-orange-600 cursor-pointer text-white w-[120px] h-[50px] rounded-full disabled:opacity-50"
+                className=" bg-[var(--color-primary)]  hover:bg-orange-600 cursor-pointer text-white w-[80px] h-[30px] sm:w-[120px] sm:h-[50px] rounded-full disabled:opacity-50"
               >
                 Done
               </Button>
@@ -354,18 +356,18 @@ export default function MultiStepOnboarding() {
         )}
         {/* Step 5 - Completion */}
         {currentStep === 5 && (
-          <div className=" flex items-center justify-center p-4 pt-10">
+          <div className=" flex items-center justify-center sm:p-4 sm:pt-10">
             <div
               className="
         w-full              /* full width */
      
         rounded-lg          /* optional rounding */
-        p-8
+        sm:p-8
         "
             >
-              <div className="text-center space-y-6">
-                <div className="space-y-4">
-                  <h1 className="text-2xl font-semibold text-white">
+              <div className="text-center space-y-3 sm:space-y-6">
+                <div className="space-y-2 sm:space-y-4">
+                  <h1 className="text-[15px] sm:text-2xl font-semibold text-white">
                     Thank you for submitting! 🎉
                   </h1>
                   <p className="text-gray-300">
@@ -373,10 +375,10 @@ export default function MultiStepOnboarding() {
                   </p>
                 </div>
 
-                <div className="flex justify-between items-center pt-8">
+                <div className="flex justify-between items-center sm:pt-8">
                   <Button
                     type="button"
-                    className="border border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white px-8 py-2 rounded-full"
+                    className=" border border-white/20 text-white cursor-pointer hover:bg-gray-700 w-[80px] h-[30px] sm:w-[120px] sm:h-[50px] rounded-full"
                     onClick={() => {
                       handleBack();
                     }}
@@ -385,7 +387,7 @@ export default function MultiStepOnboarding() {
                   </Button>
                   <Button
                     type="button"
-                    className="bg-orange-500 hover:bg-orange-600 rounded-full text-white px-8 py-2 "
+                    className=" bg-[var(--color-primary)]  hover:bg-orange-600 cursor-pointer text-white w-[100px] h-[30px] sm:w-[140px] sm:h-[50px] rounded-full disabled:opacity-50"
                     onClick={() => {
                       handleComplete();
                     }}
