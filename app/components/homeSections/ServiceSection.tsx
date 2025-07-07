@@ -61,7 +61,7 @@ export default function ServicesSection() {
           <h1 className="text-[19px]  sm:text-5xl font-bold mb-8">
             My <span className="text-[rgba(241,92,54,1)]">Services</span>
           </h1>
-          <div className="hidden lg:block absolute top-0 right-58">
+          <div className="hidden lg:block 2xl:hidden absolute top-0 right-28 xl:right-58 2xl:right-72">
             <Image
               src="/images/icons/arrowLeftDown.png"
               alt="Decorative Arrow"

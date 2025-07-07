@@ -96,7 +96,7 @@ const ContactForm: React.FC<FormProps> = ({ setSubmitted }) => {
 
   return (
     <form
-      className="space-y-10 w-full max-w-4xl mx-auto"
+      className="space-y-5 sm:space-y-10 w-full max-w-4xl mx-auto"
       onSubmit={handleSubmit}
     >
       {/* First & Last Name */}
@@ -210,7 +210,7 @@ const ContactForm: React.FC<FormProps> = ({ setSubmitted }) => {
       {/* Submit Button */}
       <div className="flex justify-center">
         <Button
-          className="bg-[rgba(241,92,54,1)] hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold text-lg"
+          className="bg-[rgba(241,92,54,1)] hover:bg-orange-600 text-white px-4 sm:px-8  py-3 rounded-lg font-semibold text-[12px] sm:text-lg"
           type="submit"
           disabled={
             !formData.firstName || !formData.lastName || !formData.email

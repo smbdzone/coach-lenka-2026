@@ -34,7 +34,7 @@ const CustomSelect = ({ options, onSelect, value }: CustomSelectProps) => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         type="button"
-        className="w-full px-4 py-3  bg-[#191919]  rounded-lg flex justify-between items-center"
+        className="w-full px-4 py-3 border border-white/20   bg-[#191919]  rounded-lg flex justify-between items-center"
       >
         {selected.label}
         <ChevronDown className="w-4 h-4 text-white ml-2" />
@@ -42,7 +42,7 @@ const CustomSelect = ({ options, onSelect, value }: CustomSelectProps) => {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute mt-1 w-full p-2 bg-[#191919] rounded z-10 shadow-lg">
+        <div className="absolute mt-1 w-full p-2 border border-white/20 bg-[#191919] rounded z-10 shadow-lg">
           {options.map((option) => (
             <div
               key={option.value}

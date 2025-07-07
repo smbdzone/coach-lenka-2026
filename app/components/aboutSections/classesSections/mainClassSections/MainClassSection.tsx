@@ -62,9 +62,9 @@ const MainClassSection: FC = () => {
       </section>
 
       {/* consultation section */}
-      {/* <section className="mb-20 mt-10 px-30 -left-1  relative ">
+      <section className=" mb-10 px-3 sm:px-0 sm:mb-20 mt-10 sm:mt-10  xl:px-30 -left-1  relative ">
         <ContactConsultation classes={true} />
-      </section> */}
+      </section>
     </div>
   );
 };

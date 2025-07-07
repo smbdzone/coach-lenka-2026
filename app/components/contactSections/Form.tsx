@@ -127,7 +127,7 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
       onSubmit={handleSubmit}
     >
       {/* First & Last Name */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4">
         <div>
           <label className="block text-white text-sm mb-3">First Name</label>
           <input
@@ -235,7 +235,7 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
 
       {/* Message */}
       <div>
-        <label className="block text-white text-sm mb-3">Message</label>
+        <label className="block text-white text-sm sm:mb-3">Message</label>
         <textarea
           name="message"
           value={formData.message}
@@ -250,7 +250,7 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
       <div className="flex justify-center">
         <button
           type="submit"
-          className="bg-[#f15c36] hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold text-lg"
+          className="bg-[#f15c36] hover:bg-orange-600 text-white px-4 sm:px-8 py-3 rounded-lg font-semibold text-[12px] sm:text-lg"
         >
           Send Your Message
         </button>

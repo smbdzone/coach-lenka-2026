@@ -28,17 +28,17 @@ const contactHeaders: ContactHeader[] = [
 export default function ContactFormSection() {
   const [submitted, setSubmitted] = useState<boolean>(false); // <-- NEW
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-full grid lg:grid-cols-2 gap-12 items-start">
+    <div className="xl:min-h-screen flex xl:items-center sm:px-3 justify-center">
+      <div className="w-full grid lg:grid-cols-2 gap-4 sm:gap-7 xl:gap-12 items-start">
         {/* Left Side */}
         <div className="space-y-8">
           {/* Header */}
-          <div className="mb-10">
-            <h1 className="text-4xl lg:text-[48px] font-bold mb-4">
+          <div className="mb-3 sm:mb-10">
+            <h1 className="text-[15px] sm:text-[25px]  lg:text-[35px] xlg:text-[40px] font-bold mb-2 sm:mb-4">
               <span className="text-white">Contact </span>
               <span className="text-[rgba(241,92,54,1)]">Form</span>
             </h1>
-            <p className="text-gray-300 text-lg">
+            <p className="text-gray-300 text-[12px] sm:text-lg">
               Fill out the form below & one of our friendly team members will
               get back to you shortly. 👍
             </p>
@@ -46,22 +46,22 @@ export default function ContactFormSection() {
 
           {/* Social Media */}
           <div>
-            <h3 className="text-white text-xl font-semibold mb-4">
+            <h3 className="text-white text-[15px] sm:text-xl font-semibold mb-2 sm:mb-4">
               Follow Us on Social Media
             </h3>
-            <div className="flex gap-4 mb-25">
+            <div className="flex gap-1 sm:gap-4 mb-6 sm:mb-10 lg:mb-25">
               {[Facebook, Instagram].map((Icon, i) => (
                 <div
                   key={i}
-                  className="w-12 h-12 border-2 border-dashed border-gray-600 rounded-lg flex items-center justify-center hover:bg-black hover:border-orange-500 transition-colors cursor-pointer"
+                  className="sm:w-12 sm:h-12 w-6 h-6 border-2 border-dashed border-gray-600 rounded-lg flex items-center justify-center hover:bg-black hover:border-orange-500 transition-colors cursor-pointer"
                 >
-                  <Icon className="w-6 h-6 text-white" />
+                  <Icon className="sm:w-6 sm:h-6 w-3 h-3 text-white" />
                 </div>
               ))}
               {/* TikTok SVG */}
-              <div className="w-12 h-12 border-2 border-dashed border-gray-600 rounded-lg flex items-center justify-center hover:bg-black hover:border-orange-500 transition-colors cursor-pointer">
+              <div className="sm:w-12 sm:h-12 w-6 h-6 border-2 border-dashed border-gray-600 rounded-lg flex items-center justify-center hover:bg-black hover:border-orange-500 transition-colors cursor-pointer">
                 <svg
-                  className="w-6 h-6 text-white"
+                  className="sm:w-6 sm:h-6 w-3 h-3 text-white"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                 >
@@ -72,17 +72,17 @@ export default function ContactFormSection() {
           </div>
 
           {/* Contact Info */}
-          <div className="space-y-4">
+          <div className="space-y-2 sm:space-y-4">
             {contactHeaders.map((item, idx) => (
               <div
                 key={idx}
-                className="border-2 border-transparent cursor-pointer transition-all duration-200 hover:border-dashed hover:border-[rgba(241,92,54,1)] rounded-lg p-4 bg-[#191919] h-[120px] flex items-center justify-between"
+                className="border-2 border-transparent cursor-pointer transition-all duration-200 hover:border-dashed hover:border-[rgba(241,92,54,1)] rounded-lg p-4 bg-[#191919] h-[80px] sm:h-[120px] flex items-center justify-between"
               >
                 <div>
-                  <p className="text-[rgba(255, 255, 255, 1)] text-[16px]">
+                  <p className="text-[rgba(255, 255, 255, 1)] text-[12px]  sm:text-[16px]">
                     {item.label}
                   </p>
-                  <p className="text-white font-semibold text-[18px]">
+                  <p className="text-white font-semibold text-[14px] sm:text-[18px]">
                     {item.value}
                   </p>
                 </div>
@@ -97,7 +97,7 @@ export default function ContactFormSection() {
           className={` rounded-2xl ${
             submitted
               ? "min-h-screen h-full border-[2px] border-dashed border-[rgba(241,92,54,1)]"
-              : "p-8 bg-[#191919]"
+              : "p-2 py-4 sm:py-6 sm:px-5 lg:py-8 lg:px-6 xl:px-8  bg-[#191919]"
           }`}
         >
           {/* ...form code remains unchanged... */}

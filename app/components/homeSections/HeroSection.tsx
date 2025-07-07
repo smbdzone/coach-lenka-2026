@@ -32,7 +32,7 @@ const HeroSection = () => {
       {/* Text Section */}
       <div className="w-1/2 text-left">
         <h1
-          className={`font-extrabold leading-tight relative left-5 tracking-wide ${whichTextSize}  sm:text-[35px] md:text-[40px] lg:text-[52px] `}
+          className={`font-extrabold leading-tight relative left-5 tracking-wide ${whichTextSize}  sm:text-[35px] md:text-[38px] lg:text-[52px] `}
         >
           <span className="text-white">UNLEASH</span>
           <br />
@@ -60,7 +60,7 @@ const HeroSection = () => {
         </div>
       </div>
       <div className="w-[500px] mt-8 lg:mt-0 relative z-0 hidden sm:inline-block">
-        <div className="relative h-[400px] w-full">
+        <div className="relative md:top-3 lg:top-0 h-[400px] w-full">
           <Image
             src="/images/trainer/home_image_1.png"
             alt="Fitness coach"
