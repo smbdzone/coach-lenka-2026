@@ -125,7 +125,12 @@ export default function Dashboard() {
             <div className=" rounded-xl flex justify-between items-center">
               <h1 className="text-[24px] font-semibold">New Clients</h1>
               <div className="flex items-center gap-2 mt-4">
-                <p className="text-[15px] font-[400]">More</p>
+                <Link
+                  href={"/dashboard/clients"}
+                  className="text-[15px] font-[400]"
+                >
+                  More
+                </Link>
                 <ChevronRight className="w-4 h-4 inline-block  text-white" />
               </div>
             </div>

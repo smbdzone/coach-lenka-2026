@@ -66,3 +66,7 @@ temp/
 .cache/
 
 .vercel
+
+/lib/generated/prisma
+
+/lib/generated/prisma

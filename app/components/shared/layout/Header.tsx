@@ -6,16 +6,15 @@ import Image from "next/image";
 
 const navLinks = [
   { label: "Home", href: "/" },
+  { label: "about", href: "/about/lenka" },
   {
-    label: "About",
+    label: "services",
     href: "/",
     dropdown: [
-      { label: "Lenka", href: "/about/lenka" },
-      { label: "Classes", href: "/about/classes" },
-      { label: "Sessions", href: "/about/sessions" },
+      { label: "services", href: "/service" },
+      { label: "Booking", href: "/service/classes" },
     ],
   },
-  { label: "Services", href: "/service" },
   { label: "Coach's Corner", href: "/coach-corner" },
   { label: "In Motion", href: "/contact" },
   { label: "Contact Us", href: "/contact" },
@@ -53,12 +52,12 @@ const HeaderSection = () => {
                 <button className="font-medium hover:underline transition-colors">
                   {link.label}
                 </button>
-                <div className="absolute top-3.5 mt-2 -left-5 bg-[#1A1A1A] shadow-md rounded z-30 hidden group-hover:block min-w-[100px]">
+                <div className="absolute top-3.5 mt-2 -left-2.5 bg-[#1A1A1A] shadow-md rounded z-30 hidden group-hover:block min-w-[80px]">
                   {link.dropdown.map((item) => (
                     <Link
                       key={item.label}
                       href={item.href}
-                      className="block px-4 py-2 text-sm hover:bg-[#252525] whitespace-nowrap"
+                      className="block px-3 py-2 text-sm hover:bg-[#252525] whitespace-nowrap"
                     >
                       {item.label}
                     </Link>
@@ -75,7 +74,7 @@ const HeaderSection = () => {
               >
                 {link.label}
               </Link>
-            ),
+            )
           )}
         </div>
 
@@ -119,7 +118,7 @@ const HeaderSection = () => {
                 <button
                   onClick={() =>
                     setOpenDropdown(
-                      openDropdown === link.label ? null : link.label,
+                      openDropdown === link.label ? null : link.label
                     )
                   }
                   className="flex justify-between items-center w-full  text-white"
@@ -153,7 +152,7 @@ const HeaderSection = () => {
               >
                 {link.label}
               </Link>
-            ),
+            )
           )}
         </div>
       </div>

@@ -4,6 +4,7 @@ import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import LayoutWrapper from "./components/shared/layout/LayoutWrapper";
+import { Toaster } from "react-hot-toast";
 
 // Load Poppins with CSS variable
 const poppins = Poppins({
@@ -27,6 +28,7 @@ export default function RootLayout({
     <html lang="en" className={`scroll-smooth ${poppins.variable} `}>
       <body className="font-poppins">
         <LayoutWrapper>{children}</LayoutWrapper>
+        <Toaster position="top-right" />
       </body>
     </html>
   );

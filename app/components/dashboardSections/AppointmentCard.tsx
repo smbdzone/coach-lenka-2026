@@ -1,62 +1,89 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "../shared/common/Button";
-import Image from "next/image";
-import { appointments } from "@/app/data/appointment";
-// import { Table } from "lucide-react";
 import Table from "../shared/common/Table";
-import { Check, Eye, X } from "lucide-react";
+import { Eye, Clock, XCircle, Flag, X } from "lucide-react";
+import DetailCard from "./DetailCard";
 
-export interface Appointment {
+export interface AppointmentRow {
   id: number;
   name: string;
   email: string;
   sessions: number;
-
-  status:
-    | "Active"
-    | "In Progress"
-    | "Completed"
-    | "Delayed"
-    | "pending"
-    | "Finished";
-  image: string;
-  date: string;
-  time: string;
+  status?: "In Progress" | "Delayed" | "pending" | "Finished";
+  image?: string;
+  date?: string;
+  time?: string;
 }
 
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50];
 
 type AppointmentCardProps = {
-  selectedAppointmentType: {
-    name: string;
-    id?: number;
-  };
+  selectedAppointmentType: { name: string; id?: number };
+  appointments?: Array<any>;
+  search?: string;
+  onStatusChange?: () => void;
 };
 
-const AppointmentCard = ({ selectedAppointmentType }: AppointmentCardProps) => {
-  const [appointmentList, setAppointmentList] =
-    useState<Appointment[]>(appointments);
+const AppointmentCard = ({
+  selectedAppointmentType,
+  appointments = [],
+  search = "",
+  onStatusChange,
+}: AppointmentCardProps) => {
+  const [appointmentList, setAppointmentList] = useState<AppointmentRow[]>([]);
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState<number>(10);
   const [selectedClients, setSelectedClients] = useState<number[]>([]);
+  const [visibleActionRow, setVisibleActionRow] = useState<number | null>(null);
+  const [selectedRow, setSelectedRow] = useState<any | null>(null);
 
-  const totalPages = Math.ceil(appointmentList.length / rowsPerPage);
+  const totalPages = Math.max(
+    1,
+    Math.ceil(appointmentList.length / rowsPerPage)
+  );
   const start = (page - 1) * rowsPerPage;
   const end = start + rowsPerPage;
 
-  const filteredAppointments = appointmentList.filter((appointment) => {
-    if (selectedAppointmentType.name === "All Appointments") {
-      return true; // Show all appointments
+  // ✅ Map DB data into UI rows
+  const mapFromDB = (list: any[] = []) =>
+    list.map((p) => ({
+      id: p.id,
+      name: p.name,
+      email: p.email,
+      sessions:
+        typeof p.sessions === "number" ? p.sessions : Number(p.sessions) || 0,
+      status: p.status || "pending",
+      image: "/images/icons/user.png",
+      date: p.startDate ? new Date(p.startDate).toLocaleDateString() : "-",
+      time: p.time || "-",
+    }));
+
+  useEffect(() => {
+    let dbMapped = mapFromDB(appointments);
+
+    const sel = (
+      selectedAppointmentType?.name || "All Appointments"
+    ).toLowerCase();
+    if (sel !== "all appointments") {
+      dbMapped = dbMapped.filter((a) => (a.status || "").toLowerCase() === sel);
     }
-    return (
-      appointment.status.toLowerCase() ===
-      selectedAppointmentType.name.toLowerCase()
-    );
-  });
 
+    // 🔎 search filter
+    const q = search.trim().toLowerCase();
+    if (q) {
+      dbMapped = dbMapped.filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          (c.email || "").toLowerCase().includes(q)
+      );
+    }
+
+    setAppointmentList(dbMapped);
+    setPage(1);
+  }, [appointments, selectedAppointmentType, search]);
+
+  const filteredAppointments = appointmentList;
   const paginatedClients = filteredAppointments.slice(start, end);
-
-  const [visibleActionRow, setVisibleActionRow] = useState<number | null>(null);
 
   return (
     <div>
@@ -65,76 +92,33 @@ const AppointmentCard = ({ selectedAppointmentType }: AppointmentCardProps) => {
           <h2 className="text-lg font-semibold">List</h2>
           <div className="flex gap-4">
             <div className="flex items-center gap-2">
-              {start + 1} - {Math.min(end, appointmentList.length)}{" "}
-              <span className="text-white/20">of {appointmentList.length}</span>
+              {filteredAppointments.length === 0 ? (
+                <span className="text-sm text-gray-400">No appointments</span>
+              ) : (
+                <>
+                  {start + 1} - {Math.min(end, filteredAppointments.length)}{" "}
+                  <span className="text-white/20">
+                    of {filteredAppointments.length}
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </div>
+
         <div className="overflow-x-auto">
           <Table
             columns={[
-              {
-                key: "id",
-                label: "ID",
-                render: (_, row) => (
-                  <div className="flex items-center gap-2">
-                    <label className="relative inline-flex items-center cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedClients.includes(row.id)}
-                        className="peer appearance-none w-4 h-4 border border-white/30 bg-transparent rounded checked:bg-[rgba(241,92,54,0.2)] checked:border-[rgba(241,92,54,1)]"
-                        onChange={(e) => {
-                          if (e.target.checked) {
-                            setSelectedClients((prev) => [...prev, row.id]);
-                          } else {
-                            setSelectedClients((prev) =>
-                              prev.filter((id) => id !== row.id),
-                            );
-                          }
-                        }}
-                      />
-                      <svg
-                        className="absolute w-3 h-3 text-white hidden peer-checked:block left-[2px] top-[3px]"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                    </label>
-                    #{row.id}
-                  </div>
-                ),
-              },
-              {
-                key: "name",
-                label: "Name",
-                render: (_, row) => (
-                  <div className="flex items-center gap-2">
-                    <Image
-                      src={row.image}
-                      alt={row.name}
-                      width={24}
-                      height={24}
-                      className="rounded-full object-cover"
-                    />
-                    {row.name}
-                  </div>
-                ),
-              },
+              { key: "id", label: "ID" },
+              { key: "name", label: "Name" },
               { key: "email", label: "Email" },
               { key: "sessions", label: "Sessions" },
-              { key: "date", label: "Date" }, // 🆕 added
-              { key: "time", label: "Time" }, // 🆕 added
+              { key: "date", label: "Date" },
+              { key: "time", label: "Time" },
               {
                 key: "status",
                 label: "Status",
-                render: (value) => (
+                render: (value: any) => (
                   <span
                     className={`px-2 py-1 rounded-full text-xs font-medium ${
                       value === "Active" || value === "Completed"
@@ -153,49 +137,75 @@ const AppointmentCard = ({ selectedAppointmentType }: AppointmentCardProps) => {
               {
                 key: "actions",
                 label: "Actions",
-                render: (_, row) => (
-                  <div className="flex items-center justify-center gap-2">
+                render: (_: any, row: AppointmentRow) => (
+                  <div className="relative">
                     {visibleActionRow === row.id ? (
-                      <>
-                        {/* ✅ Tick Button */}
-                        <div
-                          className="p-1 px-2 rounded-full border cursor-pointer"
-                          style={{
-                            backgroundColor: "rgba(5, 193, 104, 0.2)",
-                            borderColor: "rgba(5, 193, 104, 0.5)",
-                          }}
-                          onClick={() => {
-                            console.log("Accepted:", row.id);
-                            setVisibleActionRow(null);
-                          }}
-                        >
-                          <Check
-                            size={16}
-                            style={{ color: "rgba(5, 193, 104, 1)" }}
-                          />
-                        </div>
-
-                        {/* ❌ Remove Button */}
-                        <div
-                          className="p-1 rounded-full px-2 border cursor-pointer"
-                          style={{
-                            backgroundColor: "rgba(255, 0, 0, 0.2)",
-                            borderColor: "rgba(255, 0, 0, 0.5)",
-                          }}
-                          onClick={() => {
-                            console.log("Rejected:", row.id);
-                            setVisibleActionRow(null);
-                          }}
-                        >
+                      <div className="absolute right-5 top-0 z-10 bg-[#1e1e1e] border border-white/20 rounded-md p-2 space-y-1">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-sm text-gray-400">Status</span>
                           <X
                             size={16}
-                            style={{ color: "rgba(255, 0, 0, 1)" }}
+                            className="cursor-pointer text-gray-400 hover:text-red-400"
+                            onClick={() => setVisibleActionRow(null)}
                           />
                         </div>
-                      </>
+                        {[
+                          {
+                            status: "In Progress",
+                            icon: (
+                              <Clock size={18} className="mr-2 text-blue-400" />
+                            ),
+                          },
+                          {
+                            status: "Delayed",
+                            icon: (
+                              <Flag size={16} className="mr-2 text-red-400" />
+                            ),
+                          },
+                          {
+                            status: "Finished",
+                            icon: (
+                              <XCircle
+                                size={16}
+                                className="mr-2 text-gray-400"
+                              />
+                            ),
+                          },
+                        ].map(({ status, icon }) => (
+                          <div
+                            key={status}
+                            className="flex items-center cursor-pointer hover:bg-white/10 px-2 py-1 rounded text-sm"
+                            onClick={async () => {
+                              try {
+                                const res = await fetch(
+                                  `/api/appointments/${row.id}/status`,
+                                  {
+                                    method: "PATCH",
+                                    headers: {
+                                      "Content-Type": "application/json",
+                                    },
+                                    body: JSON.stringify({ status }),
+                                  }
+                                );
+
+                                if (!res.ok)
+                                  throw new Error("Failed to update");
+                                if (onStatusChange) await onStatusChange(); // ✅ ask parent to refresh
+
+                                setVisibleActionRow(null);
+                              } catch (err) {
+                                console.error("Error:", err);
+                              }
+                            }}
+                          >
+                            {icon}
+                            {status}
+                          </div>
+                        ))}
+                      </div>
                     ) : (
                       <Eye
-                        className="text-gray-400 hover:text-gray-300 cursor-pointer"
+                        className="cursor-pointer text-gray-400 hover:text-gray-300"
                         onClick={() => setVisibleActionRow(row.id)}
                       />
                     )}
@@ -206,14 +216,23 @@ const AppointmentCard = ({ selectedAppointmentType }: AppointmentCardProps) => {
             data={paginatedClients}
             selectedClients={selectedClients}
             setSelectedClients={setSelectedClients}
+            onRowClick={(row) => setSelectedRow(row)}
           />
         </div>
       </div>
+
       <div className="flex justify-between items-center mt-4 p-4 text-sm">
         <div>
-          {start + 1} - {Math.min(end, appointmentList.length)} of{" "}
-          {appointmentList.length}
+          {filteredAppointments.length === 0 ? (
+            <>0 of 0</>
+          ) : (
+            <>
+              {start + 1} - {Math.min(end, filteredAppointments.length)} of{" "}
+              {filteredAppointments.length}
+            </>
+          )}
         </div>
+
         <div className="flex gap-2 items-center">
           <label htmlFor="rows" className="mr-2">
             Rows per page:
@@ -233,6 +252,7 @@ const AppointmentCard = ({ selectedAppointmentType }: AppointmentCardProps) => {
               </option>
             ))}
           </select>
+
           <Button
             onClick={() => setPage((p) => Math.max(p - 1, 1))}
             disabled={page === 1}
@@ -241,6 +261,7 @@ const AppointmentCard = ({ selectedAppointmentType }: AppointmentCardProps) => {
           >
             ←
           </Button>
+
           <Button
             onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
             disabled={page === totalPages}
@@ -251,6 +272,9 @@ const AppointmentCard = ({ selectedAppointmentType }: AppointmentCardProps) => {
           </Button>
         </div>
       </div>
+      {selectedRow && (
+        <DetailCard data={selectedRow} onClose={() => setSelectedRow(null)} />
+      )}
     </div>
   );
 };

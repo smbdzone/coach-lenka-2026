@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 import React from "react";
 
 type Appointment = {
@@ -12,7 +13,12 @@ const Appointments = ({ appointments }: { appointments: Appointment[] }) => {
       <div className=" rounded-xl flex justify-between items-center">
         <h1 className="text-[24px] font-semibold">Appointments</h1>
         <div className="flex items-center gap-2 mt-4">
-          <p className="text-[15px] font-[400]">More</p>
+          <Link
+            href={"/dashboard/appointments"}
+            className="text-[15px] font-[400]"
+          >
+            More
+          </Link>
           <ChevronRight className="w-4 h-4 inline-block  text-white" />
         </div>
       </div>

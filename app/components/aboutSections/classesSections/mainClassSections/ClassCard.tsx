@@ -22,7 +22,7 @@ const ClassCard: FC<ClassCardProps> = ({ title, subTitle, image }) => {
           quality={100}
         />
       </div>
-      <h1 className="text-[13px] sm:text-[20px] lg:text-[25px] flex items-center gap-2 underline   font-[700]">
+      <h1 className="text-[13px] sm:text-[20px] lg:text-[25px] flex items-center gap-2 underline font-[700]">
         <span className="text-[rgba(241,92,54,1)] underline">{title}</span>
 
         {subTitle}

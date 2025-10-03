@@ -3,6 +3,10 @@ import React, { useState } from "react";
 import InputField from "../shared/common/InputField";
 import CustomSelect from "../shared/common/SelectField";
 import Button from "../shared/common/Button";
+import { withToast } from "@/app/utils/toastHelper";
+import { contactSchema } from "@/app/schemas/contactSchema";
+import * as yup from "yup";
+import toast from "react-hot-toast";
 
 interface Option {
   label: string;
@@ -54,15 +58,15 @@ const ContactForm: React.FC<FormProps> = ({ setSubmitted }) => {
     phone: "",
     subject: "",
     package: "",
-    time: "",
+    time: "6AM - 7AM",
     message: "",
-    day: "",
+    day: "Monday",
   });
 
   const [submitted, setLocalSubmitted] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -72,19 +76,53 @@ const ContactForm: React.FC<FormProps> = ({ setSubmitted }) => {
   };
 
   const handlePackageSelect = (option: Option) =>
-    setFormData((prev) => ({ ...prev, package: option.value }));
+    setFormData((prev) => ({
+      ...prev,
+      package: option.value,
+      time: option.value === "1" ? "6AM - 7AM" : "", // ✅ auto-fill default
+      day: option.value === "1" ? "Monday" : "", // ✅ auto-fill default
+    }));
+
   const handleTimeSelect = (option: Option) =>
     setFormData((prev) => ({ ...prev, time: option.value }));
   const handleDaySelect = (option: Option) =>
     setFormData((prev) => ({ ...prev, day: option.value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    setLocalSubmitted(true);
-    setSubmitted(true);
-  };
+    try {
+      // ✅ validate all fields, collect all errors
+      await contactSchema.validate(formData, { abortEarly: false });
 
+      // ✅ submit if valid
+      await withToast(
+        fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        }).then((res) => {
+          if (!res.ok) throw new Error("Failed to send");
+          return res.json();
+        }),
+        {
+          loading: "Sending your message...",
+          success: "Message sent successfully! 🎉",
+          error: "Failed to send message.",
+        }
+      );
+
+      setLocalSubmitted(true);
+      setSubmitted(true);
+    } catch (err: any) {
+      if (err instanceof yup.ValidationError) {
+        // ✅ show all validation errors as toasts
+        err.errors.forEach((message) => toast.error(message));
+      } else {
+        console.error("Contact form error:", err);
+        toast.error("Unexpected error occurred.");
+      }
+    }
+  };
   if (submitted) {
     return (
       <div className="space-y-10 flex items-center justify-center flex-col p-10 text-white text-center min-h-screen w-full max-w-4xl mx-auto">
@@ -210,11 +248,11 @@ const ContactForm: React.FC<FormProps> = ({ setSubmitted }) => {
       {/* Submit Button */}
       <div className="flex justify-center">
         <Button
-          className="bg-[rgba(241,92,54,1)] hover:bg-orange-600 text-white px-4 sm:px-8  py-3 rounded-lg font-semibold text-[12px] sm:text-lg"
+          className="bg-[rgba(241,92,54,1)] hover:bg-orange-600 text-white px-4 sm:px-3 py-2 rounded-lg font-medium text-[12px] sm:text-[14px]"
           type="submit"
-          disabled={
-            !formData.firstName || !formData.lastName || !formData.email
-          }
+          // disabled={
+          //   !formData.firstName || !formData.lastName || !formData.email
+          // }
         >
           Send Your Message
         </Button>

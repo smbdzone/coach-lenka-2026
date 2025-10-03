@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Eye, EyeOff } from "lucide-react";
+import { signIn } from "next-auth/react";
 
 import InputField from "@/app/components/shared/common/InputField";
 import Button from "@/app/components/shared/common/Button";
@@ -13,12 +14,13 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
 
     // Dummy login logic
-    if (email === "coach@example.com" && password === "password123") {
+    if (email === "coachlenkauae@gmail.com" && password === "@Adamsky2678") {
       router.push("/dashboard");
     } else {
       alert("Invalid credentials");
@@ -93,7 +95,7 @@ export default function LoginPage() {
           type="submit"
           className="w-full py-2 bg-[#f15c36] hover:bg-[#d84d2b] transition rounded text-white font-semibold"
         >
-          Sign in
+          {loading ? "Signing in..." : "Sign in"}
         </Button>
       </form>
     </div>

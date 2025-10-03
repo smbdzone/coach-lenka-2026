@@ -1,6 +1,7 @@
 "use client";
-import { FC } from "react";
+import { FC, useState } from "react";
 import ArrowRightSectionAnimated from "../shared/common/arrowRightAnimate/ArrowRightSectionAnimated";
+import BookingForm from "@/components/forms/BookingForm";
 
 type SessionCardProps = {
   sessionNumber?: number;
@@ -21,6 +22,7 @@ const SessionCard: FC<SessionCardProps> = ({
   description,
   onBook,
 }) => {
+  const [showform, setShowform] = useState(false);
   return (
     <div className=" text-white sm:px-8 py-4 sm:py-10  lg:py-15 rounded-2xl  max-w-6xl mx-auto">
       <div className="grid md:grid-cols-2 gap-2 sm:gap-8 items-center">
@@ -53,7 +55,9 @@ const SessionCard: FC<SessionCardProps> = ({
           <div className="flex justify-center md:justify-end">
             <button
               className="bg-[rgba(241,92,54,1)]  transition-colors text-white sm:px-5 px-3 text-[12px] sm:text-sm lg:px-8 py-3 rounded-full text-lg font-medium shadow"
-              onClick={onBook}
+              onClick={() => {
+                setShowform(true);
+              }}
               type="button"
             >
               Book Session
@@ -61,6 +65,16 @@ const SessionCard: FC<SessionCardProps> = ({
           </div>
         </div>
       </div>
+      {showform && (
+        <BookingForm
+          onClose={() => setShowform(false)}
+          title={`${sessionNumber} ${sessionTitle}`} // e.g. "8 Sessions"
+          sessions={`${sessionNumber} ${sessionTitle}`} // ✅ string not number
+          price={String(price)}
+          bookingType="session"
+          // you don’t need time/day here, only in 1-session booking form
+        />
+      )}
     </div>
   );
 };

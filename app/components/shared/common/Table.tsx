@@ -16,6 +16,7 @@ type TableProps = {
   data: any[];
   selectedClients: number[];
   setSelectedClients: React.Dispatch<React.SetStateAction<number[]>>;
+  onRowClick?: (row: any) => void;
 };
 
 const Table = ({
@@ -23,6 +24,7 @@ const Table = ({
   data,
   selectedClients,
   setSelectedClients,
+  onRowClick,
 }: TableProps) => {
   return (
     <table className="min-w-full text-sm">
@@ -46,6 +48,7 @@ const Table = ({
           return (
             <tr
               key={row.id}
+              onClick={() => onRowClick && onRowClick(row)}
               className={`border-b ${
                 rowIndex % 2 === 0 ? "bg-[#1c1c1c]" : "bg-[#272727]"
               } border-gray-800`}

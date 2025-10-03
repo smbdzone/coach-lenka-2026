@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Customer {
+  id          Int      @id @default(autoincrement())
+  fullName    String
+  lastName    String
+  email       String
+  interest    String?
+  workoutType String?
+  bodyType    String?
+  createdAt   DateTime @default(now())
+}
+
+model PendingAppointment {
+  id         Int       @id @default(autoincrement())
+  name       String
+  email      String
+  phone      String?
+  message    String?
+  sessions   Int?
+  classTitle String
+  startDate  DateTime?
+  time       String?
+  day        String?
+  price      String    @default("0")
+  status     String    @default("pending") // 👈 new field
+  createdAt  DateTime  @default(now())
+}
+
+model SessionBooking {
+  id         Int      @id @default(autoincrement())
+  name       String
+  email      String
+  phone      String?
+  sessions   String
+  classTitle String
+  startDate  DateTime
+  time       String
+  day        String?
+  location   String
+  price      String
+  message    String?
+  status     String   @default("pending") // 👈 new field
+  createdAt  DateTime @default(now())
+}

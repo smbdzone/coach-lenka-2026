@@ -1,56 +1,74 @@
 "use client";
-import Button from "@/app/components/shared/common/Button";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
 import { Search } from "lucide-react";
+import Button from "@/app/components/shared/common/Button";
 import AppointmentCard from "@/app/components/dashboardSections/AppointmentCard";
 import AddAppointment from "@/app/components/dashboardSections/AppointmentAdd";
 import AppointmentGridCalender from "@/app/components/dashboardSections/AppointmentGridCalender";
+import { getPendingAppointments } from "@/app/services/bookingService";
 
-const page = () => {
-  const [search, setSearch] = React.useState("");
-  const [isFlex, setIsFlex] = React.useState(true);
-  const [addNewAppointment, setAddNewAppointment] = React.useState(false);
+const Page = () => {
+  const [search, setSearch] = useState("");
+  const [isFlex, setIsFlex] = useState(true);
+  const [addNewAppointment, setAddNewAppointment] = useState(false);
   const [currentDate, setCurrentDate] = useState(new Date());
   const [currentAppointmentType, setCurrentAppointmentType] = useState(1);
   const [showAppointmentTypes, setShowAppointmentTypes] = useState(false);
   const [selectedAppointmentType, setSelectedAppointmentType] = useState({
     name: "All Appointments",
   });
+  const [appointments, setAppointments] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // 🔄 Fetch function reused for refresh
+  const refreshAppointments = useCallback(async () => {
+    try {
+      setLoading(true);
+      const data = await getPendingAppointments();
+      setAppointments(data);
+    } catch (error) {
+      console.error("Failed to fetch appointments:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshAppointments();
+  }, [refreshAppointments]);
 
   const appointmentTypes = [
     { id: 1, name: "All Appointments" },
     { id: 2, name: "Pending" },
-    { id: 3, name: "Active" },
     { id: 4, name: "Finished" },
     { id: 5, name: "In Progress" },
     { id: 6, name: "Delayed" },
-    { id: 7, name: "Completed" },
   ];
-
-  const goToPreviousMonth = () => {
-    setCurrentDate(
-      (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1),
-    );
-  };
-
-  const goToNextMonth = () => {
-    setCurrentDate(
-      (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1),
-    );
-  };
 
   useEffect(() => {
     const currentType = appointmentTypes.find(
-      (type) => type.id === currentAppointmentType,
+      (type) => type.id === currentAppointmentType
     );
     if (currentType) {
       setSelectedAppointmentType(currentType);
     }
   }, [currentAppointmentType]);
 
+  const goToPreviousMonth = () => {
+    setCurrentDate(
+      (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
+    );
+  };
+
+  const goToNextMonth = () => {
+    setCurrentDate(
+      (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
+    );
+  };
+
   return (
-    <div className="px-2 ">
+    <div className="px-2">
       <div className="flex justify-between">
         <h1 className="text-[30px] font-bold">Appointments</h1>
         <div className="flex gap-2">
@@ -238,20 +256,27 @@ const page = () => {
       </div>
 
       {isFlex ? (
-        <div>
-          <AppointmentCard selectedAppointmentType={selectedAppointmentType} />
+        <div className="px-2">
+          {loading ? (
+            <p className="text-gray-400">Loading...</p>
+          ) : (
+            <AppointmentCard
+              selectedAppointmentType={selectedAppointmentType}
+              appointments={appointments}
+              search={search}
+              onStatusChange={refreshAppointments}
+            />
+          )}
         </div>
       ) : (
-        <div>
-          <AppointmentGridCalender
-            goToPreviousMonth={goToPreviousMonth}
-            goToNextMonth={goToNextMonth}
-            currentDate={currentDate}
-          />
-        </div>
+        <AppointmentGridCalender
+          goToPreviousMonth={goToPreviousMonth}
+          goToNextMonth={goToNextMonth}
+          currentDate={currentDate}
+        />
       )}
     </div>
   );
 };
 
-export default page;
+export default Page;

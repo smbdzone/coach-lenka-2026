@@ -187,7 +187,7 @@ const GoalsSection = () => {
         </div>
         <div className="flex items-center justify-center sm:justify-start gap-3 sm:gap-6 mt-4">
           <Link
-            href="/about/classes"
+            href="/service/classes"
             className="inline-flex items-center text-[12px] gap-2 bg-transparent hover:bg-[#FF5733]/10 text-white border border-white rounded-full px-3 sm:px-6 py-3 transition-all"
           >
             BOOK A FREE CONSULTATION

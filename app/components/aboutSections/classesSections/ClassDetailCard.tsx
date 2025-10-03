@@ -2,9 +2,9 @@
 import React, { FC, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
-import ContactConsultation from "@/app/components/contactSections/ContactConsultation";
 import ArrowRightSectionAnimated from "@/app/components/shared/common/arrowRightAnimate/ArrowRightSectionAnimated";
 import Button from "@/app/components/shared/common/Button";
+import BookingForm from "@/components/forms/BookingForm";
 
 interface Class {
   id: number;
@@ -15,6 +15,11 @@ interface Class {
 interface ClassDetailCardProps {
   id: number;
 }
+const getTomorrowDate = () => {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  return tomorrow.toISOString().split("T")[0]; // YYYY-MM-DD
+};
 
 const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
   const classes: Class[] = [
@@ -69,13 +74,15 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
 
   const [selectedPackage, setSelectedPackage] = useState(packages[0]);
   const [selectedTime, setSelectedTime] = useState(
-    timeMap.get(packages[0].label) || timeSlots[0],
+    timeMap.get(packages[0].label) || timeSlots[0]
   );
   const [packageDropdownOpen, setPackageDropdownOpen] = useState(false);
   const [timeDropdownOpen, setTimeDropdownOpen] = useState(false);
   const [daysDropdownOpen, setDaysDropdownOpen] = useState(false);
   const [isOneSession, setIsOneSession] = useState(true);
   const [selectedDay, setSelectedDay] = useState(daysSlots[0]);
+  const [showBooking, setShowBooking] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(getTomorrowDate());
 
   let mainTitle = classData.title;
   let subTitle = "";
@@ -205,7 +212,7 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                 </div>
 
                 {/* Day Dropdown */}
-                {isOneSession && (
+                {/* {isOneSession && (
                   <div className="relative min-w-max">
                     <Button
                       type="button"
@@ -233,6 +240,17 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                         ))}
                       </div>
                     )}
+                  </div>
+                )} */}
+                {/* Date Input */}
+                {isOneSession && (
+                  <div className="relative min-w-max">
+                    <input
+                      type="date"
+                      value={selectedDate}
+                      onChange={(e) => setSelectedDate(e.target.value)}
+                      className="cursor-pointer text-[10px] sm:text-[16px] bg-[#191919] text-white px-4 py-3 font-normal rounded-lg min-w-[140px]"
+                    />
                   </div>
                 )}
               </div>
@@ -274,7 +292,10 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
 
             {/* Location */}
             <p className="text-[15] lg:text-[24px] font-[500]">
-              <span className="font-[700]">LOCATION</span>: In person (Dubai)
+              <span className="font-[700]">LOCATION</span>
+              {classData.title === "Online Training"
+                ? ": Online"
+                : ": In person (Dubai)"}
             </p>
             <div className=" relative flex lg:hidden flex-col sm:flex-row gap-5 sm:gap-10 lg:flex-col  sm:left-8">
               {classData.images.map((imgSrc, i) => (
@@ -300,15 +321,12 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
             {/* Button */}
             <Button
               type="button"
-              onClick={() =>
-                alert("Booking functionality not implemented yet.")
-              }
+              onClick={() => setShowBooking(true)}
               className="bg-[rgba(241,92,54,1)] hover:bg-orange-600 text-white text-[12px] sm:text-[16px] font-semibold  sm:px-8 px-3 py-2 sm:py-3 rounded-full transition-colors"
             >
               Book Now
             </Button>
           </div>
-
           {/* Right Column - Images */}
           <div className=" relative hidden lg:flex flex-col sm:flex-row gap-5 sm:gap-10 lg:flex-col  sm:left-8">
             {classData.images.map((imgSrc, i) => (
@@ -324,11 +342,19 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
             ))}
           </div>
         </div>
-
-        {/* <div className="my-25 px-16 relative -left-8">
-          <ContactConsultation />
-        </div> */}
       </div>
+      {/* Popup */}
+      {showBooking && (
+        <BookingForm
+          onClose={() => setShowBooking(false)}
+          title={classData.title}
+          sessions={selectedPackage.label}
+          time={isOneSession ? selectedTime : undefined}
+          price={selectedPackage.label.split("AED ")[1]}
+          date={isOneSession ? selectedDate : undefined}
+          bookingType="class"
+        />
+      )}
     </div>
   );
 };
