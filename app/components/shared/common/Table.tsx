@@ -14,8 +14,8 @@ type TableProps = {
     render?: (value: any, row: any) => React.ReactNode;
   }[];
   data: any[];
-  selectedClients: number[];
-  setSelectedClients: React.Dispatch<React.SetStateAction<number[]>>;
+  selectedClients: (string | number)[];
+  setSelectedClients: React.Dispatch<React.SetStateAction<(string | number)[]>>;
   onRowClick?: (row: any) => void;
 };
 
@@ -48,7 +48,6 @@ const Table = ({
           return (
             <tr
               key={row.id}
-              onClick={() => onRowClick && onRowClick(row)}
               className={`border-b ${
                 rowIndex % 2 === 0 ? "bg-[#1c1c1c]" : "bg-[#272727]"
               } border-gray-800`}
@@ -60,9 +59,20 @@ const Table = ({
                     isLastRow && colIndex === 0 ? "rounded-bl-lg" : ""
                   }`}
                 >
-                  {column.render
-                    ? column.render(row[column.key], row)
-                    : row[column.key]}
+                  {column.key === "name" ? (
+                    <span
+                      onClick={() => onRowClick && onRowClick(row)}
+                      className="cursor-pointer hover:underline"
+                    >
+                      {column.render
+                        ? column.render(row[column.key], row)
+                        : row[column.key]}
+                    </span>
+                  ) : column.render ? (
+                    column.render(row[column.key], row)
+                  ) : (
+                    row[column.key]
+                  )}
                 </td>
               ))}
             </tr>

@@ -1,38 +1,68 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 import Button from "../shared/common/Button";
 import Image from "next/image";
-import { classes } from "@/app/data/classes";
 import Table from "../shared/common/Table";
-import { Check, Eye, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import DeletePopUp from "../shared/common/DeletePopUp";
-
-export interface Class {
-  id: number;
-  name: string;
-  description: string;
-  availability: string;
-  status: "Active" | "In Progress" | "Completed" | "Delayed" | "Draft";
-  image: string;
-}
+import {
+  fetchAllClasses,
+  updateClassStatus,
+  deleteClass,
+} from "@/app/services/classService";
 
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50];
 
 const ClassCard = () => {
-  const [classList, setClassList] = useState<Class[]>(classes);
+  interface DisplayClass {
+    id: number;
+    name: string;
+    description: string;
+    availability: string;
+    status: string;
+  }
+
+  const [classList, setClassList] = useState<DisplayClass[]>([]);
   const [selectedClasses, setSelectedClasses] = useState<number[]>([]);
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState<number>(10);
   const [visibleActionRow, setVisibleActionRow] = useState<number | null>(null);
   const [showPopup, setShowPopup] = useState<boolean>(false);
   const [isDeleteYes, setIsDeleteYes] = useState<boolean>(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadClasses = async () => {
+      try {
+        setLoading(true);
+        const data = await fetchAllClasses();
+        const formatted = data.map((item: any) => ({
+          id: item.id,
+          name: item.title,
+          description: item.description,
+          availability: "Available",
+          status: "Active",
+        }));
+        setClassList(formatted);
+      } catch (error) {
+        console.error("Failed to load classes:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadClasses();
+  }, []);
 
   const totalPages = Math.ceil(classList.length / rowsPerPage);
   const start = (page - 1) * rowsPerPage;
   const end = start + rowsPerPage;
   const paginatedClasses = classList.slice(start, end);
+
   const handleDeleteClients = () => {
     if (selectedClasses.length === 0) {
-      alert("Please select at least one client to delete.");
+      alert("Please select at least one class to delete.");
       return;
     }
     setShowPopup(true);
@@ -41,7 +71,7 @@ const ClassCard = () => {
   useEffect(() => {
     if (isDeleteYes) {
       setClassList((prev) =>
-        prev.filter((classItem) => !selectedClasses.includes(classItem.id)),
+        prev.filter((classItem) => !selectedClasses.includes(classItem.id))
       );
       setSelectedClasses([]);
       setIsDeleteYes(false);
@@ -58,16 +88,13 @@ const ClassCard = () => {
     }
   };
 
-  useEffect(() => {
-    if (isDeleteYes) {
-      setClassList((prev) =>
-        prev.filter((classItem) => !selectedClasses.includes(classItem.id)),
-      );
-      setSelectedClasses([]);
-      setIsDeleteYes(false);
-      setShowPopup(false);
-    }
-  }, [isDeleteYes]);
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-40">
+        <p className="text-gray-400 text-sm">Loading classes...</p>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -91,7 +118,8 @@ const ClassCard = () => {
             <span className="text-white/20">of {classList.length}</span>
           </div>
         </div>
-        <div className="overflow-x-auto">
+
+        <div className="overflow-x-auto ovreflow-y-auto custom-scrollbar max-h-[600px]">
           <Table
             columns={[
               {
@@ -109,7 +137,7 @@ const ClassCard = () => {
                             setSelectedClasses((prev) => [...prev, row.id]);
                           } else {
                             setSelectedClasses((prev) =>
-                              prev.filter((id) => id !== row.id),
+                              prev.filter((id) => id !== row.id)
                             );
                           }
                         }}
@@ -132,22 +160,7 @@ const ClassCard = () => {
                   </div>
                 ),
               },
-              {
-                key: "name",
-                label: "Class Name",
-                render: (_, row) => (
-                  <div className="flex items-center gap-2">
-                    <Image
-                      src={row.image}
-                      alt={row.name}
-                      width={24}
-                      height={24}
-                      className="rounded-full object-cover"
-                    />
-                    {row.name}
-                  </div>
-                ),
-              },
+              { key: "name", label: "Class Name" },
               { key: "description", label: "Description" },
               { key: "availability", label: "Availability" },
               {
@@ -156,12 +169,8 @@ const ClassCard = () => {
                 render: (value) => (
                   <span
                     className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      value === "Active" || value === "Completed"
+                      value === "Active"
                         ? "bg-[rgba(5,193,104,0.2)] text-[rgba(5,193,104,1)]"
-                        : value === "Delayed"
-                        ? "bg-[rgba(255,0,0,0.2)] text-[rgba(255,0,0,0.5)]"
-                        : value === "In Progress"
-                        ? "bg-[rgba(0,156,212,0.5)] text-[rgba(0,156,212,1)]"
                         : "bg-gray-700 text-gray-400"
                     }`}
                   >
@@ -173,52 +182,66 @@ const ClassCard = () => {
                 key: "actions",
                 label: "Actions",
                 render: (_, row) => (
-                  <div className="flex items-center justify-center gap-2">
-                    {visibleActionRow === row.id ? (
-                      <>
+                  <div className="relative">
+                    <Image
+                      src={"/images/icons/Edit.png"}
+                      alt="Edit Icon"
+                      height={16}
+                      width={16}
+                      className="w-4 h-4 cursor-pointer"
+                      onClick={() =>
+                        setVisibleActionRow(
+                          visibleActionRow === row.id ? null : row.id
+                        )
+                      }
+                    />
+                    {visibleActionRow === row.id && (
+                      <div className="absolute right-0 mt-2 bg-[#191919] border border-white/20 rounded-md shadow-lg z-10 w-28 text-sm">
+                        {["Active", "Draft"].map((status) => (
+                          <div
+                            key={status}
+                            className="px-3 py-2 hover:bg-white/10 cursor-pointer"
+                            onClick={async () => {
+                              try {
+                                await updateClassStatus(row.id, status);
+                                setClassList((prev) =>
+                                  prev.map((cls) =>
+                                    cls.id === row.id ? { ...cls, status } : cls
+                                  )
+                                );
+                                setVisibleActionRow(null);
+                              } catch {
+                                alert("Failed to update status");
+                              }
+                            }}
+                          >
+                            {status}
+                          </div>
+                        ))}
+
                         <div
-                          className="p-1 px-2 rounded-full border cursor-pointer"
-                          style={{
-                            backgroundColor: "rgba(5, 193, 104, 0.2)",
-                            borderColor: "rgba(5, 193, 104, 0.5)",
-                          }}
-                          onClick={() => {
-                            console.log("Accepted:", row.id);
-                            handleDeleteClass(row.id);
-                            setVisibleActionRow(null);
+                          className="px-3 py-2 hover:bg-red-500/30 text-red-400 cursor-pointer"
+                          onClick={async () => {
+                            if (
+                              !confirm(
+                                "Are you sure you want to delete this class?"
+                              )
+                            )
+                              return;
+                            try {
+                              await deleteClass(row.id);
+                              setClassList((prev) =>
+                                prev.filter((cls) => cls.id !== row.id)
+                              );
+                              setVisibleActionRow(null);
+                            } catch {
+                              alert("Failed to delete class");
+                            }
                           }}
                         >
-                          <Check
-                            size={16}
-                            style={{ color: "rgba(5, 193, 104, 1)" }}
-                          />
+                          Delete
                         </div>
-                        <div
-                          className="p-1 rounded-full px-2 border cursor-pointer"
-                          style={{
-                            backgroundColor: "rgba(255, 0, 0, 0.2)",
-                            borderColor: "rgba(255, 0, 0, 0.5)",
-                          }}
-                          onClick={() => {
-                            console.log("Rejected:", row.id);
-                            setVisibleActionRow(null);
-                          }}
-                        >
-                          <X
-                            size={16}
-                            style={{ color: "rgba(255, 0, 0, 1)" }}
-                          />
-                        </div>
-                      </>
-                    ) : (
-                      <Image
-                        src={"/images/icons/Edit.png"}
-                        alt="Edit Icon"
-                        height={16}
-                        width={16}
-                        className="w-4 h-4 text-red-500"
-                        onClick={() => setVisibleActionRow(row.id)}
-                      />
+                      </div>
                     )}
                   </div>
                 ),
@@ -230,6 +253,7 @@ const ClassCard = () => {
           />
         </div>
       </div>
+
       {showPopup && (
         <DeletePopUp
           showPopup={showPopup}
@@ -239,7 +263,6 @@ const ClassCard = () => {
           whichType="class"
         />
       )}
-      {/* Pagination Controls */}
     </div>
   );
 };

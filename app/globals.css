@@ -3,15 +3,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@font-face {
+/* @font-face {
   font-family: "Hanson";
   src: url("/fonts/Hanson-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
-}
+} */
 
 :root {
-  --font-hanson: "Hanson";
+  --font-hanson: var(--font-hanson);
   --font-poppins: "Poppins", sans-serif; /* ✅ Add this */
   --color-primary: rgba(241, 92, 54, 1);
   --radius: 0.625rem;
@@ -97,6 +97,9 @@ body {
   border-image-slice: 1;
 } */
 
+.font-hanson {
+  font-family: var(--font-hanson), sans-serif;
+}
 .strip-bg-dark {
   background-color: #333946 !important;
   backface-visibility: hidden;

@@ -1,42 +1,55 @@
+"use client";
+import React, { FC, useEffect, useState } from "react";
 import ArrowRightSectionAnimated from "@/app/components/shared/common/arrowRightAnimate/ArrowRightSectionAnimated";
-import React, { FC } from "react";
 import ClassCard from "./ClassCard";
 import ContactConsultation from "@/app/components/contactSections/ContactConsultation";
 import Link from "next/link";
+import { fetchAllClasses } from "@/app/services/classService";
 
-interface Class {
+interface ClassType {
   id: number;
   title: string;
-  image: string;
-  subTitle: string;
+  description: string;
+  bannerUrl: string;
+  imageUrl: string;
+  createdAt: string;
 }
+
 const MainClassSection: FC = () => {
-  const classes: Class[] = [
-    {
-      id: 1,
-      title: "Strength",
-      subTitle: "Power Training",
-      image: "/images/services/strength.png",
-    },
-    {
-      id: 2,
-      title: "Weight",
-      subTitle: "Loss",
-      image: "/images/services/weightLoose.png",
-    },
-    {
-      id: 3,
-      title: "Functional",
-      subTitle: "Training",
-      image: "/images/services/functionalTrainning.png",
-    },
-    {
-      id: 4,
-      title: "Online ",
-      subTitle: "Training",
-      image: "/images/services/onlineClasses.png",
-    },
-  ];
+  const [classes, setClasses] = useState<ClassType[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadClasses() {
+      try {
+        const data = await fetchAllClasses();
+        setClasses(data);
+      } catch (error) {
+        console.error("❌ Error fetching classes:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadClasses();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="text-white text-center py-20">
+        Loading available classes...
+      </div>
+    );
+  }
+
+  if (!classes.length) {
+    return (
+      <div className="text-white text-center py-20">
+        No classes available right now.
+      </div>
+    );
+  }
+
   return (
     <div>
       <div className="sm:mb-10 px-5 mb-5 sm:px-10 lg:px-20">
@@ -53,6 +66,7 @@ const MainClassSection: FC = () => {
           It takes only one minute to fill the form.
         </p>
       </div>
+
       <div className="sm:mb-15 px-5 mb-5 sm:px-10 lg:px-20">
         <h1 className="text-[19px] sm:text-[30px] lg:text-[40px] font-bold text-white mb-2">
           Training <span className="text-[rgba(241,92,54,1)]">Classes</span>
@@ -67,8 +81,8 @@ const MainClassSection: FC = () => {
             <Link key={classItem.id} href={`/service/classes/${classItem.id}`}>
               <ClassCard
                 title={classItem.title}
-                image={classItem.image}
-                subTitle={classItem.subTitle}
+                image={classItem.bannerUrl}
+                subTitle={classItem.description?.split(" ")?.[0] || ""}
               />
             </Link>
           ))}

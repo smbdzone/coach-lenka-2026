@@ -29,9 +29,8 @@ model PendingAppointment {
   classTitle String
   startDate  DateTime?
   time       String?
-  day        String?
   price      String    @default("0")
-  status     String    @default("pending") // 👈 new field
+  status     String    @default("pending")
   createdAt  DateTime  @default(now())
 }
 
@@ -48,6 +47,35 @@ model SessionBooking {
   location   String
   price      String
   message    String?
-  status     String   @default("pending") // 👈 new field
+  status     String   @default("pending")
   createdAt  DateTime @default(now())
+}
+
+model Class {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  bannerUrl   String
+  imageUrl    String
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  timeSlots   String[] @default([])
+}
+
+model Admin {
+  id                 String               @id @default(cuid())
+  name               String
+  email              String               @unique
+  password           String
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  PasswordResetToken PasswordResetToken[]
+}
+
+model PasswordResetToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  adminId   String // <-- changed from Int to String
+  expiresAt DateTime
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
 }

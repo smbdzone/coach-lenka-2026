@@ -9,7 +9,7 @@ export interface AppointmentRow {
   name: string;
   email: string;
   sessions: number;
-  status?: "In Progress" | "Delayed" | "pending" | "Finished";
+  status?: "In Progress" | "Delayed" | "pending" | "Finished" | "Deleted";
   image?: string;
   date?: string;
   time?: string;
@@ -44,9 +44,9 @@ const AppointmentCard = ({
   const start = (page - 1) * rowsPerPage;
   const end = start + rowsPerPage;
 
-  // ✅ Map DB data into UI rows
   const mapFromDB = (list: any[] = []) =>
     list.map((p) => ({
+      ...p,
       id: p.id,
       name: p.name,
       email: p.email,
@@ -56,6 +56,8 @@ const AppointmentCard = ({
       image: "/images/icons/user.png",
       date: p.startDate ? new Date(p.startDate).toLocaleDateString() : "-",
       time: p.time || "-",
+      deleted: p.deleted ?? false,
+      deletedAt: p.deletedAt ?? null,
     }));
 
   useEffect(() => {
@@ -64,8 +66,12 @@ const AppointmentCard = ({
     const sel = (
       selectedAppointmentType?.name || "All Appointments"
     ).toLowerCase();
-    if (sel !== "all appointments") {
+    if (sel === "deleted") {
+      dbMapped = dbMapped.filter((a) => a.deleted || a.deletedAt !== null);
+    } else if (sel !== "all appointments") {
       dbMapped = dbMapped.filter((a) => (a.status || "").toLowerCase() === sel);
+    } else {
+      dbMapped = dbMapped.filter((a) => !a.deleted && !a.deletedAt);
     }
 
     // 🔎 search filter
@@ -106,7 +112,7 @@ const AppointmentCard = ({
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overflow-y-auto custom-scrollbar max-h-[600px]">
           <Table
             columns={[
               { key: "id", label: "ID" },
@@ -137,80 +143,126 @@ const AppointmentCard = ({
               {
                 key: "actions",
                 label: "Actions",
-                render: (_: any, row: AppointmentRow) => (
-                  <div className="relative">
-                    {visibleActionRow === row.id ? (
-                      <div className="absolute right-5 top-0 z-10 bg-[#1e1e1e] border border-white/20 rounded-md p-2 space-y-1">
-                        <div className="flex justify-between items-center mb-2">
-                          <span className="text-sm text-gray-400">Status</span>
-                          <X
-                            size={16}
-                            className="cursor-pointer text-gray-400 hover:text-red-400"
-                            onClick={() => setVisibleActionRow(null)}
-                          />
-                        </div>
-                        {[
-                          {
-                            status: "In Progress",
-                            icon: (
-                              <Clock size={18} className="mr-2 text-blue-400" />
-                            ),
-                          },
-                          {
-                            status: "Delayed",
-                            icon: (
-                              <Flag size={16} className="mr-2 text-red-400" />
-                            ),
-                          },
-                          {
-                            status: "Finished",
-                            icon: (
-                              <XCircle
-                                size={16}
-                                className="mr-2 text-gray-400"
-                              />
-                            ),
-                          },
-                        ].map(({ status, icon }) => (
-                          <div
-                            key={status}
-                            className="flex items-center cursor-pointer hover:bg-white/10 px-2 py-1 rounded text-sm"
-                            onClick={async () => {
-                              try {
-                                const res = await fetch(
-                                  `/api/appointments/${row.id}/status`,
-                                  {
-                                    method: "PATCH",
-                                    headers: {
-                                      "Content-Type": "application/json",
-                                    },
-                                    body: JSON.stringify({ status }),
-                                  }
-                                );
+                render: (_: any, row: AppointmentRow) => {
+                  const isDeletedView =
+                    (selectedAppointmentType?.name || "").toLowerCase() ===
+                    "deleted";
 
-                                if (!res.ok)
-                                  throw new Error("Failed to update");
-                                if (onStatusChange) await onStatusChange(); // ✅ ask parent to refresh
-
-                                setVisibleActionRow(null);
-                              } catch (err) {
-                                console.error("Error:", err);
+                  const actions = isDeletedView
+                    ? [
+                        {
+                          status: "Restore",
+                          icon: (
+                            <Clock size={16} className="text-green-400 mr-2" />
+                          ),
+                          handler: async () => {
+                            const res = await fetch(
+                              `/api/appointments/${row.id}/restore`,
+                              {
+                                method: "PATCH",
                               }
-                            }}
-                          >
-                            {icon}
-                            {status}
+                            );
+                            if (!res.ok) throw new Error("Failed to restore");
+                          },
+                        },
+                      ]
+                    : [
+                        {
+                          status: "In Progress",
+                          icon: (
+                            <Clock size={18} className="text-blue-400 mr-2" />
+                          ),
+                          handler: async () =>
+                            fetch(`/api/appointments/${row.id}/status`, {
+                              method: "PATCH",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ status: "In Progress" }),
+                            }),
+                        },
+                        {
+                          status: "Delayed",
+                          icon: (
+                            <Flag size={16} className="text-red-400 mr-2" />
+                          ),
+                          handler: async () =>
+                            fetch(`/api/appointments/${row.id}/status`, {
+                              method: "PATCH",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ status: "Delayed" }),
+                            }),
+                        },
+                        {
+                          status: "Finished",
+                          icon: (
+                            <XCircle size={16} className="text-gray-400 mr-2" />
+                          ),
+                          handler: async () =>
+                            fetch(`/api/appointments/${row.id}/status`, {
+                              method: "PATCH",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ status: "Finished" }),
+                            }),
+                        },
+                        {
+                          status: "Delete",
+                          icon: (
+                            <X size={16} className="text-orange-400 mr-2" />
+                          ),
+                          handler: async () => {
+                            const res = await fetch(
+                              `/api/appointments/${row.id}`,
+                              {
+                                method: "DELETE",
+                              }
+                            );
+                            if (!res.ok) throw new Error("Failed to delete");
+                          },
+                        },
+                      ];
+
+                  return (
+                    <div className="relative">
+                      {visibleActionRow === row.id ? (
+                        <div className="absolute w-[130px] right-5 top-0 z-50 bg-[#1e1e1e] border border-white/20 rounded-md p-2 space-y-1">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-sm text-gray-400">
+                              Status
+                            </span>
+                            <X
+                              size={16}
+                              className="cursor-pointer text-gray-400 hover:text-red-400"
+                              onClick={() => setVisibleActionRow(null)}
+                            />
                           </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <Eye
-                        className="cursor-pointer text-gray-400 hover:text-gray-300"
-                        onClick={() => setVisibleActionRow(row.id)}
-                      />
-                    )}
-                  </div>
-                ),
+
+                          {actions.map(({ status, icon, handler }) => (
+                            <div
+                              key={status}
+                              className="flex items-center cursor-pointer hover:bg-white/10 px-1 py-1 rounded text-sm"
+                              onClick={async () => {
+                                try {
+                                  await handler();
+                                  if (onStatusChange) await onStatusChange();
+                                  setVisibleActionRow(null);
+                                } catch (err) {
+                                  console.error("Error:", err);
+                                }
+                              }}
+                            >
+                              {icon}
+                              {status}
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <Eye
+                          className="cursor-pointer text-gray-400 hover:text-gray-300"
+                          onClick={() => setVisibleActionRow(row.id)}
+                        />
+                      )}
+                    </div>
+                  );
+                },
               },
             ]}
             data={paginatedClients}

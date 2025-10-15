@@ -3,9 +3,11 @@ import { X } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { createBooking, BookingRequest } from "@/app/services/bookingService";
 import { withToast } from "@/app/utils/toastHelper";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface BookingFormProps {
   onClose: () => void;
+  onBookingSuccess?: () => void | Promise<void>;
   title: string;
   sessions: string;
   time?: string;
@@ -26,6 +28,7 @@ interface BookingData {
 
 export default function BookingForm({
   onClose,
+  onBookingSuccess,
   bookingType,
   title,
   sessions,
@@ -33,6 +36,7 @@ export default function BookingForm({
   date,
   price,
 }: BookingFormProps) {
+  const queryClient = useQueryClient();
   const {
     register,
     handleSubmit,
@@ -65,8 +69,17 @@ export default function BookingForm({
         success: "Booking submitted successfully! 🎉",
         error: "Failed to submit booking ❌",
       });
+
+      // ✅ Auto-refresh the appointments on dashboard
+      await queryClient.invalidateQueries({ queryKey: ["appointments"] });
+
+      // ✅ Refresh local class data (already implemented)
+      if (onBookingSuccess) await onBookingSuccess();
+
       onClose();
-    } catch {}
+    } catch (error) {
+      console.error("❌ Booking failed:", error);
+    }
   };
 
   return (

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Eye, EyeOff } from "lucide-react";
 import { signIn } from "next-auth/react";
+import toast from "react-hot-toast";
 
 import InputField from "@/app/components/shared/common/InputField";
 import Button from "@/app/components/shared/common/Button";
@@ -15,15 +16,37 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    setLoading(true);
+    setError("");
 
-    // Dummy login logic
-    if (email === "coachlenkauae@gmail.com" && password === "@Adamsky2678") {
-      router.push("/dashboard");
-    } else {
-      alert("Invalid credentials");
+    toast.loading("Signing in..."); // optional toast feedback
+
+    try {
+      const res = await signIn("credentials", {
+        redirect: false,
+        email,
+        password,
+      });
+
+      if (res?.error) {
+        setError(res.error);
+        toast.dismiss();
+        toast.error(res.error);
+      } else {
+        toast.dismiss();
+        toast.success("Signed in successfully!");
+        router.push("/dashboard");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.dismiss();
+      toast.error("Something went wrong!");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -86,11 +109,18 @@ export default function LoginPage() {
         </div>
 
         {/* Forgot Password */}
-        <div className="text-sm text-gray-400 mb-6 text-right cursor-pointer hover:underline">
+        <div
+          onClick={() => router.push("/forgot-password")}
+          className="text-sm text-gray-400 mb-6 text-right cursor-pointer hover:underline"
+        >
           Forgot Password?
         </div>
 
         {/* Submit Button */}
+        {error && (
+          <p className="text-red-500 text-sm mb-4 text-center">{error}</p>
+        )}
+
         <Button
           type="submit"
           className="w-full py-2 bg-[#f15c36] hover:bg-[#d84d2b] transition rounded text-white font-semibold"

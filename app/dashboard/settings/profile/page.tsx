@@ -1,10 +1,11 @@
+"use client";
+
 import Button from "@/app/components/shared/common/Button";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
-// Reusable Table component
 type TableProps = {
   columns: { key: string; label: string }[];
   data: Record<string, React.ReactNode>[];
@@ -44,16 +45,34 @@ const columns = [
   { key: "number", label: "Number" },
 ];
 
-const data = [
-  {
-    name: "Lenka",
-    role: "Admin",
-    email: "lenka@gmail.com",
-    number: "+971 123 123 12",
-  },
-];
+const Page = () => {
+  const [adminData, setAdminData] = useState<any>(null);
 
-const page = () => {
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const res = await fetch("/api/admins/me", { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to fetch profile");
+        const data = await res.json();
+        setAdminData(data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchProfile();
+  }, []);
+
+  const data = adminData
+    ? [
+        {
+          name: adminData.name,
+          role: "Admin",
+          email: adminData.email,
+          number: "+971 123 123 12", // static or fetched later
+        },
+      ]
+    : [];
+
   return (
     <div>
       <div className="flex justify-between">
@@ -64,6 +83,7 @@ const page = () => {
           <ArrowLeft className="text-white/25 text-sm w-4 h-4" />
           <span className="text-[17px] text-white/25 ">Settings</span>
         </Link>
+
         <div className="flex gap-2">
           <Button
             type="button"
@@ -81,16 +101,22 @@ const page = () => {
             type="button"
             className="w-9 h-9 rounded-full border border-gray-700 bg-transparent"
           >
-            LK
+            {adminData ? adminData.name?.slice(0, 2).toUpperCase() : "LK"}
           </Button>
         </div>
       </div>
+
       <div>
-        <h1 className="font-semibold text-[30px]">Profile Details </h1>
+        <h1 className="font-semibold text-[30px]">Profile Details</h1>
       </div>
-      <Table columns={columns} data={data} />
+
+      {adminData ? (
+        <Table columns={columns} data={data} />
+      ) : (
+        <p className="text-gray-400 mt-4">Loading profile...</p>
+      )}
     </div>
   );
 };
 
-export default page;
+export default Page;

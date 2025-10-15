@@ -5,9 +5,8 @@ import { sendMail } from "@/lib/mailer";
 export async function GET() {
   try {
     const appointments = await prisma.pendingAppointment.findMany({
-      orderBy: { createdAt: "desc" },
-    });
-
+  orderBy: { createdAt: "desc" },
+});
     return NextResponse.json(appointments);
   } catch (error) {
     console.error("Error fetching appointments:", error);
@@ -21,19 +20,10 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { 
-      name, 
-      email, 
-      phone, 
-      sessions, 
-      startDate, 
-      message, 
-      classTitle,
-      day,
-      time,
-      price
-    } = body;
+    const { name, email, phone, sessions, message, startDate, classTitle, time, price } =
+      body;
 
+    // Validation
     if (!name || !email || !sessions || !classTitle || !startDate || !price) {
       return NextResponse.json(
         { error: "Missing required fields" },
@@ -45,19 +35,18 @@ export async function POST(request: Request) {
     const appointment = await prisma.pendingAppointment.create({
       data: {
         name,
-        classTitle,
         email,
         phone,
         sessions: parseInt(sessions, 10),
+        classTitle,
         startDate: new Date(startDate),
-        day,
         time,
         price,
         message,
       },
     });
 
-    // ✅ Send email to admin
+    // ✅ Email to admin
     await sendMail(
       process.env.ADMIN_EMAIL!,
       "📅 New Appointment Booking",
@@ -68,11 +57,10 @@ export async function POST(request: Request) {
       Email: ${email}
       Phone: ${phone || "N/A"}
       Sessions: ${sessions}
-      Day: ${day || "N/A"}
       Time: ${time || "N/A"}
       Start Date: ${new Date(startDate).toLocaleDateString()}
       Price: ${price}
-      Message: ${message || "N/A"}
+      Message: ${message}
       `
     );
 

@@ -23,3 +23,15 @@ export async function createCustomer(data: CustomerData) {
 
   return res.json();
 }
+
+export async function getCustomers() {
+  const res = await fetch("/api/customers", {
+    cache: "no-store", // Important for fresh data on each request
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch customers");
+  }
+
+  return res.json();
+}

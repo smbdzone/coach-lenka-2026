@@ -5,6 +5,7 @@ import React from "react";
 type Appointment = {
   status: string;
   count: number;
+  color: string;
 };
 
 const Appointments = ({ appointments }: { appointments: Appointment[] }) => {

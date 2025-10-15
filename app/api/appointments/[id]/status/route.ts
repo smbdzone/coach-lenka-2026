@@ -3,9 +3,10 @@ import { prisma } from "@/lib/prisma";
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await context.params; // 👈 await is required here
     const { status } = await request.json();
 
     if (!status) {
@@ -13,13 +14,16 @@ export async function PATCH(
     }
 
     const updated = await prisma.pendingAppointment.update({
-      where: { id: parseInt(params.id, 10) },
+      where: { id: parseInt(id, 10) },
       data: { status },
     });
 
     return NextResponse.json(updated);
   } catch (error) {
     console.error("Error updating status:", error);
-    return NextResponse.json({ error: "Failed to update status" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to update status" },
+      { status: 500 }
+    );
   }
 }

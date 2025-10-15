@@ -5,19 +5,11 @@ export type BookingRequest = {
   email: string;
   phone?: string;
   message?: string;
-
-  // Common
   sessions: string;
   classTitle: string;
   startDate?: string;
   price: string;
-
-  // For class bookings
   time?: string;
-  day?: string;
-
-  // For session bookings
-  location?: "online" | "dubai";
 };
 
 

@@ -1,5 +1,5 @@
 "use client";
-import { Search, Plus, ChevronDown } from "lucide-react";
+import { Search, Plus, ChevronDown, X } from "lucide-react";
 import CustomSelect from "../shared/common/SelectField";
 import { useState } from "react";
 import Button from "../shared/common/Button";
@@ -48,7 +48,14 @@ export default function AddAppointment({
   };
 
   return (
-    <div className="bg-[#272727] w-[700px] z-20 p-6 rounded-lg">
+    <div className="bg-[#272727] w-[700px] z-50 p-6 rounded-lg">
+      <div className="flex justify-end mb-5">
+        <X
+          onClick={() => setAddNewAppointment(false)}
+          className="cursor-pointer text-gray-400 hover:text-[#f15c36] transition-colors duration-200"
+        />
+      </div>
+
       <div className="flex items-center justify-between gap-4 mb-6">
         {/* Search Input */}
         <div className="relative flex-1 max-w-xl">

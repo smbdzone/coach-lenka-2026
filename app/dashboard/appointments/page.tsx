@@ -1,12 +1,13 @@
 "use client";
-import React, { useEffect, useState, useCallback } from "react";
+
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Search } from "lucide-react";
 import Button from "@/app/components/shared/common/Button";
 import AppointmentCard from "@/app/components/dashboardSections/AppointmentCard";
 import AddAppointment from "@/app/components/dashboardSections/AppointmentAdd";
 import AppointmentGridCalender from "@/app/components/dashboardSections/AppointmentGridCalender";
-import { getPendingAppointments } from "@/app/services/bookingService";
+import { useAppointments } from "@/app/hooks/useAppointments";
 
 const Page = () => {
   const [search, setSearch] = useState("");
@@ -18,25 +19,9 @@ const Page = () => {
   const [selectedAppointmentType, setSelectedAppointmentType] = useState({
     name: "All Appointments",
   });
-  const [appointments, setAppointments] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
 
-  // 🔄 Fetch function reused for refresh
-  const refreshAppointments = useCallback(async () => {
-    try {
-      setLoading(true);
-      const data = await getPendingAppointments();
-      setAppointments(data);
-    } catch (error) {
-      console.error("Failed to fetch appointments:", error);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    refreshAppointments();
-  }, [refreshAppointments]);
+  // ✅ use React Query hook
+  const { data: appointments = [], isLoading, refetch } = useAppointments();
 
   const appointmentTypes = [
     { id: 1, name: "All Appointments" },
@@ -92,6 +77,8 @@ const Page = () => {
           </Button>
         </div>
       </div>
+
+      {/* Search + Add */}
       <div className="flex justify-between items-center relative">
         <div className="mt-4 relative w-[250px]">
           <input
@@ -108,6 +95,7 @@ const Page = () => {
             <Search className="w-4 h-4" />
           </Button>
         </div>
+
         <div className="flex gap-2">
           <div className="relative">
             <Button className="bg-[rgba(255,149,0,1)] px-4 rounded-xl py-3 text-white mt-4 flex items-center gap-2">
@@ -120,16 +108,17 @@ const Page = () => {
               />
               Pending
             </Button>
-            <div className="p-2 absolute top-1 -right-1 bg-white rounded-full w-6 h-6 border-2 text-black border-black flex justify-center items-center ">
-              6
+            <div className="p-2 absolute top-1 -right-1 bg-white rounded-full min-w-6 h-6 border-2 text-black border-black flex justify-center items-center text-[13px] font-semibold">
+              {isLoading
+                ? "…"
+                : appointments.filter((a: any) => a.status === "pending")
+                    .length}
             </div>
           </div>
 
           <Button
-            onClick={() => {
-              setAddNewAppointment(true);
-            }}
-            className={`bg-[#df6648]  px-4 rounded-xl py-3 text-white mt-4 ml-2 flex items-center gap-2`}
+            onClick={() => setAddNewAppointment(true)}
+            className="bg-[#df6648] px-4 rounded-xl py-3 text-white mt-4 ml-2 flex items-center gap-2"
           >
             <Image
               src="/images/icons/plus.png"
@@ -141,19 +130,20 @@ const Page = () => {
             Add Appointment
           </Button>
         </div>
+
         {addNewAppointment && (
-          <div className="absolute top-20 right-0 ">
+          <div className="absolute top-20 right-0">
             <AddAppointment setAddNewAppointment={setAddNewAppointment} />
           </div>
         )}
       </div>
+
+      {/* Type & Calendar controls */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4 relative">
           <Button
-            onClick={() => {
-              setShowAppointmentTypes(!showAppointmentTypes);
-            }}
-            className=" px-4 rounded-xl py-3 text-white mt-4 flex items-center gap-2"
+            onClick={() => setShowAppointmentTypes(!showAppointmentTypes)}
+            className="px-4 rounded-xl py-3 text-white mt-4 flex items-center gap-2"
           >
             <Image
               src="/images/icons/allOppointments.png"
@@ -162,16 +152,13 @@ const Page = () => {
               height={20}
               className="w-5 h-5"
             />
-            {appointmentTypes
-              .filter((type) => type.id === currentAppointmentType)
-              .map((type) => (
-                <span key={type.id} className="text-white font-semibold">
-                  {type.name}
-                </span>
-              ))}
+            <span className="text-white font-semibold">
+              {selectedAppointmentType.name}
+            </span>
           </Button>
+
           {showAppointmentTypes && (
-            <div className="absolute top-15 flex flex-col left-5 bg-[#191919] rounded-lg shadow-lg z-10">
+            <div className="absolute top-15 flex flex-col pb-4 left-5 bg-[#191919] rounded-lg shadow-lg z-10">
               {appointmentTypes.map((type) => (
                 <Button
                   key={type.id}
@@ -179,7 +166,7 @@ const Page = () => {
                     setCurrentAppointmentType(type.id);
                     setShowAppointmentTypes(false);
                   }}
-                  className={`px-4 py-2 text-white hover:bg-[rgba(241,92,54,0.1)] ${
+                  className={`px-3 text-sm py-2 text-white hover:bg-[rgba(241,92,54,0.1)] ${
                     currentAppointmentType === type.id
                       ? "bg-[rgba(241,92,54,1)]"
                       : ""
@@ -190,81 +177,20 @@ const Page = () => {
               ))}
             </div>
           )}
-          <div className="flex justify-between items-center gap-4 mt-4">
-            <Button
-              onClick={goToPreviousMonth}
-              className="  rounded px-2 py-1 bg-[#191919] border-white/20 border  text-white  flex items-center gap-2"
-            >
-              <Image
-                src="/images/icons/whiteArrowLeft.png"
-                alt="Print Appointments"
-                width={16}
-                height={16}
-                className="w-4 h-4"
-              />
-            </Button>
-            <p>
-              {currentDate.toLocaleString("default", {
-                month: "long",
-                year: "numeric",
-              })}
-            </p>
-            <Button
-              onClick={goToNextMonth}
-              className="rounded px-2 py-1 bg-[#191919] border-white/20 border  text-white  flex items-center gap-2"
-            >
-              <Image
-                src="/images/icons/whiteArrowRight.png"
-                alt="Print Appointments"
-                width={16}
-                height={16}
-                className="w-4 h-4"
-              />
-            </Button>
-          </div>
-        </div>
-        <div className="mt-4 bg-[#191919] rounded-lg flex items-center gap-3 px-4 py-2">
-          <div
-            className={`cursor-pointer ${
-              !isFlex ? "bg-[rgba(241,92,54,1)] p-1 rounded" : "text-white"
-            }`}
-            onClick={() => setIsFlex(false)}
-          >
-            <Image
-              src={"/images/icons/grid.png"}
-              width={16}
-              alt="Grid image"
-              className="w-4 h-4"
-              height={16}
-            />
-          </div>
-          <div
-            className={`cursor-pointer ${
-              isFlex ? "bg-[rgba(241,92,54,1)] p-1 rounded" : "text-white"
-            }`}
-            onClick={() => setIsFlex(true)}
-          >
-            <Image
-              src={"/images/icons/flex.png"}
-              width={16}
-              alt="Grid image"
-              className="w-4 h-4"
-              height={16}
-            />
-          </div>
         </div>
       </div>
 
+      {/* Appointment List */}
       {isFlex ? (
         <div className="px-2">
-          {loading ? (
+          {isLoading ? (
             <p className="text-gray-400">Loading...</p>
           ) : (
             <AppointmentCard
               selectedAppointmentType={selectedAppointmentType}
               appointments={appointments}
               search={search}
-              onStatusChange={refreshAppointments}
+              onStatusChange={refetch} // 🔄 refetch data when status updates
             />
           )}
         </div>

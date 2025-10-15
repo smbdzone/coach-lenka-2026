@@ -5,12 +5,19 @@ import localFont from "next/font/local";
 import "./globals.css";
 import LayoutWrapper from "./components/shared/layout/LayoutWrapper";
 import { Toaster } from "react-hot-toast";
+import QueryProvider from "./components/shared/providers/QueryProvider";
 
 // Load Poppins with CSS variable
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-poppins",
+});
+
+const hanson = localFont({
+  src: "./fonts/Hanson-Bold.ttf",
+  variable: "--font-hanson",
+  weight: "700",
 });
 
 export const metadata: Metadata = {
@@ -25,10 +32,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`scroll-smooth ${poppins.variable} `}>
+    <html
+      lang="en"
+      className={`scroll-smooth ${poppins.variable} ${hanson.variable}`}
+    >
       <body className="font-poppins">
-        <LayoutWrapper>{children}</LayoutWrapper>
-        <Toaster position="top-right" />
+        <QueryProvider>
+          <LayoutWrapper>{children}</LayoutWrapper>
+          <Toaster position="top-right" />
+        </QueryProvider>
       </body>
     </html>
   );
