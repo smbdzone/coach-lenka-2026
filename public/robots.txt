@@ -1,0 +1,3 @@
+# Client preview: block all crawlers. Remove at launch.
+User-agent: *
+Disallow: /
