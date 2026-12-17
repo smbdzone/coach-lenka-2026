@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAdmin } from "@/lib/auth-guard";
+import { requireAdmin, isAdminRequest } from "@/lib/auth-guard";
+import {
+  normalizeClassStatus,
+  readClassStatus,
+  withDisplayStatus,
+} from "@/lib/class-status";
 
 // ✅ GET: Get class by ID
 export async function GET(
@@ -19,11 +24,15 @@ export async function GET(
       where: { id: classId },
     });
 
-    if (!cls) {
+    // Draft classes are only visible to a logged-in admin
+    if (
+      !cls ||
+      (readClassStatus(cls.status) !== "Active" && !(await isAdminRequest()))
+    ) {
       return NextResponse.json({ error: "Class not found" }, { status: 404 });
     }
 
-    return NextResponse.json(cls);
+    return NextResponse.json(withDisplayStatus(cls));
   } catch (error) {
     console.error("❌ Failed to fetch class by ID:", error);
     return NextResponse.json(
@@ -44,9 +53,10 @@ export async function PATCH(
   try {
     const { id } = await context.params; // ✅ await params
     const classId = Number(id);
-    const { status } = await request.json();
+    const body = await request.json();
+    const status = normalizeClassStatus(body.status);
 
-    if (!status || !["Active", "Draft"].includes(status)) {
+    if (!status) {
       return NextResponse.json(
         { error: "Invalid or missing status" },
         { status: 400 }
@@ -58,7 +68,7 @@ export async function PATCH(
       data: { status },
     });
 
-    return NextResponse.json(updatedClass, { status: 200 });
+    return NextResponse.json(withDisplayStatus(updatedClass), { status: 200 });
   } catch (error) {
     console.error("❌ Failed to update class:", error);
     return NextResponse.json(

@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import bcrypt from "bcryptjs";
 import type { AuthOptions } from "next-auth";
+import { rateLimit, getClientIp, RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
 
 const INVALID_CREDENTIALS = "Invalid email or password";
 
@@ -18,7 +19,12 @@ export const authOptions: AuthOptions = {
         email: { label: "Email", type: "text" },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, req) {
+        // 5 login attempts per minute per IP (in-memory, resets on restart)
+        if (!rateLimit(`login:${getClientIp(req?.headers)}`)) {
+          throw new Error(RATE_LIMIT_MESSAGE);
+        }
+
         if (!credentials?.email || !credentials?.password) {
           throw new Error(INVALID_CREDENTIALS);
         }

@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+import { limitRequest } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limited = limitRequest(request, "reset-password");
+  if (limited) return limited;
+
   try {
     const { token, password } = await request.json();
 

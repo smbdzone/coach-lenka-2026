@@ -2,11 +2,15 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import crypto from "crypto";
 import { sendResetEmail } from "@/lib/mailer";
+import { limitRequest } from "@/lib/rate-limit";
 
 const GENERIC_MESSAGE =
   "If this email is registered, a reset link has been sent";
 
 export async function POST(request: Request) {
+  const limited = limitRequest(request, "forgot-password");
+  if (limited) return limited;
+
   try {
     const { email } = await request.json();
 
