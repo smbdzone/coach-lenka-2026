@@ -59,7 +59,7 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="flex justify-center mb-8">
           <Image
-            src="/images/logos/logo.png"
+            src="/images/logos/Logo.png"
             alt="Coach Lenka"
             width={200}
             height={45}

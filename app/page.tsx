@@ -4,7 +4,6 @@ import {
   GoalsSection,
   ServicesSection,
   MultiStepOnboarding,
-  TestimonialSection,
 } from "./components/homeSections";
 
 import AboutSection from "@/app/components/aboutSections/AboutSection";
@@ -41,10 +40,8 @@ export default function Home() {
         <ServicesSection />
       </section>
 
-      {/* Testimonials */}
-      <section className="sm:pt-10 px-3 sm:px-6 z-10 relative -top-15 sm:top-2 bg-[#272727]">
-        <TestimonialSection />
-      </section>
+      {/* Testimonials: hidden until real client reviews are available
+          (component kept in app/components/homeSections/TestimonialSection.tsx) */}
 
       <section className="relative max-w-[250px] sm:max-w-[500px] lg:max-w-[800px] mx-auto -top-15 sm:top-0.5 z-2 bg-[#272727]">
         <Image

@@ -24,7 +24,7 @@ export default function AddAppointment({
   const TOptions: Option[] = [
     { label: "6AM - 7AM", value: "6AM - 7AM" },
     { label: "7AM - 9AM", value: "7AM - 9AM" },
-    { label: "9AM - 12AM", value: "9AM - 12AM" },
+    { label: "9AM - 12PM", value: "9AM - 12PM" },
     { label: "12PM - 4PM", value: "12PM - 4PM" },
   ];
 

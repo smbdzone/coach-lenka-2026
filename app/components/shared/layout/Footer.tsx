@@ -1,13 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Footer() {
-  const socialIcons = [
-    { id: 1, name: "Facebook", icon: "/images/icons/facebook.png" },
-    { id: 2, name: "Instagram", icon: "/images/icons/instagram.png" },
-    { id: 3, name: "TikTok", icon: "/images/icons/tiktok.png" },
-  ];
+// Only links to pages that exist. Social, FAQ, referral and legal links were
+// removed until real URLs/pages are available.
+const quickLinks = [
+  { text: "Home", href: "/" },
+  { text: "About Me", href: "/about/lenka" },
+  { text: "Service", href: "/service" },
+  { text: "Contact", href: "/contact" },
+];
+const newsLinks = [{ text: "Fitness Blog", href: "/coach-corner" }];
 
+export default function Footer() {
   return (
     <footer className="text-white bg-[#191919] py-3 sm:py-6 px-3 sm:px-10">
       <div className="max-w-7xl mx-auto">
@@ -21,25 +25,6 @@ export default function Footer() {
               height={60}
               className="lg:mb-6 lg:h-[40px] lg:w-[180px] md:h-[40px] md:w-[140px] h-[20px] w-[100px]"
             />
-
-            <div className="flex space-x-2 sm:space-x-4 lg:mb-12 lg:pb-10">
-              {socialIcons.map((icon) => (
-                <a
-                  key={icon.id}
-                  href="#"
-                  className="text-gray-400 hover:text-white transition-colors"
-                  aria-label={icon.name}
-                >
-                  <Image
-                    src={icon.icon}
-                    alt={icon.name}
-                    width={24}
-                    height={24}
-                    className="sm:h-6 sm:w-6 w-3 h-3"
-                  />
-                </a>
-              ))}
-            </div>
 
             <div className="space-y-2 sm:space-y-4">
               <h3 className="text-[12px] sm:text-lg font-semibold">
@@ -71,12 +56,12 @@ export default function Footer() {
               Quick links
             </h3>
             <ul className="space-y-4">
-              {["Home", "About Me", "Service", "Contact"].map((text, i) => (
+              {quickLinks.map(({ text, href }, i) => (
                 <li
                   key={i}
                   className="text-[8px] sm:text-sm text-gray-300 hover:text-white transition-colors"
                 >
-                  <Link href="#" className="inline-block">
+                  <Link href={href} className="inline-block">
                     {text}
                   </Link>
                 </li>
@@ -89,12 +74,12 @@ export default function Footer() {
             <div className="mt-2">
               <h3 className="text-[12px] font-semibold">Quick links</h3>
               <ul className="space-y-1 mt-2">
-                {["Home", "About Me", "Service", "Contact"].map((text, i) => (
+                {quickLinks.map(({ text, href }, i) => (
                   <li
                     key={i}
                     className="text-[8px] text-gray-300 hover:text-white transition-colors"
                   >
-                    <Link href="#" className="inline-block">
+                    <Link href={href} className="inline-block">
                       {text}
                     </Link>
                   </li>
@@ -104,12 +89,12 @@ export default function Footer() {
             <div className="mt-2">
               <h3 className="text-[12px] font-semibold">News</h3>
               <ul className="space-y-1 mt-2">
-                {["Fitness Blog", "FAQ"].map((text, i) => (
+                {newsLinks.map(({ text, href }, i) => (
                   <li
                     key={i}
                     className="text-[8px] text-gray-300 hover:text-white transition-colors"
                   >
-                    <Link href="#" className="inline-block">
+                    <Link href={href} className="inline-block">
                       {text}
                     </Link>
                   </li>
@@ -124,12 +109,12 @@ export default function Footer() {
               News
             </h3>
             <ul className="space-y-2 sm:space-y-4">
-              {["Fitness Blog", "FAQ"].map((text, i) => (
+              {newsLinks.map(({ text, href }, i) => (
                 <li
                   key={i}
                   className="text-[8px] sm:text-sm text-gray-300 hover:text-white transition-colors"
                 >
-                  <Link href="#" className="inline-block">
+                  <Link href={href} className="inline-block">
                     {text}
                   </Link>
                 </li>
@@ -147,12 +132,7 @@ export default function Footer() {
                 Book a Free Consultation
               </li>
               <li className="text-[8px] sm:text-sm text-gray-300 hover:text-white transition-colors">
-                <Link href="#" className="inline-block">
-                  Refer a Friend & Earn Rewards
-                </Link>
-              </li>
-              <li className="text-[8px] sm:text-sm text-gray-300 hover:text-white transition-colors">
-                <Link href="#" className="inline-block">
+                <Link href="/service/sessions" className="inline-block">
                   Membership & Pricing
                 </Link>
               </li>
@@ -166,22 +146,6 @@ export default function Footer() {
             <p className="text-gray-400 text-[12px] sm:text-sm">
               © 2025 SMB DigitalZone. All rights reserved
             </p>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 sm:gap-6 text-[12px] sm:text-sm">
-              {[
-                "Privacy Policy",
-                "Legal Notice",
-                "Cookie Policy",
-                "Terms & Conditions",
-              ].map((text, i) => (
-                <Link
-                  key={i}
-                  href="#"
-                  className="text-gray-400 text-[8px] sm:text-sm hover:text-white transition-colors"
-                >
-                  {text}
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
       </div>
