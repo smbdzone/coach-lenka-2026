@@ -5,15 +5,19 @@ import Image from "next/image";
 import { Search } from "lucide-react";
 import Button from "@/app/components/shared/common/Button";
 import AppointmentCard from "@/app/components/dashboardSections/AppointmentCard";
-import AddAppointment from "@/app/components/dashboardSections/AppointmentAdd";
-import AppointmentGridCalender from "@/app/components/dashboardSections/AppointmentGridCalender";
+import SessionBookingsTable from "@/app/components/dashboardSections/SessionBookingsTable";
 import { useAppointments } from "@/app/hooks/useAppointments";
+
+const appointmentTypes = [
+  { id: 1, name: "All Appointments" },
+  { id: 2, name: "Pending" },
+  { id: 4, name: "Finished" },
+  { id: 5, name: "In Progress" },
+  { id: 6, name: "Delayed" },
+];
 
 const Page = () => {
   const [search, setSearch] = useState("");
-  const [isFlex, setIsFlex] = useState(true);
-  const [addNewAppointment, setAddNewAppointment] = useState(false);
-  const [currentDate, setCurrentDate] = useState(new Date());
   const [currentAppointmentType, setCurrentAppointmentType] = useState(1);
   const [showAppointmentTypes, setShowAppointmentTypes] = useState(false);
   const [selectedAppointmentType, setSelectedAppointmentType] = useState({
@@ -23,14 +27,6 @@ const Page = () => {
   // ✅ use React Query hook
   const { data: appointments = [], isLoading, refetch } = useAppointments();
 
-  const appointmentTypes = [
-    { id: 1, name: "All Appointments" },
-    { id: 2, name: "Pending" },
-    { id: 4, name: "Finished" },
-    { id: 5, name: "In Progress" },
-    { id: 6, name: "Delayed" },
-  ];
-
   useEffect(() => {
     const currentType = appointmentTypes.find(
       (type) => type.id === currentAppointmentType
@@ -39,18 +35,6 @@ const Page = () => {
       setSelectedAppointmentType(currentType);
     }
   }, [currentAppointmentType]);
-
-  const goToPreviousMonth = () => {
-    setCurrentDate(
-      (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
-    );
-  };
-
-  const goToNextMonth = () => {
-    setCurrentDate(
-      (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
-    );
-  };
 
   return (
     <div className="px-2">
@@ -115,27 +99,7 @@ const Page = () => {
                     .length}
             </div>
           </div>
-
-          <Button
-            onClick={() => setAddNewAppointment(true)}
-            className="bg-[#df6648] px-4 rounded-xl py-3 text-white mt-4 ml-2 flex items-center gap-2"
-          >
-            <Image
-              src="/images/icons/plus.png"
-              alt="Add Appointment"
-              width={16}
-              height={16}
-              className="w-4 h-4"
-            />
-            Add Appointment
-          </Button>
         </div>
-
-        {addNewAppointment && (
-          <div className="absolute top-20 right-0">
-            <AddAppointment setAddNewAppointment={setAddNewAppointment} />
-          </div>
-        )}
       </div>
 
       {/* Type & Calendar controls */}
@@ -180,27 +144,24 @@ const Page = () => {
         </div>
       </div>
 
-      {/* Appointment List */}
-      {isFlex ? (
-        <div className="px-2">
-          {isLoading ? (
-            <p className="text-gray-400">Loading...</p>
-          ) : (
-            <AppointmentCard
-              selectedAppointmentType={selectedAppointmentType}
-              appointments={appointments}
-              search={search}
-              onStatusChange={refetch} // 🔄 refetch data when status updates
-            />
-          )}
-        </div>
-      ) : (
-        <AppointmentGridCalender
-          goToPreviousMonth={goToPreviousMonth}
-          goToNextMonth={goToNextMonth}
-          currentDate={currentDate}
-        />
-      )}
+      {/* Class bookings */}
+      <div className="px-2">
+        {isLoading ? (
+          <p className="text-gray-400">Loading...</p>
+        ) : (
+          <AppointmentCard
+            selectedAppointmentType={selectedAppointmentType}
+            appointments={appointments}
+            search={search}
+            onStatusChange={refetch} // 🔄 refetch data when status updates
+          />
+        )}
+      </div>
+
+      {/* Session bookings (read-only) */}
+      <div className="px-2 mt-10">
+        <SessionBookingsTable search={search} />
+      </div>
     </div>
   );
 };

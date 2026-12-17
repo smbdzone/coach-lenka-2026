@@ -26,8 +26,7 @@ export default function DeletePopUp({
   };
 
   return (
-    <div className="min-h-screen bg-[#191919] border-white flex items-center justify-center">
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
         <div className="bg-[#191919] border-white border px-8 py-4 rounded-lg shadow-md w-[270px] space-y-4">
           <h2 className="text-lg font-semibold text-center">Are you sure?</h2>
           <p className="text-sm text-white">
@@ -50,7 +49,6 @@ export default function DeletePopUp({
             </Button>
           </div>
         </div>
-      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import Sidebar from "@/app/components/dashboardSections/SideBar";
 import Image from "next/image";
 import { ReactNode } from "react";
 // import { usePathname } from "next/navigation";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import { getServerSession } from "next-auth/next";
 import { redirect } from "next/navigation";
 import LogoutButton from "../components/dashboardSections/LogoutButton";

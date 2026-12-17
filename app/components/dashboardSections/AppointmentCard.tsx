@@ -3,13 +3,15 @@ import Button from "../shared/common/Button";
 import Table from "../shared/common/Table";
 import { Eye, Clock, XCircle, Flag, X } from "lucide-react";
 import DetailCard from "./DetailCard";
+import toast from "react-hot-toast";
+import { paginate } from "@/app/utils/pagination";
 
 export interface AppointmentRow {
   id: number;
   name: string;
   email: string;
   sessions: number;
-  status?: "In Progress" | "Delayed" | "pending" | "Finished" | "Deleted";
+  status?: "In Progress" | "Delayed" | "pending" | "Finished";
   image?: string;
   date?: string;
   time?: string;
@@ -37,13 +39,6 @@ const AppointmentCard = ({
   const [visibleActionRow, setVisibleActionRow] = useState<number | null>(null);
   const [selectedRow, setSelectedRow] = useState<any | null>(null);
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(appointmentList.length / rowsPerPage)
-  );
-  const start = (page - 1) * rowsPerPage;
-  const end = start + rowsPerPage;
-
   const mapFromDB = (list: any[] = []) =>
     list.map((p) => ({
       ...p,
@@ -53,11 +48,8 @@ const AppointmentCard = ({
       sessions:
         typeof p.sessions === "number" ? p.sessions : Number(p.sessions) || 0,
       status: p.status || "pending",
-      image: "/images/icons/user.png",
       date: p.startDate ? new Date(p.startDate).toLocaleDateString() : "-",
       time: p.time || "-",
-      deleted: p.deleted ?? false,
-      deletedAt: p.deletedAt ?? null,
     }));
 
   useEffect(() => {
@@ -66,12 +58,8 @@ const AppointmentCard = ({
     const sel = (
       selectedAppointmentType?.name || "All Appointments"
     ).toLowerCase();
-    if (sel === "deleted") {
-      dbMapped = dbMapped.filter((a) => a.deleted || a.deletedAt !== null);
-    } else if (sel !== "all appointments") {
+    if (sel !== "all appointments") {
       dbMapped = dbMapped.filter((a) => (a.status || "").toLowerCase() === sel);
-    } else {
-      dbMapped = dbMapped.filter((a) => !a.deleted && !a.deletedAt);
     }
 
     // 🔎 search filter
@@ -85,11 +73,25 @@ const AppointmentCard = ({
     }
 
     setAppointmentList(dbMapped);
-    setPage(1);
   }, [appointments, selectedAppointmentType, search]);
 
+  // Back to page 1 only when the filter or search changes (not on every refetch)
+  useEffect(() => {
+    setPage(1);
+  }, [selectedAppointmentType, search]);
+
   const filteredAppointments = appointmentList;
-  const paginatedClients = filteredAppointments.slice(start, end);
+  const pager = paginate(filteredAppointments.length, page, rowsPerPage);
+  const paginatedClients = filteredAppointments.slice(pager.start, pager.end);
+
+  const patchStatus = async (id: number, status: string) => {
+    const res = await fetch(`/api/appointments/${id}/status`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+    if (!res.ok) throw new Error("Failed to update status");
+  };
 
   return (
     <div>
@@ -101,12 +103,7 @@ const AppointmentCard = ({
               {filteredAppointments.length === 0 ? (
                 <span className="text-sm text-gray-400">No appointments</span>
               ) : (
-                <>
-                  {start + 1} - {Math.min(end, filteredAppointments.length)}{" "}
-                  <span className="text-white/20">
-                    of {filteredAppointments.length}
-                  </span>
-                </>
+                pager.label
               )}
             </div>
           </div>
@@ -144,64 +141,27 @@ const AppointmentCard = ({
                 key: "actions",
                 label: "Actions",
                 render: (_: any, row: AppointmentRow) => {
-                  const isDeletedView =
-                    (selectedAppointmentType?.name || "").toLowerCase() ===
-                    "deleted";
-
-                  const actions = isDeletedView
-                    ? [
-                        {
-                          status: "Restore",
-                          icon: (
-                            <Clock size={16} className="text-green-400 mr-2" />
-                          ),
-                          handler: async () => {
-                            const res = await fetch(
-                              `/api/appointments/${row.id}/restore`,
-                              {
-                                method: "PATCH",
-                              }
-                            );
-                            if (!res.ok) throw new Error("Failed to restore");
-                          },
-                        },
-                      ]
-                    : [
+                  const actions = [
                         {
                           status: "In Progress",
                           icon: (
                             <Clock size={18} className="text-blue-400 mr-2" />
                           ),
-                          handler: async () =>
-                            fetch(`/api/appointments/${row.id}/status`, {
-                              method: "PATCH",
-                              headers: { "Content-Type": "application/json" },
-                              body: JSON.stringify({ status: "In Progress" }),
-                            }),
+                          handler: () => patchStatus(row.id, "In Progress"),
                         },
                         {
                           status: "Delayed",
                           icon: (
                             <Flag size={16} className="text-red-400 mr-2" />
                           ),
-                          handler: async () =>
-                            fetch(`/api/appointments/${row.id}/status`, {
-                              method: "PATCH",
-                              headers: { "Content-Type": "application/json" },
-                              body: JSON.stringify({ status: "Delayed" }),
-                            }),
+                          handler: () => patchStatus(row.id, "Delayed"),
                         },
                         {
                           status: "Finished",
                           icon: (
                             <XCircle size={16} className="text-gray-400 mr-2" />
                           ),
-                          handler: async () =>
-                            fetch(`/api/appointments/${row.id}/status`, {
-                              method: "PATCH",
-                              headers: { "Content-Type": "application/json" },
-                              body: JSON.stringify({ status: "Finished" }),
-                            }),
+                          handler: () => patchStatus(row.id, "Finished"),
                         },
                         {
                           status: "Delete",
@@ -209,6 +169,12 @@ const AppointmentCard = ({
                             <X size={16} className="text-orange-400 mr-2" />
                           ),
                           handler: async () => {
+                            if (
+                              !confirm(
+                                "This permanently deletes the booking. Continue?"
+                              )
+                            )
+                              return;
                             const res = await fetch(
                               `/api/appointments/${row.id}`,
                               {
@@ -246,6 +212,11 @@ const AppointmentCard = ({
                                   setVisibleActionRow(null);
                                 } catch (err) {
                                   console.error("Error:", err);
+                                  toast.error(
+                                    status === "Delete"
+                                      ? "Failed to delete booking"
+                                      : "Failed to update status"
+                                  );
                                 }
                               }}
                             >
@@ -274,16 +245,7 @@ const AppointmentCard = ({
       </div>
 
       <div className="flex justify-between items-center mt-4 p-4 text-sm">
-        <div>
-          {filteredAppointments.length === 0 ? (
-            <>0 of 0</>
-          ) : (
-            <>
-              {start + 1} - {Math.min(end, filteredAppointments.length)} of{" "}
-              {filteredAppointments.length}
-            </>
-          )}
-        </div>
+        <div>{pager.label}</div>
 
         <div className="flex gap-2 items-center">
           <label htmlFor="rows" className="mr-2">
@@ -306,8 +268,8 @@ const AppointmentCard = ({
           </select>
 
           <Button
-            onClick={() => setPage((p) => Math.max(p - 1, 1))}
-            disabled={page === 1}
+            onClick={() => setPage(Math.max(pager.page - 1, 1))}
+            disabled={!pager.hasPrev}
             className="px-2 py-1 rounded bg-[#1e1e1e] hover:bg-[#2a2a2a] disabled:opacity-50"
             type="button"
           >
@@ -315,8 +277,8 @@ const AppointmentCard = ({
           </Button>
 
           <Button
-            onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
-            disabled={page === totalPages}
+            onClick={() => setPage(Math.min(pager.page + 1, pager.totalPages))}
+            disabled={!pager.hasNext}
             className="px-2 py-1 rounded bg-[#1e1e1e] hover:bg-[#2a2a2a] disabled:opacity-50"
             type="button"
           >

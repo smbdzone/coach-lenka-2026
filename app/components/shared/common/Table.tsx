@@ -7,25 +7,26 @@ type Column = {
   render?: (value: any, row: any) => React.ReactNode;
 };
 
-type TableProps = {
+// K is the row-id type the caller keeps its selection in (number for most tables, string for admins).
+type TableProps<K extends string | number> = {
   columns: {
     key: string;
     label: React.ReactNode;
     render?: (value: any, row: any) => React.ReactNode;
   }[];
   data: any[];
-  selectedClients: (string | number)[];
-  setSelectedClients: React.Dispatch<React.SetStateAction<(string | number)[]>>;
+  selectedClients: K[];
+  setSelectedClients: React.Dispatch<React.SetStateAction<K[]>>;
   onRowClick?: (row: any) => void;
 };
 
-const Table = ({
+const Table = <K extends string | number>({
   columns,
   data,
   selectedClients,
   setSelectedClients,
   onRowClick,
-}: TableProps) => {
+}: TableProps<K>) => {
   return (
     <table className="min-w-full text-sm">
       <thead>

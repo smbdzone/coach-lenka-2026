@@ -1,28 +1,30 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { requireAdmin } from "@/lib/auth-guard";
+import { transporter, FROM_ADDRESS } from "@/lib/mailer";
 
 export async function POST(req: Request) {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const { recipients, subject, body } = await req.json();
 
-    if (!recipients || recipients.length === 0) {
+    if (!Array.isArray(recipients) || recipients.length === 0) {
       return NextResponse.json({ error: "Recipients required" }, { status: 400 });
     }
 
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER, // your Gmail
-        pass: process.env.EMAIL_PASS, // app password
-      },
-    });
-
-    const mailOptions = {
-      from: process.env.NEXT_PUBLIC_ADMIN_EMAIL,
-      to: recipients.join(","), // could be one or many
-      subject,
-      text: body,
-    };
+    // With several recipients, send To: the sender and put clients in BCC
+    // so they never see each other's addresses.
+    const mailOptions =
+      recipients.length === 1
+        ? { from: FROM_ADDRESS, to: recipients[0], subject, text: body }
+        : {
+            from: FROM_ADDRESS,
+            to: process.env.EMAIL_USER,
+            bcc: recipients,
+            subject,
+            text: body,
+          };
 
     await transporter.sendMail(mailOptions);
 

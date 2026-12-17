@@ -1,8 +1,18 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { sendMail } from "@/lib/mailer";
+import { sendMail, getAdminNotifyEmail } from "@/lib/mailer";
+import { requireAdmin } from "@/lib/auth-guard";
+import { limitRequest } from "@/lib/rate-limit";
+import {
+  getBookingsForDay,
+  isSlotTaken,
+  SLOT_TAKEN_MESSAGE,
+} from "@/lib/booking-slots";
 
 export async function GET() {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const appointments = await prisma.pendingAppointment.findMany({
   orderBy: { createdAt: "desc" },
@@ -18,6 +28,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const limited = limitRequest(request, "booking-class");
+  if (limited) return limited;
+
   try {
     const body = await request.json();
     const { name, email, phone, sessions, message, startDate, classTitle, time, price } =
@@ -29,6 +42,17 @@ export async function POST(request: Request) {
         { error: "Missing required fields" },
         { status: 400 }
       );
+    }
+
+    // Double-booking check (only bookings with a specific time slot)
+    if (time) {
+      const day = await getBookingsForDay(startDate);
+      if (!day) {
+        return NextResponse.json({ error: "Invalid date" }, { status: 400 });
+      }
+      if (isSlotTaken(day, time, classTitle)) {
+        return NextResponse.json({ error: SLOT_TAKEN_MESSAGE }, { status: 409 });
+      }
     }
 
     // Save to DB
@@ -46,12 +70,14 @@ export async function POST(request: Request) {
       },
     });
 
-    // ✅ Email to admin
-    await sendMail(
-      process.env.ADMIN_EMAIL!,
-      "📅 New Appointment Booking",
-      `A new appointment has been booked:
-      
+    // ✅ Email to admin. The booking is already saved, so a mail failure is
+    // logged but never reported to the customer.
+    try {
+      await sendMail(
+        getAdminNotifyEmail(),
+        "📅 New Appointment Booking",
+        `A new appointment has been booked:
+
       Class: ${classTitle}
       Name: ${name}
       Email: ${email}
@@ -62,7 +88,10 @@ export async function POST(request: Request) {
       Price: ${price}
       Message: ${message}
       `
-    );
+      );
+    } catch (mailError) {
+      console.error("Booking saved but notification email failed:", mailError);
+    }
 
     return NextResponse.json(appointment);
   } catch (error) {

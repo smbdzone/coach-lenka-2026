@@ -1,13 +1,23 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin, isAdminRequest } from "@/lib/auth-guard";
+import {
+  normalizeClassStatus,
+  withDisplayStatus,
+} from "@/lib/class-status";
 
+// Public visitors get Active classes only; a logged-in admin gets all of them.
 export async function GET() {
   try {
+    const isAdmin = await isAdminRequest();
     const classes = await prisma.class.findMany({
+      where: isAdmin
+        ? undefined
+        : { status: { equals: "active", mode: "insensitive" } },
       orderBy: { createdAt: "desc" },
     });
 
-    return NextResponse.json(classes);
+    return NextResponse.json(classes.map(withDisplayStatus));
   } catch (error: any) {
     console.error("❌ Failed to fetch classes:", error);
     return NextResponse.json(
@@ -20,6 +30,9 @@ export async function GET() {
 
 
 export async function POST(request: Request) {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const body = await request.json();
     const { title, description, bannerUrl, imageUrl } = body;
@@ -27,6 +40,16 @@ export async function POST(request: Request) {
     if (!title || !description || !bannerUrl || !imageUrl) {
       return NextResponse.json(
         { error: "All fields are required" },
+        { status: 400 }
+      );
+    }
+
+    // Optional status, any case; defaults to Active
+    const status =
+      body.status === undefined ? "Active" : normalizeClassStatus(body.status);
+    if (!status) {
+      return NextResponse.json(
+        { error: "Status must be Active or Draft" },
         { status: 400 }
       );
     }
@@ -51,11 +74,12 @@ export async function POST(request: Request) {
         description,
         bannerUrl,
         imageUrl,
+        status,
         timeSlots: defaultTimeSlots,
       },
     });
 
-    return NextResponse.json(newClass, { status: 201 });
+    return NextResponse.json(withDisplayStatus(newClass), { status: 201 });
   } catch (error) {
     console.error("Error creating class:", error);
     return NextResponse.json(

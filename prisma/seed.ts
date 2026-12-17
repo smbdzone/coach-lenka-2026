@@ -1,13 +1,28 @@
 import { prisma } from "@/lib/prisma";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 async function main() {
-  const hashedPassword = await bcrypt.hash("admin123", 10); // saltRounds = 10
+  if (process.env.NODE_ENV === "production") {
+    console.error("❌ Refusing to run the seed script with NODE_ENV=production.");
+    process.exit(1);
+  }
+
+  const email = process.env.SEED_ADMIN_EMAIL;
+  const password = process.env.SEED_ADMIN_PASSWORD;
+
+  if (!email || !password) {
+    console.error(
+      "❌ SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD must be set to run the seed script."
+    );
+    process.exit(1);
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 10); // saltRounds = 10
 
   await prisma.admin.create({
     data: {
       name: "Super Admin",
-      email: "admin@example.com",
+      email,
       password: hashedPassword,
     },
   });
@@ -16,5 +31,8 @@ async function main() {
 }
 
 main()
-  .catch((e) => console.error(e))
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
   .finally(async () => await prisma.$disconnect());

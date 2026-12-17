@@ -1,8 +1,9 @@
 export interface DashboardStats {
-  totalClients: number;
-  pendingAppointments: number;
-  totalClasses: number;
-  totalServices: number;
+  totalCustomers: number;
+  totalBookings: number;
+  upcomingBookings: number;
+  activeClasses: number;
+  bookingsByStatus: { status: string; count: number }[];
 }
 
 export async function fetchDashboardStats(): Promise<DashboardStats> {

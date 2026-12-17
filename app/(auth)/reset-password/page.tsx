@@ -1,12 +1,22 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import toast from "react-hot-toast";
 import InputField from "@/app/components/shared/common/InputField";
 import Button from "@/app/components/shared/common/Button";
 
 export default function ResetPasswordPage() {
+  return (
+    <Suspense
+      fallback={<div className="min-h-screen bg-[#272727]" aria-busy="true" />}
+    >
+      <ResetPasswordForm />
+    </Suspense>
+  );
+}
+
+function ResetPasswordForm() {
   const router = useRouter();
   const params = useSearchParams();
   const token = params.get("token");

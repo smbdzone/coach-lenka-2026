@@ -42,7 +42,6 @@ const columns = [
   { key: "name", label: "Name" },
   { key: "role", label: "Role" },
   { key: "email", label: "Email" },
-  { key: "number", label: "Number" },
 ];
 
 const Page = () => {
@@ -68,7 +67,6 @@ const Page = () => {
           name: adminData.name,
           role: "Admin",
           email: adminData.email,
-          number: "+971 123 123 12", // static or fetched later
         },
       ]
     : [];

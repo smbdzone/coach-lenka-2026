@@ -1,17 +1,26 @@
 // lib/mailer.ts
+// EMAIL_USER: Gmail account used for SMTP login and as the From address
+// EMAIL_PASS: its app password
+// ADMIN_NOTIFY_EMAIL: inbox for booking/contact/sign-up notifications (defaults to EMAIL_USER)
 import nodemailer from "nodemailer";
 
 export const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: process.env.ADMIN_EMAIL,
+    user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,
   },
 });
 
+export const FROM_ADDRESS = `"Coach Lenka" <${process.env.EMAIL_USER}>`;
+
+export function getAdminNotifyEmail(): string {
+  return (process.env.ADMIN_NOTIFY_EMAIL || process.env.EMAIL_USER) as string;
+}
+
 export async function sendMail(to: string, subject: string, text: string) {
   return transporter.sendMail({
-    from: `"Coach Linka" <${process.env.EMAIL_USER}>`,
+    from: FROM_ADDRESS,
     to,
     subject,
     text,
@@ -21,7 +30,7 @@ export async function sendMail(to: string, subject: string, text: string) {
 
 export async function sendResetEmail(to: string, resetUrl: string) {
   const mailOptions = {
-    from: `"Coach Lenka" <${process.env.ADMIN_EMAIL}>`,
+    from: FROM_ADDRESS,
     to,
     subject: "Password Reset Request",
     html: `

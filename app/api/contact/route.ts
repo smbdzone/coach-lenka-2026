@@ -1,8 +1,12 @@
 // app/api/contact/route.ts
 import { NextResponse } from "next/server";
-import { sendMail } from "@/lib/mailer";
+import { sendMail, getAdminNotifyEmail } from "@/lib/mailer";
+import { limitRequest } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
+  const limited = limitRequest(req, "contact");
+  if (limited) return limited;
+
   try {
     const body = await req.json();
 
@@ -26,7 +30,7 @@ export async function POST(req: Request) {
     }
 
     await sendMail(
-      process.env.ADMIN_EMAIL!, // ✅ admin receives it
+      getAdminNotifyEmail(), // ✅ admin receives it
       `New Contact Form Submission: ${subject || "No Subject"}`,
       `
         New Contact Request

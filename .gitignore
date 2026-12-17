@@ -56,7 +56,6 @@ Desktop.ini
 $RECYCLE.BIN/
 
 # npm package lock
-package-lock.json
 yarn.lock
 
 # Optional: Ignore build artifacts

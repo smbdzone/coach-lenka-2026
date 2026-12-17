@@ -30,12 +30,6 @@ const sidebarItems = [
     hoverLogo: "/images/icons/classesRed.png",
   },
   {
-    label: "Services",
-    path: "/dashboard/services",
-    logo: "/images/icons/servicesIcon.png",
-    hoverLogo: "/images/icons/serviceRed.png",
-  },
-  {
     label: "Settings",
     path: "/dashboard/settings",
     logo: "/images/icons/settings.png",

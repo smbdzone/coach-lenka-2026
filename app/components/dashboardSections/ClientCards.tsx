@@ -2,12 +2,12 @@
 
 import React, { useEffect, useState, useMemo } from "react";
 import Image from "next/image";
-import { ChevronUp, Delete } from "lucide-react";
+import toast from "react-hot-toast";
 import Button from "../shared/common/Button";
-import DeletePopUp from "../shared/common/DeletePopUp";
 import Table from "../shared/common/Table";
-import { useAppointments } from "@/app/hooks/useAppointments";
+import { useCustomers } from "@/app/hooks/useCustomers";
 import EmailModal from "../shared/common/EmailModal";
+import { paginate } from "@/app/utils/pagination";
 
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50];
 
@@ -19,81 +19,62 @@ export interface Client {
   id: number;
   name: string;
   email: string;
-  sessions: number;
-  classes: number;
-  status: "Active" | "Finished";
-  image: string;
+  joined: string;
 }
 
-const ClientsTable = ({ search }: ClientProps) => {
-  // ✅ use Tanstack Query hook
-  const { data: appointments, isLoading, isError } = useAppointments();
+type CustomerRecord = {
+  id: number;
+  fullName: string;
+  lastName: string;
+  email: string;
+  createdAt: string;
+};
 
-  // Local states
-  const [clientList, setClientList] = useState<Client[]>([]);
+// One row per customer (from /api/customers)
+const ClientsTable = ({ search }: ClientProps) => {
+  const { data: customers, isLoading, isError } = useCustomers();
+
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState<number>(10);
   const [selectedClients, setSelectedClients] = useState<number[]>([]);
-  const [showPopup, setShowPopup] = useState<boolean>(false);
-  const [isDeleteYes, setIsDeleteYes] = useState<boolean>(false);
 
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [emailSubject, setEmailSubject] = useState("");
   const [emailBody, setEmailBody] = useState("");
   const [emailRecipients, setEmailRecipients] = useState<string[]>([]);
 
-  // ✅ Transform real appointment data into the Client type
-  useEffect(() => {
-    if (appointments) {
-      const formatted = appointments.map((a: any) => ({
-        id: a.id,
-        name: a.name,
-        email: a.email,
-        sessions: a.sessions,
-        classes: a.classTitle, // showing class name
-        status: "Active", // default — you can add status logic later
-        image: "/images/avatars/default-user.png", // placeholder image
-      }));
-      setClientList(formatted);
-    }
-  }, [appointments]);
+  const clientList: Client[] = useMemo(
+    () =>
+      ((customers as CustomerRecord[] | undefined) || []).map((c) => ({
+        id: c.id,
+        name: `${c.fullName} ${c.lastName}`.trim(),
+        email: c.email,
+        joined: c.createdAt
+          ? new Date(c.createdAt).toLocaleDateString()
+          : "-",
+      })),
+    [customers]
+  );
 
   // ✅ Reset pagination when search changes
   useEffect(() => {
     setPage(1);
   }, [search]);
 
-  // ✅ Filter by search text
+  // ✅ Filter by search text (name or email)
   const filteredClients = useMemo(() => {
-    return clientList.filter((client) =>
-      client.name.toLowerCase().includes(search.toLowerCase())
+    const q = search.trim().toLowerCase();
+    if (!q) return clientList;
+    return clientList.filter(
+      (client) =>
+        client.name.toLowerCase().includes(q) ||
+        client.email.toLowerCase().includes(q)
     );
   }, [clientList, search]);
 
-  // Pagination logic
-  const totalPages = Math.ceil(filteredClients.length / rowsPerPage);
-  const start = (page - 1) * rowsPerPage;
-  const end = start + rowsPerPage;
-  const paginatedClients = filteredClients.slice(start, end);
-
-  // Delete handler
-  const handleDeleteClients = () => {
-    if (selectedClients.length === 0) {
-      alert("Please select at least one client to delete.");
-      return;
-    }
-    setShowPopup(true);
-  };
-
-  useEffect(() => {
-    if (isDeleteYes) {
-      setClientList((prev) =>
-        prev.filter((client) => !selectedClients.includes(client.id))
-      );
-      setSelectedClients([]);
-      setIsDeleteYes(false);
-    }
-  }, [isDeleteYes]);
+  // Pagination logic (clamped)
+  const pager = paginate(filteredClients.length, page, rowsPerPage);
+  const paginatedClients = filteredClients.slice(pager.start, pager.end);
 
   // ✅ Handle loading/error UI (without breaking existing UI flow)
   if (isLoading)
@@ -103,7 +84,7 @@ const ClientsTable = ({ search }: ClientProps) => {
   if (isError)
     return (
       <div className="text-red-400 text-center p-10">
-        Failed to load appointments ❌
+        Failed to load clients ❌
       </div>
     );
 
@@ -123,10 +104,7 @@ const ClientsTable = ({ search }: ClientProps) => {
         ? `Message for ${selected[0].name}`
         : `Message to ${selected.length} Clients`;
 
-    const body =
-      selected.length === 1
-        ? `Hi ${selected[0].name},\n\n`
-        : selected.map((c) => `Hi ${c.name},`).join("\n") + "\n\n";
+    const body = selected.length === 1 ? `Hi ${selected[0].name},\n\n` : "Hi,\n\n";
 
     setEmailSubject(subject);
     setEmailBody(body);
@@ -135,6 +113,7 @@ const ClientsTable = ({ search }: ClientProps) => {
   };
 
   const sendEmailNow = async (subject: string, body: string) => {
+    const toastId = toast.loading("Sending email...");
     try {
       const res = await fetch("/api/sendEmail", {
         method: "POST",
@@ -147,15 +126,19 @@ const ClientsTable = ({ search }: ClientProps) => {
       });
 
       if (res.ok) {
-        alert("Email sent successfully ✅");
+        toast.success("Email sent successfully ✅", { id: toastId });
         setShowEmailModal(false);
       } else {
-        const data = await res.json();
-        alert(`Failed to send email ❌: ${data.error || "Unknown error"}`);
+        const data = await res.json().catch(() => ({}));
+        toast.error(`Failed to send email: ${data.error || "Unknown error"}`, {
+          id: toastId,
+        });
       }
     } catch (error) {
       console.error("Email send error:", error);
-      alert("Something went wrong while sending email ❌");
+      toast.error("Something went wrong while sending email ❌", {
+        id: toastId,
+      });
     }
   };
 
@@ -180,23 +163,7 @@ const ClientsTable = ({ search }: ClientProps) => {
               />
             </Button>
 
-            <Button
-              className="border-x px-3 border-white/20"
-              onClick={handleDeleteClients}
-            >
-              <Image
-                src={"/images/icons/delete.png"}
-                width={20}
-                height={20}
-                className="w-5 h-5"
-                alt="Delete Icon"
-              />
-            </Button>
-
-            <div className="flex items-center gap-2">
-              {start + 1} - {Math.min(end, filteredClients.length)}{" "}
-              <span className="text-white/20">of {filteredClients.length}</span>
-            </div>
+            <div className="flex items-center gap-2">{pager.label}</div>
           </div>
         </div>
 
@@ -249,27 +216,7 @@ const ClientsTable = ({ search }: ClientProps) => {
                 ),
               },
               { key: "email", label: "Email" },
-              { key: "sessions", label: "Sessions" },
-              {
-                key: "classes",
-                label: "Classes",
-                render: (value) => <>{value}</>,
-              },
-              {
-                key: "status",
-                label: "Status",
-                render: (value) => (
-                  <span
-                    className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      value === "Active"
-                        ? "bg-green-700 text-green-200"
-                        : "bg-gray-700 text-gray-400"
-                    }`}
-                  >
-                    {value}
-                  </span>
-                ),
-              },
+              { key: "joined", label: "Joined" },
             ]}
             data={paginatedClients}
             selectedClients={selectedClients}
@@ -280,10 +227,7 @@ const ClientsTable = ({ search }: ClientProps) => {
 
       {/* Pagination */}
       <div className="flex justify-between items-center mt-4 p-4 text-sm">
-        <div>
-          {start + 1} - {Math.min(end, filteredClients.length)} of{" "}
-          {filteredClients.length}
-        </div>
+        <div>{pager.label}</div>
         <div className="flex gap-2 items-center">
           <label htmlFor="rows" className="mr-2">
             Rows per page:
@@ -304,16 +248,16 @@ const ClientsTable = ({ search }: ClientProps) => {
             ))}
           </select>
           <Button
-            onClick={() => setPage((p) => Math.max(p - 1, 1))}
-            disabled={page === 1}
+            onClick={() => setPage(Math.max(pager.page - 1, 1))}
+            disabled={!pager.hasPrev}
             className="px-2 py-1 rounded bg-[#1e1e1e] hover:bg-[#2a2a2a] disabled:opacity-50"
             type="button"
           >
             ←
           </Button>
           <Button
-            onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
-            disabled={page === totalPages}
+            onClick={() => setPage(Math.min(pager.page + 1, pager.totalPages))}
+            disabled={!pager.hasNext}
             className="px-2 py-1 rounded bg-[#1e1e1e] hover:bg-[#2a2a2a] disabled:opacity-50"
             type="button"
           >
@@ -322,14 +266,6 @@ const ClientsTable = ({ search }: ClientProps) => {
         </div>
       </div>
 
-      {showPopup && (
-        <DeletePopUp
-          showPopup={showPopup}
-          setShowPopup={setShowPopup}
-          setIsDeleteYes={setIsDeleteYes}
-          clientLength={selectedClients.length}
-        />
-      )}
       {showEmailModal && (
         <EmailModal
           show={showEmailModal}

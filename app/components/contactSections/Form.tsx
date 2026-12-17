@@ -103,7 +103,6 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
     setLocalSubmitted(true);
     setSubmitted(true);
   };
