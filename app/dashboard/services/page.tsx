@@ -6,7 +6,7 @@ import { Search } from "lucide-react";
 import ServiceCard from "@/app/components/dashboardSections/ServiceCard";
 import AddServiceForm from "@/app/components/dashboardSections/ServiceAdd";
 
-const page = () => {
+const ServicesPage = () => {
   const [search, setSearch] = React.useState("");
   return (
     <div className="px-8">
@@ -58,4 +58,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default ServicesPage;

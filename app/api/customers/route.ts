@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { sendMail } from "@/lib/mailer";
+import { sendMail, getAdminNotifyEmail } from "@/lib/mailer";
 import { requireAdmin } from "@/lib/auth-guard";
 
 export async function POST(request: Request) {
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
 
     // ✅ Send email to admin from environment variable
     await sendMail(
-      process.env.ADMIN_EMAIL!,
+      getAdminNotifyEmail(),
       "New Customer Signup",
       `A new customer signed up:
        Name: ${fullName} ${lastName}

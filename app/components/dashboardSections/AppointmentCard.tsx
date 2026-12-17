@@ -9,7 +9,7 @@ export interface AppointmentRow {
   name: string;
   email: string;
   sessions: number;
-  status?: "In Progress" | "Delayed" | "pending" | "Finished" | "Deleted";
+  status?: "In Progress" | "Delayed" | "pending" | "Finished";
   image?: string;
   date?: string;
   time?: string;
@@ -56,8 +56,6 @@ const AppointmentCard = ({
       image: "/images/icons/user.png",
       date: p.startDate ? new Date(p.startDate).toLocaleDateString() : "-",
       time: p.time || "-",
-      deleted: p.deleted ?? false,
-      deletedAt: p.deletedAt ?? null,
     }));
 
   useEffect(() => {
@@ -66,12 +64,8 @@ const AppointmentCard = ({
     const sel = (
       selectedAppointmentType?.name || "All Appointments"
     ).toLowerCase();
-    if (sel === "deleted") {
-      dbMapped = dbMapped.filter((a) => a.deleted || a.deletedAt !== null);
-    } else if (sel !== "all appointments") {
+    if (sel !== "all appointments") {
       dbMapped = dbMapped.filter((a) => (a.status || "").toLowerCase() === sel);
-    } else {
-      dbMapped = dbMapped.filter((a) => !a.deleted && !a.deletedAt);
     }
 
     // 🔎 search filter
@@ -144,29 +138,7 @@ const AppointmentCard = ({
                 key: "actions",
                 label: "Actions",
                 render: (_: any, row: AppointmentRow) => {
-                  const isDeletedView =
-                    (selectedAppointmentType?.name || "").toLowerCase() ===
-                    "deleted";
-
-                  const actions = isDeletedView
-                    ? [
-                        {
-                          status: "Restore",
-                          icon: (
-                            <Clock size={16} className="text-green-400 mr-2" />
-                          ),
-                          handler: async () => {
-                            const res = await fetch(
-                              `/api/appointments/${row.id}/restore`,
-                              {
-                                method: "PATCH",
-                              }
-                            );
-                            if (!res.ok) throw new Error("Failed to restore");
-                          },
-                        },
-                      ]
-                    : [
+                  const actions = [
                         {
                           status: "In Progress",
                           icon: (

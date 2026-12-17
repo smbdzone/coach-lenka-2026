@@ -6,7 +6,7 @@ import { Search } from "lucide-react";
 import ClassCard from "@/app/components/dashboardSections/ClassCard";
 import ClassCreationForm from "@/app/components/dashboardSections/ClassAdd";
 
-const page = () => {
+const ClassesPage = () => {
   const [search, setSearch] = React.useState("");
   const [addNewClass, setAddNewClass] = React.useState(false);
   return (
@@ -76,4 +76,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default ClassesPage;

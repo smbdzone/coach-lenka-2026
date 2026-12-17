@@ -9,6 +9,14 @@ import AddAppointment from "@/app/components/dashboardSections/AppointmentAdd";
 import AppointmentGridCalender from "@/app/components/dashboardSections/AppointmentGridCalender";
 import { useAppointments } from "@/app/hooks/useAppointments";
 
+const appointmentTypes = [
+  { id: 1, name: "All Appointments" },
+  { id: 2, name: "Pending" },
+  { id: 4, name: "Finished" },
+  { id: 5, name: "In Progress" },
+  { id: 6, name: "Delayed" },
+];
+
 const Page = () => {
   const [search, setSearch] = useState("");
   const [isFlex, setIsFlex] = useState(true);
@@ -22,14 +30,6 @@ const Page = () => {
 
   // ✅ use React Query hook
   const { data: appointments = [], isLoading, refetch } = useAppointments();
-
-  const appointmentTypes = [
-    { id: 1, name: "All Appointments" },
-    { id: 2, name: "Pending" },
-    { id: 4, name: "Finished" },
-    { id: 5, name: "In Progress" },
-    { id: 6, name: "Delayed" },
-  ];
 
   useEffect(() => {
     const currentType = appointmentTypes.find(

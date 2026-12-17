@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 
-const page = () => {
+const TeamPage = () => {
   const [search, setSearch] = useState("");
   const [isAddNewMember, setIsAddNewMember] = useState(false);
   return (
@@ -84,4 +84,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default TeamPage;

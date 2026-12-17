@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { sendMail } from "@/lib/mailer";
+import { sendMail, getAdminNotifyEmail } from "@/lib/mailer";
 
 export async function POST(request: Request) {
   try {
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 
     // Send mail to admin
     await sendMail(
-      process.env.ADMIN_EMAIL!,
+      getAdminNotifyEmail(),
       "🧾 New Session Booking",
       `A new session booking has been made:
 

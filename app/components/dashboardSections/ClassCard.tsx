@@ -76,7 +76,7 @@ const ClassCard = () => {
       setSelectedClasses([]);
       setIsDeleteYes(false);
     }
-  }, [isDeleteYes]);
+  }, [isDeleteYes, selectedClasses]);
 
   const handleDeleteClass = (id: number) => {
     if (selectedClasses.length > 0) {

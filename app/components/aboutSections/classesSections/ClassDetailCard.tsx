@@ -61,11 +61,6 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
     };
     loadClass();
   }, [id]);
-  useEffect(() => {
-    if (classData) {
-      console.log("Class data received:", classData);
-    }
-  }, [classData]);
 
   // ------------------------ INITIAL PACKAGE (RUNS ONCE)
   useEffect(() => {
@@ -74,7 +69,7 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
       setSelectedPackage(initialPkg);
       setSelectedTime(classData?.timeSlots?.[0] || "");
     }
-  }, [selectedPackage]);
+  }, [selectedPackage, classData?.timeSlots]);
 
   // 🟢 Update available time slots whenever selectedDate changes
   useEffect(() => {
@@ -393,9 +388,6 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
               setClassData(updatedData);
               setSelectedTime("");
               setSelectedDate("");
-              console.log(
-                "✅ Class data refreshed and inputs reset after booking!"
-              );
             } catch (error) {
               console.error("❌ Failed to refresh class data:", error);
             }

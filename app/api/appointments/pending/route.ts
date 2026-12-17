@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { sendMail } from "@/lib/mailer";
+import { sendMail, getAdminNotifyEmail } from "@/lib/mailer";
 import { requireAdmin } from "@/lib/auth-guard";
 
 export async function GET() {
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
 
     // ✅ Email to admin
     await sendMail(
-      process.env.ADMIN_EMAIL!,
+      getAdminNotifyEmail(),
       "📅 New Appointment Booking",
       `A new appointment has been booked:
       

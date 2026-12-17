@@ -17,12 +17,6 @@ const AddServiceForm = () => {
     }
 
     // Submit logic here (API or state update)
-    console.log("Service Submitted", {
-      name,
-      description,
-      icon,
-      image,
-    });
   };
 
   return (

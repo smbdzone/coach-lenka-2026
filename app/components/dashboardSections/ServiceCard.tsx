@@ -46,7 +46,7 @@ const ServiceCard = () => {
       setIsDeleteYes(false);
       setShowPopup(false);
     }
-  }, [isDeleteYes]);
+  }, [isDeleteYes, selectedServices]);
 
   return (
     <div>

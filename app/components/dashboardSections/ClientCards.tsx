@@ -93,7 +93,7 @@ const ClientsTable = ({ search }: ClientProps) => {
       setSelectedClients([]);
       setIsDeleteYes(false);
     }
-  }, [isDeleteYes]);
+  }, [isDeleteYes, selectedClients]);
 
   // ✅ Handle loading/error UI (without breaking existing UI flow)
   if (isLoading)

@@ -93,7 +93,6 @@ const TeamCard = () => {
                       width={16}
                       height={16}
                       className="cursor-pointer"
-                      onClick={() => console.log("Edit:", row.id)}
                     />
                     <Image
                       src="/images/icons/deleteBasket.png"
