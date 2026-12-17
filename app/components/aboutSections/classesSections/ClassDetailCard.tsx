@@ -7,14 +7,15 @@ import Button from "@/app/components/shared/common/Button";
 import BookingForm from "@/components/forms/BookingForm";
 import { fetchClassById } from "@/app/services/classService";
 import toast from "react-hot-toast";
+import { todayInputValue, isPastDate } from "@/app/utils/date";
+import { CLASS_PACKAGE_PRICES_AED } from "@/app/data/prices";
 
 // 🟢 STATIC CONSTANTS (moved outside the component)
-const PACKAGES = [
-  { label: "1 Sessions - AED 250", count: "1" },
-  { label: "8 Sessions - AED 1520", count: "8" },
-  { label: "12 Sessions - AED 2210", count: "12" },
-  { label: "16 Sessions - AED 2580", count: "16" },
-];
+// Labels read e.g. "8 Sessions - AED 1520"; prices live in app/data/prices.ts
+const PACKAGES = (["1", "8", "12", "16"] as const).map((count) => ({
+  label: `${count} Sessions - AED ${CLASS_PACKAGE_PRICES_AED[count]}`,
+  count,
+}));
 
 interface ClassDetailCardProps {
   id: number;
@@ -84,10 +85,15 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
 
         if (res.ok) {
           const bookedTimes = data.bookedTimes || [];
-          const available = classData.timeSlots.filter(
+          const available: string[] = classData.timeSlots.filter(
             (slot: string) => !bookedTimes.includes(slot)
           );
           setTimeSlots(available);
+          // Keep the chosen slot only if it's still free; otherwise pick the
+          // first free one, or nothing when the day is fully booked.
+          setSelectedTime((prev) =>
+            available.includes(prev) ? prev : available[0] || ""
+          );
         } else {
           console.error("❌ Error:", data.error);
           setTimeSlots(classData.timeSlots || []);
@@ -177,7 +183,8 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
 
   const handlePackageSelection = (pkg: any) => {
     setSelectedPackage(pkg);
-    setSelectedTime(classData?.timeSlots?.[0] || "");
+    // timeSlots holds only the free slots once a date is chosen
+    setSelectedTime(timeSlots[0] || "");
     setPackageDropdownOpen(false);
     setIsOneSession(pkg.count === "1");
   };
@@ -237,6 +244,7 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                   <input
                     type="date"
                     value={selectedDate}
+                    min={todayInputValue()}
                     onChange={(e) => setSelectedDate(e.target.value)}
                     placeholder="Select Date"
                     className={`cursor-pointer text-[10px] sm:text-[16px] bg-[#191919] ${
@@ -274,6 +282,11 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                       </Button>
                     ))}
                   </div>
+                )}
+                {selectedDate && timeSlots.length === 0 && (
+                  <p className="text-red-400 text-[12px] sm:text-[14px] mt-2 whitespace-nowrap">
+                    No free slots on this date
+                  </p>
                 )}
               </div>
             )}
@@ -334,6 +347,12 @@ const ClassDetailCard: FC<ClassDetailCardProps> = ({ id }) => {
                     return;
                   } else if (!selectedDate) {
                     toast.error("Please select a date before booking.");
+                    return;
+                  } else if (isPastDate(selectedDate)) {
+                    toast.error("Please choose today or a future date.");
+                    return;
+                  } else if (timeSlots.length === 0) {
+                    toast.error("No free slots on this date");
                     return;
                   } else if (!selectedTime) {
                     toast.error("Please select a time before booking.");

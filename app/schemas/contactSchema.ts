@@ -7,12 +7,22 @@ export const contactSchema = yup.object().shape({
     .string()
     .email("Invalid email address")
     .required("Email is required"),
+  // Optional: empty passes. When filled, allow digits plus +, spaces, dashes and
+  // brackets (e.g. +971 50 123 4567), with 7–15 digits in total.
   phone: yup
     .string()
-    .matches(/^[0-9]+$/, "Phone number must contain only digits")
-    .min(10, "Phone number must be at least 10 digits")
-    .max(15, "Phone number too long")
-    .optional(),
+    .trim()
+    .optional()
+    .test(
+      "phone-format",
+      "Please enter a valid phone number, e.g. +971 50 123 4567",
+      (value) => {
+        if (!value) return true;
+        if (!/^\+?[\d\s\-()]+$/.test(value)) return false;
+        const digits = value.replace(/\D/g, "").length;
+        return digits >= 7 && digits <= 15;
+      }
+    ),
   subject: yup.string().required("Subject is required"),
   package: yup.string().required("Package is required"),
   time: yup.string().optional(),
