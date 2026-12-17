@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   title: "Coach Lenka | Personal Fitness Training",
   description:
     "Unleash your inner strength with personalized training and nutrition plans by Coach Lenka",
+  // Client preview: keep search engines out. Remove (and public/robots.txt) at launch.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({
