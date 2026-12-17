@@ -3,13 +3,16 @@
 import { useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import Button from "../shared/common/Button";
+import { ADMIN_CLASSES_QUERY_KEY } from "./ClassCard";
 
 export default function ClassCreationForm({
   setAddNewClass,
 }: {
   setAddNewClass: (value: boolean) => void;
 }) {
+  const queryClient = useQueryClient();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [banner, setBanner] = useState<string | null>(null);
@@ -71,6 +74,9 @@ export default function ClassCreationForm({
 
       if (res.ok) {
         alert("Class added successfully!");
+        await queryClient.invalidateQueries({
+          queryKey: ADMIN_CLASSES_QUERY_KEY,
+        });
         setAddNewClass(false);
       } else {
         const error = await res.json();

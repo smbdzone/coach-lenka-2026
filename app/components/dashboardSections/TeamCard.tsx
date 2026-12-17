@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Table from "../shared/common/Table";
 import Image from "next/image";
 import DeletePopUp from "../shared/common/DeletePopUp";
+import toast from "react-hot-toast";
 import {
   fetchAdmins,
   deleteAdmin,
@@ -30,6 +31,11 @@ const TeamCard = () => {
       queryClient.invalidateQueries({ queryKey: ["admins"] });
       setSelectedClients([]);
       setShowPopup(false);
+      toast.success("Team member deleted");
+    },
+    onError: (error: Error) => {
+      setSelectedClients([]);
+      toast.error(error.message || "Failed to delete team member");
     },
   });
 
@@ -87,13 +93,6 @@ const TeamCard = () => {
                 label: "Actions",
                 render: (_, row) => (
                   <div className="flex items-center justify-start gap-2">
-                    <Image
-                      src="/images/icons/Edit.png"
-                      alt="Edit"
-                      width={16}
-                      height={16}
-                      className="cursor-pointer"
-                    />
                     <Image
                       src="/images/icons/deleteBasket.png"
                       alt="Delete"

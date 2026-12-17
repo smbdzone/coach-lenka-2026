@@ -15,5 +15,9 @@ export async function deleteAdmin(id: string): Promise<void> {
   const res = await fetch(`/api/admins/${id}`, {
     method: "DELETE",
   });
-  if (!res.ok) throw new Error("Failed to delete admin");
+  if (!res.ok) {
+    // Surface the API's message, e.g. "You cannot delete your own account."
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || "Failed to delete admin");
+  }
 }

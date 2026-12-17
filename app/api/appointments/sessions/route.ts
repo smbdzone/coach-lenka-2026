@@ -2,11 +2,31 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendMail, getAdminNotifyEmail } from "@/lib/mailer";
 import { limitRequest } from "@/lib/rate-limit";
+import { requireAdmin } from "@/lib/auth-guard";
 import {
   getBookingsForDay,
   isSlotTaken,
   SLOT_TAKEN_MESSAGE,
 } from "@/lib/booking-slots";
+
+// Admin only: list session bookings, newest first
+export async function GET() {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
+  try {
+    const bookings = await prisma.sessionBooking.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+    return NextResponse.json(bookings);
+  } catch (error) {
+    console.error("Error fetching session bookings:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch session bookings" },
+      { status: 500 }
+    );
+  }
+}
 
 export async function POST(request: Request) {
   const limited = limitRequest(request, "booking-session");

@@ -7,6 +7,7 @@ export interface ClassType {
   imageUrl: string;
   createdAt: string;
   timeSlots: string[];
+  status: "Active" | "Draft";
 }
 
 // Fetch all classes

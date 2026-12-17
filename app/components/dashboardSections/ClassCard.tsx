@@ -1,66 +1,58 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 import Button from "../shared/common/Button";
 import Image from "next/image";
 import Table from "../shared/common/Table";
-import { Check, X } from "lucide-react";
 import DeletePopUp from "../shared/common/DeletePopUp";
 import {
   fetchAllClasses,
   updateClassStatus,
   deleteClass,
 } from "@/app/services/classService";
+import { paginate } from "@/app/utils/pagination";
 
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50];
 
-const ClassCard = () => {
-  interface DisplayClass {
-    id: number;
-    name: string;
-    description: string;
-    availability: string;
-    status: string;
-  }
+// Shared with ClassAdd so a new class refreshes this list.
+export const ADMIN_CLASSES_QUERY_KEY = ["admin-classes"];
 
-  const [classList, setClassList] = useState<DisplayClass[]>([]);
+interface DisplayClass {
+  id: number;
+  name: string;
+  description: string;
+  status: string;
+}
+
+const ClassCard = () => {
+  const queryClient = useQueryClient();
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ADMIN_CLASSES_QUERY_KEY,
+    queryFn: fetchAllClasses,
+  });
+
   const [selectedClasses, setSelectedClasses] = useState<number[]>([]);
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState<number>(10);
   const [visibleActionRow, setVisibleActionRow] = useState<number | null>(null);
   const [showPopup, setShowPopup] = useState<boolean>(false);
-  const [isDeleteYes, setIsDeleteYes] = useState<boolean>(false);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const loadClasses = async () => {
-      try {
-        setLoading(true);
-        const data = await fetchAllClasses();
-        const formatted = data.map((item: any) => ({
-          id: item.id,
-          name: item.title,
-          description: item.description,
-          availability: "Available",
-          status: "Active",
-        }));
-        setClassList(formatted);
-      } catch (error) {
-        console.error("Failed to load classes:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const refresh = () =>
+    queryClient.invalidateQueries({ queryKey: ADMIN_CLASSES_QUERY_KEY });
 
-    loadClasses();
-  }, []);
+  const classList: DisplayClass[] = (data || []).map((item) => ({
+    id: item.id,
+    name: item.title,
+    description: item.description,
+    status: item.status,
+  }));
 
-  const totalPages = Math.ceil(classList.length / rowsPerPage);
-  const start = (page - 1) * rowsPerPage;
-  const end = start + rowsPerPage;
-  const paginatedClasses = classList.slice(start, end);
+  const pager = paginate(classList.length, page, rowsPerPage);
+  const paginatedClasses = classList.slice(pager.start, pager.end);
 
-  const handleDeleteClients = () => {
+  const handleDeleteSelected = () => {
     if (selectedClasses.length === 0) {
       alert("Please select at least one class to delete.");
       return;
@@ -68,30 +60,34 @@ const ClassCard = () => {
     setShowPopup(true);
   };
 
-  useEffect(() => {
-    if (isDeleteYes) {
-      setClassList((prev) =>
-        prev.filter((classItem) => !selectedClasses.includes(classItem.id))
-      );
-      setSelectedClasses([]);
-      setIsDeleteYes(false);
-    }
-  }, [isDeleteYes, selectedClasses]);
-
-  const handleDeleteClass = (id: number) => {
-    if (selectedClasses.length > 0) {
-      setSelectedClasses([id]);
-      setShowPopup(true);
+  // Called by DeletePopUp's "Yes": deletes the selected classes via the API
+  const confirmDeleteSelected = async () => {
+    const ids = [...selectedClasses];
+    const results = await Promise.allSettled(ids.map((id) => deleteClass(id)));
+    const failed = results.filter((r) => r.status === "rejected").length;
+    if (failed > 0) {
+      toast.error(`Failed to delete ${failed} of ${ids.length} classes`);
     } else {
-      alert("Please select a class to delete.");
-      return;
+      toast.success(
+        ids.length === 1 ? "Class deleted" : `${ids.length} classes deleted`
+      );
     }
+    setSelectedClasses([]);
+    refresh();
   };
 
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="flex justify-center items-center h-40">
         <p className="text-gray-400 text-sm">Loading classes...</p>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="flex justify-center items-center h-40">
+        <p className="text-red-400 text-sm">Failed to load classes</p>
       </div>
     );
   }
@@ -104,7 +100,7 @@ const ClassCard = () => {
           <div className="flex items-center gap-2">
             <Button
               className="border-r px-3 border-white/20"
-              onClick={() => handleDeleteClients()}
+              onClick={() => handleDeleteSelected()}
             >
               <Image
                 src={"/images/icons/delete.png"}
@@ -114,12 +110,11 @@ const ClassCard = () => {
                 alt="Delete Icon"
               />
             </Button>
-            {start + 1} - {Math.min(end, classList.length)}{" "}
-            <span className="text-white/20">of {classList.length}</span>
+            {pager.label}
           </div>
         </div>
 
-        <div className="overflow-x-auto ovreflow-y-auto custom-scrollbar max-h-[600px]">
+        <div className="overflow-x-auto overflow-y-auto custom-scrollbar max-h-[600px]">
           <Table
             columns={[
               {
@@ -162,7 +157,6 @@ const ClassCard = () => {
               },
               { key: "name", label: "Class Name" },
               { key: "description", label: "Description" },
-              { key: "availability", label: "Availability" },
               {
                 key: "status",
                 label: "Status",
@@ -204,14 +198,10 @@ const ClassCard = () => {
                             onClick={async () => {
                               try {
                                 await updateClassStatus(row.id, status);
-                                setClassList((prev) =>
-                                  prev.map((cls) =>
-                                    cls.id === row.id ? { ...cls, status } : cls
-                                  )
-                                );
                                 setVisibleActionRow(null);
+                                refresh();
                               } catch {
-                                alert("Failed to update status");
+                                toast.error("Failed to update status");
                               }
                             }}
                           >
@@ -230,12 +220,13 @@ const ClassCard = () => {
                               return;
                             try {
                               await deleteClass(row.id);
-                              setClassList((prev) =>
-                                prev.filter((cls) => cls.id !== row.id)
-                              );
                               setVisibleActionRow(null);
+                              setSelectedClasses((prev) =>
+                                prev.filter((id) => id !== row.id)
+                              );
+                              refresh();
                             } catch {
-                              alert("Failed to delete class");
+                              toast.error("Failed to delete class");
                             }
                           }}
                         >
@@ -254,11 +245,54 @@ const ClassCard = () => {
         </div>
       </div>
 
+      {/* Pagination */}
+      <div className="flex justify-between items-center mt-4 p-4 text-sm">
+        <div>{pager.label}</div>
+        <div className="flex gap-2 items-center">
+          <label htmlFor="class-rows" className="mr-2">
+            Rows per page:
+          </label>
+          <select
+            id="class-rows"
+            value={rowsPerPage}
+            onChange={(e) => {
+              setRowsPerPage(Number(e.target.value));
+              setPage(1);
+            }}
+            className="bg-[#1e1e1e] text-white rounded px-2 py-1"
+          >
+            {ROWS_PER_PAGE_OPTIONS.map((num) => (
+              <option key={num} value={num}>
+                {num}
+              </option>
+            ))}
+          </select>
+          <Button
+            onClick={() => setPage(Math.max(pager.page - 1, 1))}
+            disabled={!pager.hasPrev}
+            className="px-2 py-1 rounded bg-[#1e1e1e] hover:bg-[#2a2a2a] disabled:opacity-50"
+            type="button"
+          >
+            ←
+          </Button>
+          <Button
+            onClick={() => setPage(Math.min(pager.page + 1, pager.totalPages))}
+            disabled={!pager.hasNext}
+            className="px-2 py-1 rounded bg-[#1e1e1e] hover:bg-[#2a2a2a] disabled:opacity-50"
+            type="button"
+          >
+            →
+          </Button>
+        </div>
+      </div>
+
       {showPopup && (
         <DeletePopUp
           showPopup={showPopup}
           setShowPopup={setShowPopup}
-          setIsDeleteYes={setIsDeleteYes}
+          setIsDeleteYes={(yes) => {
+            if (yes) void confirmDeleteSelected();
+          }}
           clientLength={selectedClasses.length}
           whichType="class"
         />

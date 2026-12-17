@@ -3,20 +3,18 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Button from "../shared/common/Button";
-import DeletePopUp from "../shared/common/DeletePopUp";
 import Table from "../shared/common/Table";
 import { useCustomers } from "@/app/hooks/useCustomers";
 import EmailModal from "../shared/common/EmailModal";
 import { toast } from "react-hot-toast";
+import { paginate } from "@/app/utils/pagination";
 type Props = { search: string };
 
 const EmailContactsTable = ({ search }: Props) => {
-  const { data: contacts = [], isLoading, refetch } = useCustomers();
+  const { data: contacts = [], isLoading } = useCustomers();
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState<number>(10);
   const [selected, setSelected] = useState<number[]>([]);
-  const [showPopup, setShowPopup] = useState(false);
-  const [isDeleteYes, setIsDeleteYes] = useState(false);
 
   // ✅ Email modal state
   const [showEmailModal, setShowEmailModal] = useState(false);
@@ -30,19 +28,8 @@ const EmailContactsTable = ({ search }: Props) => {
     c.fullName?.toLowerCase().includes(search.toLowerCase())
   );
 
-  const totalPages = Math.ceil(filtered.length / rowsPerPage);
-  const start = (page - 1) * rowsPerPage;
-  const end = start + rowsPerPage;
-  const paginated = filtered.slice(start, end);
-
-  // ✅ Delete handler
-  const handleDelete = () => {
-    if (selected.length === 0) {
-      alert("Please select at least one contact to delete.");
-      return;
-    }
-    setShowPopup(true);
-  };
+  const pager = paginate(filtered.length, page, rowsPerPage);
+  const paginated = filtered.slice(pager.start, pager.end);
 
   // ✅ Open editable email modal
   const handleSendEmail = () => {
@@ -69,11 +56,11 @@ const EmailContactsTable = ({ search }: Props) => {
         ? `Message for ${selectedContacts[0].fullName}`
         : `Message to ${selectedContacts.length} contacts`;
 
+    // Group emails go out as BCC, so don't list everyone's names
     const body =
       selectedContacts.length === 1
         ? `Hi ${selectedContacts[0].fullName},\n\n`
-        : selectedContacts.map((c: any) => `Hi ${c.fullName},`).join("\n") +
-          "\n\n";
+        : "Hi,\n\n";
 
     setEmailRecipients(recipients);
     setEmailSubject(subject);
@@ -109,14 +96,6 @@ const EmailContactsTable = ({ search }: Props) => {
     }
   };
 
-  useEffect(() => {
-    if (isDeleteYes) {
-      setSelected([]);
-      setIsDeleteYes(false);
-      refetch();
-    }
-  }, [isDeleteYes, refetch]);
-
   if (isLoading)
     return (
       <div className="text-center py-10 text-gray-400">Loading contacts...</div>
@@ -143,24 +122,8 @@ const EmailContactsTable = ({ search }: Props) => {
             />
           </Button>
 
-          {/* Delete Button */}
-          <Button
-            className="border-x px-3 border-white/20"
-            onClick={handleDelete}
-          >
-            <Image
-              src={"/images/icons/delete.png"}
-              width={20}
-              height={20}
-              alt="Delete Icon"
-            />
-          </Button>
-
           {/* Pagination info */}
-          <div className="flex items-center gap-2">
-            {start + 1} - {Math.min(end, filtered.length)}{" "}
-            <span className="text-white/20">of {filtered.length}</span>
-          </div>
+          <div className="flex items-center gap-2">{pager.label}</div>
         </div>
       </div>
 
@@ -218,9 +181,7 @@ const EmailContactsTable = ({ search }: Props) => {
 
       {/* Pagination */}
       <div className="flex justify-between items-center mt-4 p-4 text-sm">
-        <div>
-          {start + 1} - {Math.min(end, filtered.length)} of {filtered.length}
-        </div>
+        <div>{pager.label}</div>
         <div className="flex gap-2 items-center">
           <label htmlFor="rows" className="mr-2">
             Rows per page:
@@ -241,16 +202,16 @@ const EmailContactsTable = ({ search }: Props) => {
             ))}
           </select>
           <Button
-            onClick={() => setPage((p) => Math.max(p - 1, 1))}
-            disabled={page === 1}
+            onClick={() => setPage(Math.max(pager.page - 1, 1))}
+            disabled={!pager.hasPrev}
             className="px-2 py-1 rounded bg-[#1e1e1e] hover:bg-[#2a2a2a] disabled:opacity-50"
             type="button"
           >
             ←
           </Button>
           <Button
-            onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
-            disabled={page === totalPages}
+            onClick={() => setPage(Math.min(pager.page + 1, pager.totalPages))}
+            disabled={!pager.hasNext}
             className="px-2 py-1 rounded bg-[#1e1e1e] hover:bg-[#2a2a2a] disabled:opacity-50"
             type="button"
           >
@@ -258,16 +219,6 @@ const EmailContactsTable = ({ search }: Props) => {
           </Button>
         </div>
       </div>
-
-      {/* Delete Popup */}
-      {showPopup && (
-        <DeletePopUp
-          showPopup={showPopup}
-          setShowPopup={setShowPopup}
-          setIsDeleteYes={setIsDeleteYes}
-          clientLength={selected.length}
-        />
-      )}
 
       {/* ✅ Email Modal */}
       {showEmailModal && (

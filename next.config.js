@@ -23,6 +23,14 @@ const nextConfig = {
       },
     ],
   },
+  // Reviews and Services dashboard pages only had placeholder data; they are
+  // hidden for launch (files kept) and redirect to the overview.
+  async redirects() {
+    return [
+      { source: "/dashboard/reviews", destination: "/dashboard", permanent: false },
+      { source: "/dashboard/services", destination: "/dashboard", permanent: false },
+    ];
+  },
 };
 
 module.exports = nextConfig;

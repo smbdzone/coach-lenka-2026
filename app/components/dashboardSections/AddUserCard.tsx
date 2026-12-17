@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { Search, X } from "lucide-react";
-import CustomSelect from "../shared/common/SelectField";
 import Button from "../shared/common/Button";
 import Image from "next/image";
+import toast from "react-hot-toast";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export default function AddNewUser({
@@ -17,42 +17,41 @@ export default function AddNewUser({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("");
 
-  // Add Admin Mutation
+  // Add Admin Mutation (the Admin table has no role column, so no role is sent)
   const addAdminMutation = useMutation({
     mutationFn: async () => {
       const res = await fetch("/api/admins", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password, role }),
+        body: JSON.stringify({ name, email, password }),
       });
-      if (!res.ok) throw new Error("Failed to add admin");
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Failed to add admin");
+      }
       return res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admins"] });
+      toast.success("Team member added");
       setIsAddNewMember?.(false);
       setName("");
       setEmail("");
       setPassword("");
-      setRole("");
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || "Failed to add admin");
     },
   });
 
   const handleAdd = () => {
-    if (!name || !email || !password || !role) {
-      alert("Please fill all fields");
+    if (!name || !email || !password) {
+      toast.error("Please fill all fields");
       return;
     }
     addAdminMutation.mutate();
   };
-
-  const roles = [
-    { value: "admin", label: "Admin" },
-    { value: "editor", label: "Editor" },
-    { value: "monitor", label: "Monitor" },
-  ];
 
   return (
     <div className="bg-[#272727] p-6 absolute top-40 right-40 rounded-lg max-w-2xl mx-auto text-white shadow-lg z-50">
@@ -95,18 +94,10 @@ export default function AddNewUser({
           className="w-full border border-white/20 outline-none text-white placeholder:text-gray-400 rounded-lg px-3 py-2"
         />
 
-        {/* Role Dropdown */}
-        <div className="w-[250px]">
-          <CustomSelect
-            options={roles}
-            value={role}
-            onSelect={(selected) => setRole(selected.value)}
-          />
-        </div>
-
         {/* Add Button */}
         <Button
           onClick={handleAdd}
+          disabled={addAdminMutation.isPending}
           className="bg-[rgba(241,92,54,1)] px-4 rounded-xl py-3 text-white mt-4 flex items-center gap-2 hover:opacity-90 transition"
         >
           <Image
