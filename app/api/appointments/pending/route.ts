@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendMail } from "@/lib/mailer";
+import { requireAdmin } from "@/lib/auth-guard";
 
 export async function GET() {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const appointments = await prisma.pendingAppointment.findMany({
   orderBy: { createdAt: "desc" },

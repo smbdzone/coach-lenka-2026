@@ -29,7 +29,10 @@ export default function ForgotPasswordPage() {
       if (!res.ok) {
         toast.error(data.error || "Failed to send reset link");
       } else {
-        toast.success("Password reset link sent to your email!");
+        toast.success(
+          data.message ||
+            "If this email is registered, a reset link has been sent"
+        );
         router.push("/login");
       }
     } catch (err) {

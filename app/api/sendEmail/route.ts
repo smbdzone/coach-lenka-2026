@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { requireAdmin } from "@/lib/auth-guard";
 
 export async function POST(req: Request) {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const { recipients, subject, body } = await req.json();
 
-    if (!recipients || recipients.length === 0) {
+    if (!Array.isArray(recipients) || recipients.length === 0) {
       return NextResponse.json({ error: "Recipients required" }, { status: 400 });
     }
 
@@ -17,12 +21,14 @@ export async function POST(req: Request) {
       },
     });
 
-    const mailOptions = {
-      from: process.env.NEXT_PUBLIC_ADMIN_EMAIL,
-      to: recipients.join(","), // could be one or many
-      subject,
-      text: body,
-    };
+    const sender = process.env.NEXT_PUBLIC_ADMIN_EMAIL || process.env.EMAIL_USER;
+
+    // With several recipients, send To: the sender and put clients in BCC
+    // so they never see each other's addresses.
+    const mailOptions =
+      recipients.length === 1
+        ? { from: sender, to: recipients[0], subject, text: body }
+        : { from: sender, to: sender, bcc: recipients, subject, text: body };
 
     await transporter.sendMail(mailOptions);
 

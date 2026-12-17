@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import Button from "../shared/common/Button";
-import { supabase } from "@/lib/supabase";
 
 export default function ClassCreationForm({
   setAddNewClass,
@@ -15,14 +14,18 @@ export default function ClassCreationForm({
   const [description, setDescription] = useState("");
   const [banner, setBanner] = useState<string | null>(null);
   const [image1, setImage1] = useState<string | null>(null);
+  const [bannerFile, setBannerFile] = useState<File | null>(null);
+  const [image1File, setImage1File] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleImageUpload = (
     e: React.ChangeEvent<HTMLInputElement>,
-    setImage: React.Dispatch<React.SetStateAction<string | null>>
+    setImage: React.Dispatch<React.SetStateAction<string | null>>,
+    setFile: React.Dispatch<React.SetStateAction<File | null>>
   ) => {
     const file = e.target.files?.[0];
     if (file) {
+      setFile(file);
       const reader = new FileReader();
       reader.onload = (event) => {
         if (event.target?.result) {
@@ -34,7 +37,7 @@ export default function ClassCreationForm({
   };
 
   const handleSubmit = async () => {
-    if (!title || !description || !banner || !image1) {
+    if (!title || !description || !bannerFile || !image1File) {
       alert("Please fill all fields and upload images!");
       return;
     }
@@ -42,34 +45,23 @@ export default function ClassCreationForm({
     try {
       setLoading(true);
 
-      // Convert Base64 to Blob for upload
-      const uploadBase64 = async (base64: string, fileName: string) => {
-        const base64Data = base64.split(",")[1];
-        const blob = Buffer.from(base64Data, "base64");
-        const { data, error } = await supabase.storage
-          .from("class-images")
-          .upload(fileName, blob, {
-            contentType: "image/png",
-            upsert: true,
-          });
+      // Upload through the admin-only server route
+      const uploadImage = async (file: File, kind: "banner" | "image") => {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("kind", kind);
 
-        if (error) throw error;
-
-        const { data: publicUrlData } = supabase.storage
-          .from("class-images")
-          .getPublicUrl(fileName);
-
-        return publicUrlData.publicUrl;
+        const res = await fetch("/api/uploads/class-image", {
+          method: "POST",
+          body: formData,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Failed to upload image");
+        return data.url as string;
       };
 
-      const bannerUrl = await uploadBase64(
-        banner,
-        `banners/${Date.now()}-banner.png`
-      );
-      const imageUrl = await uploadBase64(
-        image1,
-        `images/${Date.now()}-image.png`
-      );
+      const bannerUrl = await uploadImage(bannerFile, "banner");
+      const imageUrl = await uploadImage(image1File, "image");
 
       const res = await fetch("/api/classes", {
         method: "POST",
@@ -84,9 +76,9 @@ export default function ClassCreationForm({
         const error = await res.json();
         alert(error.error || "Failed to add class.");
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
-      alert("Something went wrong.");
+      alert(err?.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -125,7 +117,10 @@ export default function ClassCreationForm({
                   className="object-cover rounded-lg"
                 />
                 <button
-                  onClick={() => setBanner(null)}
+                  onClick={() => {
+                    setBanner(null);
+                    setBannerFile(null);
+                  }}
                   className="absolute top-1 right-1 bg-black/50 text-white rounded-full p-1"
                 >
                   <X size={14} />
@@ -143,9 +138,11 @@ export default function ClassCreationForm({
                 <span>Upload Banner</span>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp"
                   className="hidden"
-                  onChange={(e) => handleImageUpload(e, setBanner)}
+                  onChange={(e) =>
+                    handleImageUpload(e, setBanner, setBannerFile)
+                  }
                 />
               </label>
             )}
@@ -161,7 +158,10 @@ export default function ClassCreationForm({
                   className="object-cover rounded-lg"
                 />
                 <button
-                  onClick={() => setImage1(null)}
+                  onClick={() => {
+                    setImage1(null);
+                    setImage1File(null);
+                  }}
                   className="absolute top-1 right-1 bg-black/50 text-white rounded-full p-1"
                 >
                   <X size={14} />
@@ -179,9 +179,11 @@ export default function ClassCreationForm({
                 <span>Upload Image</span>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp"
                   className="hidden"
-                  onChange={(e) => handleImageUpload(e, setImage1)}
+                  onChange={(e) =>
+                    handleImageUpload(e, setImage1, setImage1File)
+                  }
                 />
               </label>
             )}

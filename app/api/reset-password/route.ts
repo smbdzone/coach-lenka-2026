@@ -17,14 +17,15 @@ export async function POST(request: Request) {
 
     const hashed = await bcrypt.hash(password, 10);
 
-    // ✅ FIXED: removed the stray "token" after update({
-    await prisma.admin.update({
-      where: { id: resetToken.adminId },
-      data: { password: hashed },
-    });
-
-    // delete token after use
-    await prisma.passwordResetToken.delete({ where: { token } });
+    // Update the password and consume the token in one transaction. If the token
+    // was already used by a concurrent request, the delete fails and the update rolls back.
+    await prisma.$transaction([
+      prisma.admin.update({
+        where: { id: resetToken.adminId },
+        data: { password: hashed },
+      }),
+      prisma.passwordResetToken.delete({ where: { token } }),
+    ]);
 
     return NextResponse.json({ message: "Password reset successful" });
   } catch (error) {

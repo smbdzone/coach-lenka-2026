@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendMail } from "@/lib/mailer";
+import { requireAdmin } from "@/lib/auth-guard";
 
 export async function POST(request: Request) {
   try {
@@ -42,6 +43,9 @@ export async function POST(request: Request) {
 
 
 export async function GET() {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const customers = await prisma.customer.findMany({
       orderBy: { createdAt: "desc" },
