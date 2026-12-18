@@ -7,8 +7,11 @@ export function useCustomers() {
   return useQuery({
     queryKey: ["customers"],
     queryFn: getCustomers,
-    staleTime: 1000 * 60 * 5, // 5 minutes cache
-    refetchOnWindowFocus: false,
+    // Always fresh: new sign-ups should appear as soon as the Clients page is
+    // opened or focused (was cached for 5 minutes)
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
   });
 }
 

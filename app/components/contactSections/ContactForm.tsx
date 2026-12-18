@@ -100,8 +100,12 @@ const ContactForm: React.FC<FormProps> = ({ setSubmitted }) => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(formData),
-        }).then((res) => {
-          if (!res.ok) throw new Error("Failed to send");
+        }).then(async (res) => {
+          // Success only once the API has saved the message; otherwise show its reason
+          if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            throw new Error(data.error || "Failed to send message.");
+          }
           return res.json();
         }),
         {

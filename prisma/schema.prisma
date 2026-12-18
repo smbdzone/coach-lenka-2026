@@ -79,3 +79,18 @@ model PasswordResetToken {
   expiresAt DateTime
   admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
 }
+
+// Messages from the public /contact form (shown in the dashboard)
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  firstName String
+  lastName  String
+  email     String
+  phone     String?
+  subject   String
+  package   String?
+  time      String?
+  day       String?
+  message   String?
+  createdAt DateTime @default(now())
+}
