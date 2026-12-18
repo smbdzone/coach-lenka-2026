@@ -3,6 +3,7 @@ import Button from "../shared/common/Button";
 import Table from "../shared/common/Table";
 import { Eye, Clock, XCircle, Flag, X } from "lucide-react";
 import DetailCard from "./DetailCard";
+import FloatingMenu from "../shared/common/FloatingMenu";
 import toast from "react-hot-toast";
 import { paginate } from "@/app/utils/pagination";
 
@@ -36,7 +37,11 @@ const AppointmentCard = ({
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState<number>(10);
   const [selectedClients, setSelectedClients] = useState<number[]>([]);
-  const [visibleActionRow, setVisibleActionRow] = useState<number | null>(null);
+  // Row whose actions menu is open, plus the button it's anchored to
+  const [openMenu, setOpenMenu] = useState<{
+    row: AppointmentRow;
+    anchor: HTMLElement;
+  } | null>(null);
   const [selectedRow, setSelectedRow] = useState<any | null>(null);
 
   const mapFromDB = (list: any[] = []) =>
@@ -93,6 +98,35 @@ const AppointmentCard = ({
     if (!res.ok) throw new Error("Failed to update status");
   };
 
+  const buildActions = (row: AppointmentRow) => [
+    {
+      status: "In Progress",
+      icon: <Clock size={18} className="text-blue-400 mr-2" />,
+      handler: () => patchStatus(row.id, "In Progress"),
+    },
+    {
+      status: "Delayed",
+      icon: <Flag size={16} className="text-red-400 mr-2" />,
+      handler: () => patchStatus(row.id, "Delayed"),
+    },
+    {
+      status: "Finished",
+      icon: <XCircle size={16} className="text-gray-400 mr-2" />,
+      handler: () => patchStatus(row.id, "Finished"),
+    },
+    {
+      status: "Delete",
+      icon: <X size={16} className="text-orange-400 mr-2" />,
+      handler: async () => {
+        if (!confirm("This permanently deletes the booking. Continue?")) return;
+        const res = await fetch(`/api/appointments/${row.id}`, {
+          method: "DELETE",
+        });
+        if (!res.ok) throw new Error("Failed to delete");
+      },
+    },
+  ];
+
   return (
     <div>
       <div className="border border-white/20 rounded-lg">
@@ -109,7 +143,8 @@ const AppointmentCard = ({
           </div>
         </div>
 
-        <div className="overflow-x-auto overflow-y-auto custom-scrollbar max-h-[600px]">
+        {/* Horizontal scroll only (narrow screens); the page handles vertical scrolling */}
+        <div className="overflow-x-auto custom-scrollbar">
           <Table
             columns={[
               { key: "id", label: "ID" },
@@ -140,100 +175,23 @@ const AppointmentCard = ({
               {
                 key: "actions",
                 label: "Actions",
-                render: (_: any, row: AppointmentRow) => {
-                  const actions = [
-                        {
-                          status: "In Progress",
-                          icon: (
-                            <Clock size={18} className="text-blue-400 mr-2" />
-                          ),
-                          handler: () => patchStatus(row.id, "In Progress"),
-                        },
-                        {
-                          status: "Delayed",
-                          icon: (
-                            <Flag size={16} className="text-red-400 mr-2" />
-                          ),
-                          handler: () => patchStatus(row.id, "Delayed"),
-                        },
-                        {
-                          status: "Finished",
-                          icon: (
-                            <XCircle size={16} className="text-gray-400 mr-2" />
-                          ),
-                          handler: () => patchStatus(row.id, "Finished"),
-                        },
-                        {
-                          status: "Delete",
-                          icon: (
-                            <X size={16} className="text-orange-400 mr-2" />
-                          ),
-                          handler: async () => {
-                            if (
-                              !confirm(
-                                "This permanently deletes the booking. Continue?"
-                              )
-                            )
-                              return;
-                            const res = await fetch(
-                              `/api/appointments/${row.id}`,
-                              {
-                                method: "DELETE",
-                              }
-                            );
-                            if (!res.ok) throw new Error("Failed to delete");
-                          },
-                        },
-                      ];
-
-                  return (
-                    <div className="relative">
-                      {visibleActionRow === row.id ? (
-                        <div className="absolute w-[130px] right-5 top-0 z-50 bg-[#1e1e1e] border border-white/20 rounded-md p-2 space-y-1">
-                          <div className="flex justify-between items-center mb-2">
-                            <span className="text-sm text-gray-400">
-                              Status
-                            </span>
-                            <X
-                              size={16}
-                              className="cursor-pointer text-gray-400 hover:text-red-400"
-                              onClick={() => setVisibleActionRow(null)}
-                            />
-                          </div>
-
-                          {actions.map(({ status, icon, handler }) => (
-                            <div
-                              key={status}
-                              className="flex items-center cursor-pointer hover:bg-white/10 px-1 py-1 rounded text-sm"
-                              onClick={async () => {
-                                try {
-                                  await handler();
-                                  if (onStatusChange) await onStatusChange();
-                                  setVisibleActionRow(null);
-                                } catch (err) {
-                                  console.error("Error:", err);
-                                  toast.error(
-                                    status === "Delete"
-                                      ? "Failed to delete booking"
-                                      : "Failed to update status"
-                                  );
-                                }
-                              }}
-                            >
-                              {icon}
-                              {status}
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <Eye
-                          className="cursor-pointer text-gray-400 hover:text-gray-300"
-                          onClick={() => setVisibleActionRow(row.id)}
-                        />
-                      )}
-                    </div>
-                  );
-                },
+                render: (_: any, row: AppointmentRow) => (
+                  <button
+                    type="button"
+                    aria-label="Change status"
+                    aria-haspopup="menu"
+                    aria-expanded={openMenu?.row.id === row.id}
+                    onClick={(e) => {
+                      const el = e.currentTarget;
+                      setOpenMenu((prev) =>
+                        prev?.row.id === row.id ? null : { row, anchor: el }
+                      );
+                    }}
+                    className="text-gray-400 hover:text-gray-300 cursor-pointer"
+                  >
+                    <Eye />
+                  </button>
+                ),
               },
             ]}
             data={paginatedClients}
@@ -286,6 +244,52 @@ const AppointmentCard = ({
           </Button>
         </div>
       </div>
+      {/* Actions menu: rendered in a portal so the table can't clip it */}
+      <FloatingMenu
+        anchor={openMenu?.anchor ?? null}
+        open={openMenu !== null}
+        onClose={() => setOpenMenu(null)}
+        width={150}
+        className="bg-[#1e1e1e] border border-white/20 rounded-md p-2 space-y-1 shadow-lg text-white"
+      >
+        {openMenu && (
+          <>
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-sm text-gray-400">Status</span>
+              <X
+                size={16}
+                className="cursor-pointer text-gray-400 hover:text-red-400"
+                onClick={() => setOpenMenu(null)}
+              />
+            </div>
+            {buildActions(openMenu.row).map(({ status, icon, handler }) => (
+              <div
+                key={status}
+                role="menuitem"
+                className="flex items-center cursor-pointer hover:bg-white/10 px-1 py-1 rounded text-sm"
+                onClick={async () => {
+                  try {
+                    await handler();
+                    if (onStatusChange) await onStatusChange();
+                    setOpenMenu(null);
+                  } catch (err) {
+                    console.error("Error:", err);
+                    toast.error(
+                      status === "Delete"
+                        ? "Failed to delete booking"
+                        : "Failed to update status"
+                    );
+                  }
+                }}
+              >
+                {icon}
+                {status}
+              </div>
+            ))}
+          </>
+        )}
+      </FloatingMenu>
+
       {selectedRow && (
         <DetailCard data={selectedRow} onClose={() => setSelectedRow(null)} />
       )}
