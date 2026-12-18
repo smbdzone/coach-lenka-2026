@@ -129,7 +129,9 @@ export default function Footer() {
             </h3>
             <ul className="space-y-1 sm:space-y-4 pt-1">
               <li className="text-[8px] sm:text-sm text-gray-300 hover:text-white transition-colors">
-                Book a Free Consultation
+                <Link href="/contact" className="inline-block">
+                  Book a Free Consultation
+                </Link>
               </li>
               <li className="text-[8px] sm:text-sm text-gray-300 hover:text-white transition-colors">
                 <Link href="/service/sessions" className="inline-block">
