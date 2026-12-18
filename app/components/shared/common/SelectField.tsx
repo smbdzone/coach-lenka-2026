@@ -8,18 +8,27 @@ interface CustomSelectProps {
   options: Option[];
   onSelect: (option: Option) => void;
   value?: string; // Controlled value from parent (optional)
+  /** Shown (greyed out) while nothing is selected. It is not a choosable option. */
+  placeholder?: string;
 }
 
-const CustomSelect = ({ options, onSelect, value }: CustomSelectProps) => {
+// Displays the option matching `value`. When `value` is empty it shows the
+// placeholder instead of silently displaying the first option, so what the
+// user sees always matches what gets submitted.
+const CustomSelect = ({
+  options,
+  onSelect,
+  value,
+  placeholder = "Select an option",
+}: CustomSelectProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selected, setSelected] = useState<Option>(options[0]);
+  const [selected, setSelected] = useState<Option | null>(
+    options.find((opt) => opt.value === value) ?? null
+  );
 
   // Sync internal state with external value if provided
   useEffect(() => {
-    if (value) {
-      const matched = options.find((opt) => opt.value === value);
-      if (matched) setSelected(matched);
-    }
+    setSelected(options.find((opt) => opt.value === value) ?? null);
   }, [value, options]);
 
   const handleSelect = (option: Option) => {
@@ -36,7 +45,9 @@ const CustomSelect = ({ options, onSelect, value }: CustomSelectProps) => {
         type="button"
         className="w-full px-4 py-3 border border-white/20   bg-[#191919]  rounded-lg flex justify-between items-center"
       >
-        {selected.label}
+        <span className={selected ? "" : "text-gray-400"}>
+          {selected ? selected.label : placeholder}
+        </span>
         <ChevronDown className="w-4 h-4 text-white ml-2" />
       </button>
 
@@ -48,7 +59,7 @@ const CustomSelect = ({ options, onSelect, value }: CustomSelectProps) => {
               key={option.value}
               onClick={() => handleSelect(option)}
               className={`px-4 py-3 cursor-pointer border-2 rounded border-transparent hover:border-[rgba(241,92,54,1)] hover:border-dashed ${
-                selected.value === option.value
+                selected?.value === option.value
                   ? "border border-dashed border-[#F15C36] rounded"
                   : ""
               }`}

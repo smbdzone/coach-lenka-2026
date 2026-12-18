@@ -204,6 +204,7 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
             options={POptions}
             onSelect={handlePackageSelect}
             value={formData.package}
+            placeholder="Select a package"
           />
         </div>
         {formData.package === "1" && (
@@ -215,6 +216,7 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
               options={TOptions}
               onSelect={handleTimeSelect}
               value={formData.time}
+                placeholder="Select a time"
             />
           </div>
         )}
@@ -227,6 +229,7 @@ const Form: React.FC<FormProps> = ({ setSubmitted }) => {
               options={DOptions}
               onSelect={handleDaySelect}
               value={formData.day}
+                placeholder="Select a day"
             />
           </div>
         )}

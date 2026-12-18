@@ -24,7 +24,7 @@ export const contactSchema = yup.object().shape({
       }
     ),
   subject: yup.string().required("Subject is required"),
-  package: yup.string().required("Package is required"),
+  package: yup.string().required("Please select a package"),
   time: yup.string().optional(),
   day: yup.string().optional(),
   message: yup.string().optional(), // ✅ now optional

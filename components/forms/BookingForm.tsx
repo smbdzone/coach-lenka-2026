@@ -24,7 +24,7 @@ interface BookingData {
   startDate?: string;
   message?: string;
   time?: string;
-  location?: "online" | "dubai";
+  location?: "online" | "dubai" | ""; // "" = placeholder, not yet chosen
 }
 
 const FieldError = ({ message }: { message?: string }) =>
@@ -45,7 +45,11 @@ export default function BookingForm({
     register,
     handleSubmit,
     formState: { isSubmitting, errors },
-  } = useForm<BookingData>();
+  } = useForm<BookingData>({
+    // Empty location keeps the disabled "Select Location" placeholder selected;
+    // without it the browser would pre-select "Online".
+    defaultValues: { location: "" },
+  });
 
   const isOneSession = sessions.startsWith("1 "); // check if it's 1 session
   const today = todayInputValue();
@@ -197,7 +201,10 @@ export default function BookingForm({
                   })}
                   className="w-full px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
                 >
-                  <option value="">Select Location</option>
+                  {/* Placeholder: shown by default (defaultValues.location = ""), can't be picked */}
+                  <option value="" disabled>
+                    Select Location
+                  </option>
                   <option value="online">Online</option>
                   <option value="dubai">In Person (Dubai)</option>
                 </select>

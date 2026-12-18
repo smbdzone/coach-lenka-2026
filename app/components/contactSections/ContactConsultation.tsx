@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import Button from "../shared/common/Button";
+import Link from "next/link";
 
 interface ContactConsultationProps {
   classes?: boolean;
@@ -27,18 +27,19 @@ const ContactConsultation: React.FC<ContactConsultationProps> = ({
             talk through your goals and the plan that fits you best.
           </p>
           <div className="flex items-center  gap-3 xl:gap-4  sm:mt-2 xl:mt-4">
-            <Button
-              type="button"
-              className="bg-[rgba(25,25,25,1)] text-[10px] sm:text-[16px]  sm:font-semibold cursor-pointer px-3 p-2 sm:p-4 sm:px-6 lg:px-10 rounded-[10px] text-white"
+            {/* Both go to the contact page (email/phone details and form are there) */}
+            <Link
+              href="/contact"
+              className="inline-block bg-[rgba(25,25,25,1)] text-[10px] sm:text-[16px]  sm:font-semibold cursor-pointer px-3 p-2 sm:p-4 sm:px-6 lg:px-10 rounded-[10px] text-white"
             >
               Email Us
-            </Button>
-            <Button
-              type="button"
-              className="border-[2px]  rounded-[10px] text-[10px] sm:text-[16px]  cursor-pointer sm:font-semibold px-3 p-1 sm:p-4  sm:px-6 lg:px-10 text-black border-dashed border-[rgba(255,255,255,1)]"
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-block border-[2px]  rounded-[10px] text-[10px] sm:text-[16px]  cursor-pointer sm:font-semibold px-3 p-1 sm:p-4  sm:px-6 lg:px-10 text-black border-dashed border-[rgba(255,255,255,1)]"
             >
               Call Us
-            </Button>
+            </Link>
           </div>
         </div>
 

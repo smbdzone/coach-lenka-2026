@@ -54,10 +54,8 @@ const CoachBlog: React.FC = () => {
               <h3 className="text-[18px] sm:text-xl font-semibold  mb-2">
                 {blog.title}
               </h3>
+              {/* No blog post pages exist yet, so there is no "Read More" link */}
               <p className=" mb-4 text-[12px] sm:text-sm">{blog.description}</p>
-              <span className="text-[rgba(241,92,54,1)] text-[12px] sm:text-sm font-semibold cursor-pointer">
-                Read More →
-              </span>
             </div>
           ))}
         </div>
