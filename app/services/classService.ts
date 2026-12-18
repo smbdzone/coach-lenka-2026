@@ -15,7 +15,7 @@ export async function fetchAllClasses(): Promise<ClassType[]> {
   try {
     const res = await fetch("/api/classes", {
       method: "GET",
-      // cache: "no-store", // ensures fresh data every time
+      cache: "no-store", // always fetch fresh classes, never a cached copy
     });
 
     if (!res.ok) {

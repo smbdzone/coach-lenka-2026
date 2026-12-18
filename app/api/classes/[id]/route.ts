@@ -32,7 +32,9 @@ export async function GET(
       return NextResponse.json({ error: "Class not found" }, { status: 404 });
     }
 
-    return NextResponse.json(withDisplayStatus(cls));
+    return NextResponse.json(withDisplayStatus(cls), {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
     console.error("❌ Failed to fetch class by ID:", error);
     return NextResponse.json(
