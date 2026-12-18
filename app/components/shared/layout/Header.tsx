@@ -9,14 +9,13 @@ const navLinks = [
   { label: "about", href: "/about/lenka" },
   {
     label: "services",
-    href: "/",
+    href: "/service",
     dropdown: [
       { label: "services", href: "/service" },
       { label: "Booking", href: "/service/classes" },
     ],
   },
   { label: "Coach's Corner", href: "/coach-corner" },
-  { label: "In Motion", href: "/contact" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -68,9 +67,7 @@ const HeaderSection = () => {
               <Link
                 key={link.label}
                 href={link.href}
-                className={`font-medium hover:underline transition-colors ${
-                  link.label === "In Motion" ? "lg:inline-block hidden" : ""
-                }`}
+                className="font-medium hover:underline transition-colors"
               >
                 {link.label}
               </Link>

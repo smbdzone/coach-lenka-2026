@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { createBooking, BookingRequest } from "@/app/services/bookingService";
 import { withToast } from "@/app/utils/toastHelper";
 import { useQueryClient } from "@tanstack/react-query";
+import { todayInputValue } from "@/app/utils/date";
 
 interface BookingFormProps {
   onClose: () => void;
@@ -26,6 +27,9 @@ interface BookingData {
   location?: "online" | "dubai";
 }
 
+const FieldError = ({ message }: { message?: string }) =>
+  message ? <p className="text-red-400 text-xs mt-1">{message}</p> : null;
+
 export default function BookingForm({
   onClose,
   onBookingSuccess,
@@ -40,10 +44,16 @@ export default function BookingForm({
   const {
     register,
     handleSubmit,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
   } = useForm<BookingData>();
 
   const isOneSession = sessions.startsWith("1 "); // check if it's 1 session
+  const today = todayInputValue();
+  const notInPast = (value?: string) =>
+    !value || value >= today || "Please choose today or a future date";
+
+  // First word white, the rest orange (full title is always shown)
+  const [firstWord, ...restWords] = title.split(" ");
 
   const onSubmit = async (data: BookingData) => {
     const bookingData: BookingRequest & { bookingType: "class" | "session" } = {
@@ -83,7 +93,7 @@ export default function BookingForm({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-70 flex py-6 items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black/70 flex py-6 items-center justify-center z-50">
       <div className="bg-[#191919] text-white px-6 py-4 h-full custom-scrollbar overflow-y-auto rounded-xl w-full max-w-lg relative">
         <button
           onClick={onClose}
@@ -92,11 +102,9 @@ export default function BookingForm({
           <X className="w-6 h-6" />
         </button>
 
-        <h2 className="text-2xl font-bold mb-4">
-          <span className="text-white">{title.split(" ")[0]}</span>{" "}
-          <span className="text-[rgba(241,92,54,1)]">
-            {title.split(" ")[1]}
-          </span>
+        <h2 className="text-2xl font-bold mb-4 pr-8">
+          <span className="text-white">{firstWord}</span>{" "}
+          <span className="text-[rgba(241,92,54,1)]">{restWords.join(" ")}</span>
         </h2>
 
         <p className="mb-1">Sessions: {sessions}</p>
@@ -108,18 +116,24 @@ export default function BookingForm({
           className="space-y-2 grid grid-cols-2 gap-3 mt-6"
         >
           {/* Common Fields */}
-          <input
-            {...register("name", { required: true })}
-            type="text"
-            placeholder="Name"
-            className="w-full px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
-          />
-          <input
-            {...register("email", { required: true })}
-            type="email"
-            placeholder="Email"
-            className="w-full px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
-          />
+          <div>
+            <input
+              {...register("name", { required: "Please enter your name" })}
+              type="text"
+              placeholder="Name"
+              className="w-full px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
+            />
+            <FieldError message={errors.name?.message} />
+          </div>
+          <div>
+            <input
+              {...register("email", { required: "Please enter your email" })}
+              type="email"
+              placeholder="Email"
+              className="w-full px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
+            />
+            <FieldError message={errors.email?.message} />
+          </div>
           <input
             {...register("phone")}
             type="text"
@@ -134,11 +148,16 @@ export default function BookingForm({
                 Preferred First Class
               </label>
               <input
-                {...register("startDate", { required: true })}
+                {...register("startDate", {
+                  required: "Please choose a start date",
+                  validate: notInPast,
+                })}
                 type="date"
+                min={today}
                 id="dateForOne"
                 className="w-full col-span-2 px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
               />
+              <FieldError message={errors.startDate?.message} />
             </div>
           )}
 
@@ -150,27 +169,40 @@ export default function BookingForm({
                   Preferred 1st Session Date
                 </label>
                 <input
-                  {...register("startDate", { required: true })}
+                  {...register("startDate", {
+                    required: "Please choose a date",
+                    validate: notInPast,
+                  })}
                   type="date"
+                  min={today}
                   className="w-full px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
                 />
+                <FieldError message={errors.startDate?.message} />
               </div>
 
-              <input
-                {...register("time", { required: true })}
-                type="time"
-                placeholder="Time"
-                className="w-full px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
-              />
+              <div>
+                <input
+                  {...register("time", { required: "Please choose a time" })}
+                  type="time"
+                  placeholder="Time"
+                  className="w-full px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
+                />
+                <FieldError message={errors.time?.message} />
+              </div>
 
-              <select
-                {...register("location", { required: true })}
-                className="w-full col-span-2 px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
-              >
-                <option value="">Select Location</option>
-                <option value="online">Online</option>
-                <option value="dubai">In Person (Dubai)</option>
-              </select>
+              <div className="col-span-2">
+                <select
+                  {...register("location", {
+                    required: "Please select a location",
+                  })}
+                  className="w-full px-3 py-2 rounded bg-[#272727] focus:outline-1 focus:outline-orange-600"
+                >
+                  <option value="">Select Location</option>
+                  <option value="online">Online</option>
+                  <option value="dubai">In Person (Dubai)</option>
+                </select>
+                <FieldError message={errors.location?.message} />
+              </div>
             </>
           )}
 

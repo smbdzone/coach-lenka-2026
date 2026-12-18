@@ -23,9 +23,8 @@ const ContactConsultation: React.FC<ContactConsultationProps> = ({
             Get a free Consultation
           </h1>
           <p className="text-[8px] sm:text-[12px] lg:text-[16px] xl:text-[18px] text-white">
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry is standard dummy text
-            ever since the 1500s, when an unknown printe
+            Not sure where to start? Book a free consultation and we&apos;ll
+            talk through your goals and the plan that fits you best.
           </p>
           <div className="flex items-center  gap-3 xl:gap-4  sm:mt-2 xl:mt-4">
             <Button

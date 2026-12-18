@@ -23,6 +23,7 @@ export default function MultiStepOnboarding() {
     watch,
     reset,
     trigger,
+    getFieldState,
     formState: { errors },
   } = useForm<OnboardingFormData>({
     resolver: yupResolver(onboardingSchema),
@@ -39,24 +40,29 @@ export default function MultiStepOnboarding() {
 
   const formData = watch();
 
-  const handleNext = async () => {
-    let stepValid = false;
+  // "01/05" etc., derived from the real number of steps
+  const stepLabel = `${String(currentStep).padStart(2, "0")}/${String(
+    totalSteps
+  ).padStart(2, "0")}`;
 
-    if (currentStep === 1) {
-      stepValid = await trigger(["fullName", "lastName", "email"]);
-      if (!stepValid) showValidationErrors(errors);
-    }
-    if (currentStep === 2) {
-      stepValid = await trigger("interest");
-      if (!stepValid) showValidationErrors(errors);
-    }
-    if (currentStep === 3) {
-      stepValid = await trigger("workoutType");
-      if (!stepValid) showValidationErrors(errors);
-    }
-    if (currentStep === 4) {
-      stepValid = await trigger("bodyType");
-      if (!stepValid) showValidationErrors(errors);
+  const stepFields: Record<number, (keyof OnboardingFormData)[]> = {
+    1: ["fullName", "lastName", "email"],
+    2: ["interest"],
+    3: ["workoutType"],
+    4: ["bodyType"],
+  };
+
+  const handleNext = async () => {
+    const fields = stepFields[currentStep] || [];
+    const stepValid = await trigger(fields);
+
+    if (!stepValid) {
+      // Read the errors fresh after trigger(); the `errors` captured in this
+      // render is stale, which made the first failed click show nothing.
+      const fresh = Object.fromEntries(
+        fields.map((name) => [name, getFieldState(name).error])
+      );
+      showValidationErrors(fresh);
     }
 
     if (stepValid && currentStep < totalSteps) {
@@ -101,7 +107,7 @@ export default function MultiStepOnboarding() {
                 <h2 className="text-[12px] md:text-[22px] lg:text-[28px] font-semibold text-white">
                   If you’re ready to start, get in touch with us!👇
                 </h2>
-                <p className="text-white text-[12px] sm:text-[24px]">01/04</p>
+                <p className="text-white text-[12px] sm:text-[24px]">{stepLabel}</p>
               </div>
 
               <div className="space-y-4 mt-2 sm:mt-4 sm:pt-8 border-b border-white/25 pb-4 sm:pb-15 lg:pb-20">
@@ -154,7 +160,7 @@ export default function MultiStepOnboarding() {
                   Help us get to know you 😊
                 </h2>
                 <p className="text-gray-400 text-[12px] sm:text-[24px]">
-                  02/04
+                  {stepLabel}
                 </p>
               </div>
 
@@ -245,7 +251,7 @@ export default function MultiStepOnboarding() {
                 <h2 className="text-[12px] md:text-[22px] lg:text-[28px] font-semibold text-white">
                   Help us get to know you 😊
                 </h2>
-                <p className="text-white text-[12px] sm:text-[24px]">03/04</p>
+                <p className="text-white text-[12px] sm:text-[24px]">{stepLabel}</p>
               </div>
 
               <p className="text-white text-[9px] md:text-[20px] font-semibold mb-4 lg:mb-8 ">
@@ -310,7 +316,7 @@ export default function MultiStepOnboarding() {
                 <h2 className="text-[12px] md:text-[22px] lg:text-[28px] font-semibold text-white">
                   Help us get to know you 😊
                 </h2>
-                <p className="text-white text-[12px] sm:text-[24px]">04/04</p>
+                <p className="text-white text-[12px] sm:text-[24px]">{stepLabel}</p>
               </div>
 
               <p className="text-white text-[9px] md:text-[20px] mb-2 sm:mb-4 lg:mb-8 ">
