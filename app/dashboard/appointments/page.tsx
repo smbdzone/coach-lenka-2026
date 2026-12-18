@@ -15,6 +15,8 @@ const appointmentTypes = [
   { id: 5, name: "In Progress" },
   { id: 6, name: "Delayed" },
 ];
+const ALL_TYPE_ID = 1;
+const PENDING_TYPE_ID = 2;
 
 const Page = () => {
   const [search, setSearch] = useState("");
@@ -26,6 +28,11 @@ const Page = () => {
 
   // ✅ use React Query hook
   const { data: appointments = [], isLoading, refetch } = useAppointments();
+
+  const pendingOnly = currentAppointmentType === PENDING_TYPE_ID;
+  const pendingCount = appointments.filter(
+    (a: any) => (a.status || "").toLowerCase() === "pending"
+  ).length;
 
   useEffect(() => {
     const currentType = appointmentTypes.find(
@@ -82,21 +89,33 @@ const Page = () => {
 
         <div className="flex gap-2">
           <div className="relative">
-            <Button className="bg-[rgba(255,149,0,1)] px-4 rounded-xl py-3 text-white mt-4 flex items-center gap-2">
+            {/* Toggle: show only pending class bookings, click again for all.
+                Uses the same status filter as the dropdown, so it combines with search. */}
+            <Button
+              type="button"
+              aria-pressed={pendingOnly}
+              onClick={() =>
+                setCurrentAppointmentType(
+                  pendingOnly ? ALL_TYPE_ID : PENDING_TYPE_ID
+                )
+              }
+              className={`px-4 rounded-xl py-3 text-white mt-4 flex items-center gap-2 transition ${
+                pendingOnly
+                  ? "bg-[rgba(200,110,0,1)] ring-2 ring-white shadow-inner"
+                  : "bg-[rgba(255,149,0,1)] hover:bg-[rgba(230,130,0,1)]"
+              }`}
+            >
               <Image
                 src="/images/icons/pending.png"
-                alt="Add Appointment"
+                alt=""
                 width={20}
                 height={20}
                 className="w-5 h-5 "
               />
-              Pending
+              {pendingOnly ? "Pending only" : "Pending"}
             </Button>
-            <div className="p-2 absolute top-1 -right-1 bg-white rounded-full min-w-6 h-6 border-2 text-black border-black flex justify-center items-center text-[13px] font-semibold">
-              {isLoading
-                ? "…"
-                : appointments.filter((a: any) => a.status === "pending")
-                    .length}
+            <div className="pointer-events-none p-2 absolute top-1 -right-1 bg-white rounded-full min-w-6 h-6 border-2 text-black border-black flex justify-center items-center text-[13px] font-semibold">
+              {isLoading ? "…" : pendingCount}
             </div>
           </div>
         </div>

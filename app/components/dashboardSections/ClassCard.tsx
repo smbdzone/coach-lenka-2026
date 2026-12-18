@@ -7,6 +7,7 @@ import Button from "../shared/common/Button";
 import Image from "next/image";
 import Table from "../shared/common/Table";
 import DeletePopUp from "../shared/common/DeletePopUp";
+import FloatingMenu from "../shared/common/FloatingMenu";
 import {
   fetchAllClasses,
   updateClassStatus,
@@ -36,7 +37,11 @@ const ClassCard = () => {
   const [selectedClasses, setSelectedClasses] = useState<number[]>([]);
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState<number>(10);
-  const [visibleActionRow, setVisibleActionRow] = useState<number | null>(null);
+  // Class whose actions menu is open, plus the icon button it's anchored to
+  const [openMenu, setOpenMenu] = useState<{
+    id: number;
+    anchor: HTMLElement;
+  } | null>(null);
   const [showPopup, setShowPopup] = useState<boolean>(false);
 
   const refresh = () =>
@@ -114,7 +119,8 @@ const ClassCard = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto overflow-y-auto custom-scrollbar max-h-[600px]">
+        {/* Horizontal scroll only (narrow screens); the page handles vertical scrolling */}
+        <div className="overflow-x-auto custom-scrollbar">
           <Table
             columns={[
               {
@@ -176,65 +182,27 @@ const ClassCard = () => {
                 key: "actions",
                 label: "Actions",
                 render: (_, row) => (
-                  <div className="relative">
+                  <button
+                    type="button"
+                    aria-label="Class actions"
+                    aria-haspopup="menu"
+                    aria-expanded={openMenu?.id === row.id}
+                    onClick={(e) => {
+                      const el = e.currentTarget;
+                      setOpenMenu((prev) =>
+                        prev?.id === row.id ? null : { id: row.id, anchor: el }
+                      );
+                    }}
+                    className="cursor-pointer"
+                  >
                     <Image
                       src={"/images/icons/Edit.png"}
                       alt="Edit Icon"
                       height={16}
                       width={16}
-                      className="w-4 h-4 cursor-pointer"
-                      onClick={() =>
-                        setVisibleActionRow(
-                          visibleActionRow === row.id ? null : row.id
-                        )
-                      }
+                      className="w-4 h-4"
                     />
-                    {visibleActionRow === row.id && (
-                      <div className="absolute right-0 mt-2 bg-[#191919] border border-white/20 rounded-md shadow-lg z-10 w-28 text-sm">
-                        {["Active", "Draft"].map((status) => (
-                          <div
-                            key={status}
-                            className="px-3 py-2 hover:bg-white/10 cursor-pointer"
-                            onClick={async () => {
-                              try {
-                                await updateClassStatus(row.id, status);
-                                setVisibleActionRow(null);
-                                refresh();
-                              } catch {
-                                toast.error("Failed to update status");
-                              }
-                            }}
-                          >
-                            {status}
-                          </div>
-                        ))}
-
-                        <div
-                          className="px-3 py-2 hover:bg-red-500/30 text-red-400 cursor-pointer"
-                          onClick={async () => {
-                            if (
-                              !confirm(
-                                "Are you sure you want to delete this class?"
-                              )
-                            )
-                              return;
-                            try {
-                              await deleteClass(row.id);
-                              setVisibleActionRow(null);
-                              setSelectedClasses((prev) =>
-                                prev.filter((id) => id !== row.id)
-                              );
-                              refresh();
-                            } catch {
-                              toast.error("Failed to delete class");
-                            }
-                          }}
-                        >
-                          Delete
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  </button>
                 ),
               },
             ]}
@@ -285,6 +253,56 @@ const ClassCard = () => {
           </Button>
         </div>
       </div>
+
+      {/* Actions menu: rendered in a portal so the table can't clip it */}
+      <FloatingMenu
+        anchor={openMenu?.anchor ?? null}
+        open={openMenu !== null}
+        onClose={() => setOpenMenu(null)}
+        width={120}
+        className="bg-[#191919] border border-white/20 rounded-md shadow-lg text-sm text-white"
+      >
+        {openMenu && (
+          <>
+            {["Active", "Draft"].map((status) => (
+              <div
+                key={status}
+                role="menuitem"
+                className="px-3 py-2 hover:bg-white/10 cursor-pointer"
+                onClick={async () => {
+                  try {
+                    await updateClassStatus(openMenu.id, status);
+                    setOpenMenu(null);
+                    refresh();
+                  } catch {
+                    toast.error("Failed to update status");
+                  }
+                }}
+              >
+                {status}
+              </div>
+            ))}
+            <div
+              role="menuitem"
+              className="px-3 py-2 hover:bg-red-500/30 text-red-400 cursor-pointer"
+              onClick={async () => {
+                const id = openMenu.id;
+                if (!confirm("Are you sure you want to delete this class?")) return;
+                try {
+                  await deleteClass(id);
+                  setOpenMenu(null);
+                  setSelectedClasses((prev) => prev.filter((x) => x !== id));
+                  refresh();
+                } catch {
+                  toast.error("Failed to delete class");
+                }
+              }}
+            >
+              Delete
+            </div>
+          </>
+        )}
+      </FloatingMenu>
 
       {showPopup && (
         <DeletePopUp
