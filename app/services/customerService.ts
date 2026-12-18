@@ -18,7 +18,11 @@ export async function createCustomer(data: CustomerData) {
   });
 
   if (!res.ok) {
-    throw new Error("Failed to save customer data");
+    // Show the API's own message (e.g. rate limit or missing fields)
+    const data = await res.json().catch(() => ({}));
+    throw new Error(
+      data.error || "Something went wrong while saving your details. Please try again."
+    );
   }
 
   return res.json();

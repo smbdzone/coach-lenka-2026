@@ -5,10 +5,26 @@ import Image from "next/image";
 import { Search } from "lucide-react";
 import ClientsTable from "@/app/components/dashboardSections/ClientCards";
 import EmailContactsTable from "@/app/components/dashboardSections/EmailContactsTable";
+import ContactMessagesTable from "@/app/components/dashboardSections/ContactMessagesTable";
+
+type Tab = "clients" | "emails" | "messages";
+
+const SEARCH_PLACEHOLDER: Record<Tab, string> = {
+  clients: "Search Clients",
+  emails: "Search Email Contacts",
+  messages: "Search Contact Inputs",
+};
 
 const Page = () => {
   const [search, setSearch] = useState("");
-  const [activeTab, setActiveTab] = useState<"clients" | "emails">("clients");
+  const [activeTab, setActiveTab] = useState<Tab>("clients");
+
+  const tabClass = (tab: Tab) =>
+    `px-4 py-2 rounded-md font-medium ${
+      activeTab === tab
+        ? "opacity-100 text-[rgba(241,92,54,1)] bg-[url('/images/background_shapes/dashboardListBorder.png')] bg-no-repeat bg-[length:100%_100%] transition-all duration-200 rounded-md"
+        : "text-white hover:text-[rgba(241,92,54,1)]"
+    }`;
 
   return (
     <div className="px-8">
@@ -43,9 +59,7 @@ const Page = () => {
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder={
-            activeTab === "clients" ? "Search Clients" : "Search Email Contacts"
-          }
+          placeholder={SEARCH_PLACEHOLDER[activeTab]}
           className="w-full h-12 px-4 border border-gray-700 rounded-lg bg-transparent text-white focus:outline-none focus:border-[rgba(241,92,54,1)]"
         />
         <Button
@@ -60,35 +74,32 @@ const Page = () => {
       <div className="mt-4 flex gap-4">
         <Button
           type="button"
-          className={`px-4 py-2 rounded-md font-medium ${
-            activeTab === "clients"
-              ? "opacity-100 text-[rgba(241,92,54,1)] bg-[url('/images/background_shapes/dashboardListBorder.png')] bg-no-repeat bg-[length:100%_100%] transition-all duration-200 rounded-md"
-              : "text-white hover:text-[rgba(241,92,54,1)]"
-          }`}
+          className={tabClass("clients")}
           onClick={() => setActiveTab("clients")}
         >
           All Clients
         </Button>
         <Button
           type="button"
-          className={`px-4 py-2 rounded-md font-medium ${
-            activeTab === "emails"
-              ? "opacity-100 text-[rgba(241,92,54,1)] bg-[url('/images/background_shapes/dashboardListBorder.png')] bg-no-repeat bg-[length:100%_100%] transition-all duration-200 rounded-md"
-              : "text-white hover:text-[rgba(241,92,54,1)]"
-          }`}
+          className={tabClass("emails")}
           onClick={() => setActiveTab("emails")}
         >
           New Contacts
+        </Button>
+        <Button
+          type="button"
+          className={tabClass("messages")}
+          onClick={() => setActiveTab("messages")}
+        >
+          Contact Inputs
         </Button>
       </div>
 
       {/* Table Section */}
       <div className="mt-6">
-        {activeTab === "clients" ? (
-          <ClientsTable search={search} />
-        ) : (
-          <EmailContactsTable search={search} />
-        )}
+        {activeTab === "clients" && <ClientsTable search={search} />}
+        {activeTab === "emails" && <EmailContactsTable search={search} />}
+        {activeTab === "messages" && <ContactMessagesTable search={search} />}
       </div>
     </div>
   );
