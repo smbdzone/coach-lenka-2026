@@ -39,7 +39,10 @@ export async function GET(
       isSlotTaken(day, slot, cls.title)
     );
 
-    return NextResponse.json({ bookedTimes });
+    return NextResponse.json(
+      { bookedTimes },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (error) {
     console.error("❌ Failed to fetch booked times:", error);
     return NextResponse.json(

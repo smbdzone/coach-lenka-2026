@@ -12,9 +12,11 @@ const navLinks = [
     href: "/service",
     dropdown: [
       { label: "services", href: "/service" },
-      { label: "Booking", href: "/service/classes" },
+      { label: "Book a Class", href: "/service/classes" },
     ],
   },
+  // Classes list (and booking) gets its own top-level link so it's easy to find
+  { label: "classes", href: "/service/classes" },
   { label: "Coach's Corner", href: "/coach-corner" },
   { label: "Contact Us", href: "/contact" },
 ];

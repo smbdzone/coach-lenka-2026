@@ -17,7 +17,10 @@ export async function GET() {
       orderBy: { createdAt: "desc" },
     });
 
-    return NextResponse.json(classes.map(withDisplayStatus));
+    // no-store: never let the host/CDN or browser serve an old class list
+    return NextResponse.json(classes.map(withDisplayStatus), {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error: any) {
     console.error("❌ Failed to fetch classes:", error);
     return NextResponse.json(
